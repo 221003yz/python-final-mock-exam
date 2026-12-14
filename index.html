@@ -2321,6 +2321,86 @@ window.BANK_MCQ = [
     "explain": "Python 是解释型、跨平台的高级语言，源代码通常不需要先编译成 .exe；语句末尾的分号一般可以省略；Python 也能处理文本等多种数据。",
     "point": "Python 语言特点",
     "trap": "解释型不等于不能编译成可执行文件，但通常不需要。"
+  },
+  {
+    "id": "m111",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "在 Python 中，模块通常是指？",
+    "options": [
+      "一个包含 Python 代码的 .py 文件",
+      "一个包含多个函数的列表",
+      "一个 Python 内置函数",
+      "一个变量名"
+    ],
+    "answer": 0,
+    "explain": "模块是一个 .py 文件，里面可以定义变量、函数、类等；通过 import 可以在其他程序中使用。",
+    "point": "模块的概念",
+    "trap": "包是包含多个模块的目录，不是单个 .py 文件。"
+  },
+  {
+    "id": "m112",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "在 Python 中，用于标识一个目录是包的文件通常是？",
+    "options": [
+      "__init__.py",
+      "main.py",
+      "package.py",
+      "module.py"
+    ],
+    "answer": 0,
+    "explain": "包是一个包含多个模块的目录，通常包含 __init__.py 文件来标识它是包；该文件可以为空，也可以包含初始化代码。",
+    "point": "包与 __init__.py",
+    "trap": "包是目录，模块是 .py 文件。"
+  },
+  {
+    "id": "m113",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "执行 import my_module 后，要调用 my_module 中的 greet() 函数，正确写法是？",
+    "options": [
+      "my_module.greet()",
+      "greet()",
+      "my_module->greet()",
+      "import my_module.greet()"
+    ],
+    "answer": 0,
+    "explain": "import 模块名 会导入整个模块，使用时必须加模块名前缀：my_module.greet()。只有 from my_module import greet 后才能直接写 greet()。",
+    "point": "import 模块的访问方式",
+    "trap": "import 模块名不会把模块成员直接放入当前命名空间。"
+  },
+  {
+    "id": "m114",
+    "topic": "模块与标准库",
+    "diff": 2,
+    "q": "执行 from math import sqrt as s 后，计算 9 的平方根，正确写法是？",
+    "options": [
+      "s(9)",
+      "sqrt(9)",
+      "math.sqrt(9)",
+      "s.sqrt(9)"
+    ],
+    "answer": 0,
+    "explain": "from math import sqrt as s 给导入的 sqrt 函数起别名 s，之后应使用 s(9)；原来的 sqrt 和 math 名字都不一定可用。",
+    "point": "导入成员起别名",
+    "trap": "别名替换了原来的名字。"
+  },
+  {
+    "id": "m115",
+    "topic": "模块与标准库",
+    "diff": 2,
+    "q": "当模块 my_math 被其他程序通过 import 导入时，my_math.__name__ 的值是？",
+    "options": [
+      "\"__main__\"",
+      "\"my_math\"",
+      "\"my_math.py\"",
+      "\"\""
+    ],
+    "answer": 1,
+    "explain": "模块被导入时，__name__ 的值是模块名（文件名去掉 .py 后缀），即 \"my_math\"；只有直接运行时才是 \"__main__\"。",
+    "point": "__name__ 属性",
+    "trap": "导入时是模块名，不是 __main__。"
   }
 ];
 
@@ -2564,6 +2644,28 @@ window.BANK_SHORT = [
       }
     ],
     "explain": "例如阶乘 n! = n * (n-1)!，终止条件为 n<=1。"
+  },
+  {
+    "id": "s19",
+    "topic": "模块与标准库",
+    "diff": 2,
+    "q": "简述 Python 中模块和包的区别，以及 __init__.py 的作用。",
+    "ref": "模块是一个 .py 文件，里面可以定义变量、函数、类等；包是一个包含多个模块的目录，用来组织相关的模块。包通常包含 __init__.py 文件，用于标识该目录是一个包；该文件可以为空，也可以写包的初始化代码，或导入包中常用的成员。导入模块用 import 模块名，导入包中的模块用 import 包名.模块名。",
+    "rubric": [
+      {
+        "text": "说明模块是 .py 文件",
+        "points": 2
+      },
+      {
+        "text": "说明包是包含多个模块的目录",
+        "points": 2
+      },
+      {
+        "text": "说明 __init__.py 的标识/初始化作用",
+        "points": 1
+      }
+    ],
+    "explain": "模块是文件，包是目录；__init__.py 是包的标识，也可做初始化。"
   }
 ];
 
@@ -2852,6 +2954,28 @@ window.BANK_FIX = [
       }
     ],
     "explain": "列表用 append，元组只能通过拼接等方式生成新元组。"
+  },
+  {
+    "id": "c15",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "下列程序想调用 my_module 模块中的 add 函数，但运行报错，请改正。",
+    "code": "import my_module\n\nprint(add(3, 5))",
+    "errors": [
+      "使用 import my_module 导入整个模块后，必须通过 my_module.add(3, 5) 访问；不能直接写 add。"
+    ],
+    "fixed": "import my_module\n\nprint(my_module.add(3, 5))",
+    "rubric": [
+      {
+        "text": "指出需要模块名前缀",
+        "points": 3
+      },
+      {
+        "text": "改正代码",
+        "points": 2
+      }
+    ],
+    "explain": "import 模块名 导入整个模块，成员要通过模块名访问；from my_module import add 才能直接调用 add。"
   }
 ];
 
