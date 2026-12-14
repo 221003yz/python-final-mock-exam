@@ -4754,7 +4754,7 @@ self.onmessage = function (event) {
         </div>
         <textarea id="answerArea" class="answer-textarea code-area" spellcheck="false"
           placeholder="写出错误原因，并给出修改后的完整代码……">${escapeHtml(answer)}</textarea>
-        <div class="field-hint"><span>指出错误位置和原因，再给出修改后的代码。</span><span id="charCount">${answer.length} 字</span></div>`;
+        <div class="field-hint"><span>Enter 自动缩进 · Tab 缩进 / Shift+Tab 反缩进；先指出错误再改代码。</span><span id="charCount">${answer.length} 字</span></div>`;
     } else {
       const answer = state.answers[ref.id] || "";
       body = `${meta}
@@ -4762,7 +4762,7 @@ self.onmessage = function (event) {
         <div class="requirement"><b>题目要求：</b>${textToHtml(q.requirement)}</div>
         <textarea id="answerArea" class="answer-textarea code-area" spellcheck="false"
           placeholder="在这里写出完整、可运行的 Python 代码……">${escapeHtml(answer)}</textarea>
-        <div class="field-hint"><span>先运行自查，确认输出正确后再交卷。</span><span id="charCount">${answer.length} 字</span></div>
+        <div class="field-hint"><span>Enter 自动缩进 · Tab 缩进 / Shift+Tab 反缩进；先运行自查。</span><span id="charCount">${answer.length} 字</span></div>
         ${renderCodeRunner(ref)}`;
     }
 
@@ -4801,27 +4801,74 @@ self.onmessage = function (event) {
 
     const area = $("#answerArea");
     if (!area) return;
-    area.addEventListener("input", () => {
+    const NEWLINE = String.fromCharCode(10);
+
+    const syncArea = () => {
       state.answers[ref.id] = area.value;
       scheduleSave();
       updateSheetButton();
       updateProgress();
       const count = $("#charCount");
       if (count) count.textContent = `${area.value.length} 字`;
-    });
+    };
+
+    area.addEventListener("input", syncArea);
+
     area.addEventListener("keydown", event => {
+      if (event.isComposing) return;
+
       if (event.key === "Tab") {
         event.preventDefault();
         const start = area.selectionStart;
         const end = area.selectionEnd;
-        area.value = `${area.value.slice(0, start)}    ${area.value.slice(end)}`;
-        area.selectionStart = area.selectionEnd = start + 4;
-        state.answers[ref.id] = area.value;
-        scheduleSave();
-        updateSheetButton();
-        updateProgress();
-        const count = $("#charCount");
-        if (count) count.textContent = `${area.value.length} 字`;
+        const value = area.value;
+        const lineStart = value.lastIndexOf(NEWLINE, start - 1) + 1;
+        const lineEnd = value.indexOf(NEWLINE, end);
+        const blockEnd = lineEnd === -1 ? value.length : lineEnd;
+
+        if (start !== end && value.slice(start, end).includes(NEWLINE)) {
+          const selected = value.slice(lineStart, blockEnd);
+          const lines = selected.split(NEWLINE);
+          const changed = lines.map(line => event.shiftKey ? line.replace(/^ {1,4}/, "") : "    " + line);
+          area.setRangeText(changed.join(NEWLINE), lineStart, blockEnd, "select");
+          syncArea();
+          return;
+        }
+
+        if (event.shiftKey) {
+          const line = value.slice(lineStart, blockEnd);
+          const match = line.match(/^ {1,4}/);
+          if (match) {
+            const remove = match[0].length;
+            area.setRangeText("", lineStart, lineStart + remove, "start");
+            area.selectionStart = Math.max(lineStart, start - remove);
+            area.selectionEnd = Math.max(lineStart, end - remove);
+            syncArea();
+          }
+          return;
+        }
+
+        area.setRangeText("    ", start, end, "end");
+        syncArea();
+        return;
+      }
+
+      if (event.key === "Enter" && !event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        const start = area.selectionStart;
+        const end = area.selectionEnd;
+        const value = area.value;
+        const lineStart = value.lastIndexOf(NEWLINE, start - 1) + 1;
+        const lineEnd = value.indexOf(NEWLINE, start);
+        const fullLine = value.slice(lineStart, lineEnd === -1 ? value.length : lineEnd);
+        const beforeCursor = value.slice(lineStart, start).replace(/[ ]+$/, "");
+        const withoutComment = beforeCursor.replace(/[ ]*#.*$/, "");
+        const indent = fullLine.match(/^[ ]*/)[0];
+        const extra = withoutComment.endsWith(":") ? "    " : "";
+        const insertion = NEWLINE + indent + extra;
+        area.setRangeText(insertion, start, end, "end");
+        syncArea();
+        area.selectionStart = area.selectionEnd = start + insertion.length;
       }
     });
     if (ref.key === "code") bindRunnerEvents(ref);
