@@ -2241,6 +2241,86 @@ window.BANK_MCQ = [
     "explain": "pygame 是用于 2D 游戏和多媒体应用开发的扩展库。",
     "point": "常用扩展库的用途",
     "trap": "pygame 不是数据分析库。"
+  },
+  {
+    "id": "m106",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于 Python 中的 lambda 表达式，下列描述正确的是？",
+    "options": [
+      "lambda 表达式只能包含单个表达式，不能包含多条语句",
+      "lambda 表达式不能使用任何参数",
+      "lambda 表达式必须有显式的 return 语句来返回结果",
+      "lambda 表达式只能用于排序操作，不能作为普通函数使用"
+    ],
+    "answer": 0,
+    "explain": "lambda 的语法是 lambda 参数: 表达式，冒号后只能写一个表达式，该表达式的结果会自动作为返回值，不需要也不能写 return。lambda 可以接收零个或多个参数，也可以作为普通函数对象用于任何需要函数的地方。",
+    "point": "lambda 表达式",
+    "trap": "lambda 的返回值是隐式的。"
+  },
+  {
+    "id": "m107",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "a=10; b=a; print(id(a)==id(b), type(a)) 的输出是？",
+    "options": [
+      "True <class 'int'>",
+      "False <class 'int'>",
+      "True <class 'str'>",
+      "False <class 'float'>"
+    ],
+    "answer": 0,
+    "explain": "b=a 让 b 和 a 引用同一个整数对象，所以 id(a)==id(b) 为 True；a 的值是 10，type(a) 是 <class 'int'>。",
+    "point": "变量引用与 id/type",
+    "trap": "赋值不是复制；b 和 a 指向同一对象。"
+  },
+  {
+    "id": "m108",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "下列选项中，属于 Python 关键字的是？",
+    "options": [
+      "def",
+      "print",
+      "input",
+      "math"
+    ],
+    "answer": 0,
+    "explain": "def 是定义函数的关键字；print、input 是内置函数；math 是标准库模块名。",
+    "point": "Python 关键字",
+    "trap": "内置函数和模块名不是关键字。"
+  },
+  {
+    "id": "m109",
+    "topic": "模块与标准库",
+    "diff": 2,
+    "q": "在 Python 中，当一个 .py 文件被直接运行时，该文件内部的 __name__ 变量的值是什么？",
+    "options": [
+      "该文件的文件名（不含 .py 后缀）",
+      "空字符串 \"\"",
+      "固定值 \"__main__\"",
+      "该文件所在的目录名"
+    ],
+    "answer": 2,
+    "explain": "每个模块都有 __name__ 属性。文件被直接运行时，__name__ 为 \"__main__\"；被其他模块 import 时，__name__ 才是模块名。这就是 if __name__ == \"__main__\": 的原理。",
+    "point": "__name__ 属性",
+    "trap": "直接运行是 __main__，被导入才是模块名。"
+  },
+  {
+    "id": "m110",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "下列关于 Python 语言特点的说法中，正确的是？",
+    "options": [
+      "Python 必须先把源代码编译成 .exe 文件才能运行",
+      "Python 是一种解释型、跨平台的高级语言",
+      "Python 每条语句都必须以分号结尾",
+      "Python 只能用于数值计算，不能处理文本"
+    ],
+    "answer": 1,
+    "explain": "Python 是解释型、跨平台的高级语言，源代码通常不需要先编译成 .exe；语句末尾的分号一般可以省略；Python 也能处理文本等多种数据。",
+    "point": "Python 语言特点",
+    "trap": "解释型不等于不能编译成可执行文件，但通常不需要。"
   }
 ];
 
@@ -3415,6 +3495,140 @@ window.BANK_CODE = [
       }
     ],
     "explain": "max 的 key 用 lambda 指定按 score 比较；列表推导式筛选。"
+  },
+  {
+    "id": "p25",
+    "topic": "函数与模块",
+    "group": "func",
+    "diff": 3,
+    "q": "递归判断素数",
+    "requirement": "输入一行空格分隔的正整数。定义递归函数 is_prime(n, d=2)：若 n<2 返回 False；若 d*d>n 返回 True；若 n%d==0 返回 False；否则递归调用 is_prime(n, d+1)。用 filter() 筛选素数，用 sorted() 升序排序。存在素数则用单个空格连接输出；否则输出 None。",
+    "ref": "def is_prime(n, d=2):\n    if n < 2:\n        return False\n    if d * d > n:\n        return True\n    if n % d == 0:\n        return False\n    return is_prime(n, d + 1)\n\nnums = list(map(int, input().split()))\nprimes = sorted(filter(is_prime, nums))\nif primes:\n    print(\" \".join(map(str, primes)))\nelse:\n    print(\"None\")",
+    "steps": [
+      "读取一行整数并转换为列表。",
+      "按题目要求写出递归函数的三个终止/判断分支。",
+      "用 filter(is_prime, nums) 筛选素数。",
+      "用 sorted 排序，空格连接输出；没有素数输出 None。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读取并转换整数列表",
+        "points": 2
+      },
+      {
+        "text": "n<2 返回 False",
+        "points": 1
+      },
+      {
+        "text": "d*d>n 返回 True",
+        "points": 1
+      },
+      {
+        "text": "n%d==0 返回 False",
+        "points": 1
+      },
+      {
+        "text": "递归调用 is_prime(n, d+1)",
+        "points": 1
+      },
+      {
+        "text": "正确使用 filter 筛选",
+        "points": 2
+      },
+      {
+        "text": "正确使用 sorted 升序",
+        "points": 1
+      },
+      {
+        "text": "输出格式正确（空格/None）",
+        "points": 1
+      }
+    ],
+    "explain": "filter 返回迭代器，sorted 可以直接接收；递归的终止条件是 n<2 或 d*d>n；1 不是素数，2 是最小的素数。"
+  },
+  {
+    "id": "p26",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "两行单词的共有单词",
+    "requirement": "输入两行文本，每行若干个由空格分隔的小写英文单词。分别统计每行各单词出现次数，找出两行都至少出现一次的单词，按字母升序用单个空格连接输出；没有共有单词则输出一个空行。",
+    "ref": "line1 = input().split()\nline2 = input().split()\n\ncount1 = {}\nfor word in line1:\n    count1[word] = count1.get(word, 0) + 1\n\ncount2 = {}\nfor word in line2:\n    count2[word] = count2.get(word, 0) + 1\n\ncommon = sorted(set(count1) & set(count2))\nprint(\" \".join(common))",
+    "steps": [
+      "读取两行并分别用 split 分词。",
+      "用字典统计两行中每个单词的出现次数。",
+      "用集合交集找出共有单词。",
+      "排序后用空格连接；没有共有单词时输出空行。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读取两行并拆分",
+        "points": 2
+      },
+      {
+        "text": "第一行词频统计正确",
+        "points": 2
+      },
+      {
+        "text": "第二行词频统计正确",
+        "points": 2
+      },
+      {
+        "text": "正确求出共有单词",
+        "points": 2
+      },
+      {
+        "text": "按字母升序排序",
+        "points": 1
+      },
+      {
+        "text": "输出格式正确（含空行）",
+        "points": 1
+      }
+    ],
+    "explain": "字典 get 用于首次出现的单词；set(count1) & set(count2) 取共有的键；join 空列表得到空字符串，print 输出空行。"
+  },
+  {
+    "id": "p27",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "课程成绩统计",
+    "requirement": "多行输入，每行格式为 学号,课程名,成绩，以空行结束。统计每门课程的选课人数和平均分。按课程名升序输出：课程名:选课人数X人,平均分Y.YY。若没有任何记录，输出 No records.",
+    "ref": "records = {}\n\nwhile True:\n    try:\n        line = input().strip()\n    except EOFError:\n        break\n    if line == \"\":\n        break\n\n    student_id, course, score = line.split(\",\")\n    score = float(score)\n\n    if course not in records:\n        records[course] = [0, 0.0]\n\n    records[course][0] += 1\n    records[course][1] += score\n\nif not records:\n    print(\"No records.\")\nelse:\n    for course in sorted(records):\n        count, total = records[course]\n        print(f\"{course}:选课人数{count}人,平均分{total / count:.2f}\")",
+    "steps": [
+      "循环读取，遇空行或 EOF 结束。",
+      "按逗号拆成学号、课程名、成绩并转换成绩。",
+      "用字典保存每门课的人数和总分。",
+      "按课程名排序，计算平均分并保留两位小数；无记录输出 No records."
+    ],
+    "rubric": [
+      {
+        "text": "循环读取并以空行/EOF 结束",
+        "points": 2
+      },
+      {
+        "text": "正确拆分并转换成绩",
+        "points": 2
+      },
+      {
+        "text": "字典累计人数和总分",
+        "points": 3
+      },
+      {
+        "text": "按课程名升序排序",
+        "points": 1
+      },
+      {
+        "text": "输出格式和两位小数正确",
+        "points": 1
+      },
+      {
+        "text": "无记录输出 No records.",
+        "points": 1
+      }
+    ],
+    "explain": "用字典保存 [人数, 总分]；sorted(records) 按课程名排序；平均分用 .2f 保留两位小数；空输入输出 No records.。"
   }
 ];
 
@@ -3529,7 +3743,10 @@ self.onmessage = function (event) {
     p21: "2",
     p22: "the quick the lazy the dog",
     p23: "A man a plan a canal Panama",
-    p24: ""
+    p24: "",
+    p25: "10 3 7 4 11 1 2",
+    p26: ["apple banana apple", "banana cherry apple"].join(String.fromCharCode(10)),
+    p27: ["S001,Math,85.5", "S002,English,90.0", "S003,Math,78.0", "S004,Physics,88.0", "S005,English,82.5"].join(String.fromCharCode(10))
   };
 
   const bankMap = {
