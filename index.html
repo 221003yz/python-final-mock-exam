@@ -4700,7 +4700,7 @@ self.onmessage = function (event) {
           <pre id="runOutput" class="runner-output">点击“运行代码”查看输出和报错。</pre>
         </div>
       </div>
-      <div class="runner-hint">支持基础语法、math、random、collections；运行结果只用于自查，不计入分数。</div>
+      <div class="runner-hint">支持基础语法、math、random、collections；常见大小写/全角符号会自动修正，运行结果只用于自查。</div>
     </div>`;
   }
 
@@ -4947,6 +4947,142 @@ self.onmessage = function (event) {
     });
   }
 
+  const PY_KEYWORDS = new Set([
+    "return", "if", "elif", "else", "for", "while", "def", "class", "import", "from", "as",
+    "in", "is", "not", "and", "or", "try", "except", "finally", "with", "lambda", "global",
+    "nonlocal", "pass", "break", "continue", "print", "input", "async", "await", "del"
+  ]);
+
+  const FULLWIDTH_PUNCT = {
+    "：": ":", "（": "(", "）": ")", "，": ",", "；": ";", "、": ","
+  };
+
+  function preprocessPython(source) {
+    const NEWLINE = String.fromCharCode(10);
+    const BACKSLASH = String.fromCharCode(92);
+    const lines = String(source == null ? "" : source).split(NEWLINE);
+    const fixes = [];
+    const isAlpha = ch => (ch >= "A" && ch <= "Z") || (ch >= "a" && ch <= "z") || ch === "_";
+    const isDigit = ch => ch >= "0" && ch <= "9";
+
+    const outLines = lines.map((line, lineIndex) => {
+      let out = "";
+      let i = 0;
+      let quote = null;
+      let comment = false;
+      while (i < line.length) {
+        const ch = line[i];
+        if (comment) {
+          out += ch;
+          i += 1;
+          continue;
+        }
+        if (quote) {
+          out += ch;
+          if (ch === BACKSLASH && i + 1 < line.length) {
+            out += line[i + 1];
+            i += 2;
+            continue;
+          }
+          if (ch === quote) quote = null;
+          i += 1;
+          continue;
+        }
+        if (ch === "#") {
+          comment = true;
+          out += ch;
+          i += 1;
+          continue;
+        }
+        if (ch === "'" || ch === '"') {
+          quote = ch;
+          out += ch;
+          i += 1;
+          continue;
+        }
+        if (Object.prototype.hasOwnProperty.call(FULLWIDTH_PUNCT, ch)) {
+          const to = FULLWIDTH_PUNCT[ch];
+          out += to;
+          fixes.push({ line: lineIndex + 1, from: ch, to, note: "全角标点" });
+          i += 1;
+          continue;
+        }
+        if (isAlpha(ch)) {
+          let j = i + 1;
+          while (j < line.length && (isAlpha(line[j]) || isDigit(line[j]))) j += 1;
+          const word = line.slice(i, j);
+          const lower = word.toLowerCase();
+          if (word !== lower && PY_KEYWORDS.has(lower)) {
+            out += lower;
+            fixes.push({ line: lineIndex + 1, from: word, to: lower, note: "Python 区分大小写" });
+          } else {
+            out += word;
+          }
+          i = j;
+          continue;
+        }
+        out += ch;
+        i += 1;
+      }
+      return out;
+    });
+
+    return { code: outLines.join(NEWLINE), fixes };
+  }
+
+  function formatPythonFixes(fixes) {
+    if (!fixes || !fixes.length) return "";
+    const NL = String.fromCharCode(10);
+    const seen = new Set();
+    const unique = [];
+    fixes.forEach(fix => {
+      const key = `${fix.line}|${fix.from}|${fix.to}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      unique.push(fix);
+    });
+    const lines = unique.slice(0, 6).map(fix => `第 ${fix.line} 行：${fix.from} → ${fix.to}（${fix.note}）`);
+    if (unique.length > 6) lines.push(`另有 ${unique.length - 6} 处已修正`);
+    return "[已自动修正]" + NL + lines.join(NL);
+  }
+
+  function getPythonErrorHint(message, lineText) {
+    const line = String(lineText || "").trim();
+    if (message.indexOf("SyntaxError") >= 0 || message.indexOf("bad input") >= 0) {
+      const blocks = ["if", "elif", "else", "for", "while", "def", "class", "try", "except", "finally", "with"];
+      const isBlock = blocks.some(key => line === key || line.startsWith(key + " ") || line.startsWith(key + ":"));
+      if (isBlock && !line.endsWith(":")) {
+        return "这一行像是 if/for/def 等语句，末尾可能缺少冒号 `:`。";
+      }
+      if (line.startsWith("if ") || line.startsWith("elif ") || line.startsWith("while ")) {
+        const cleaned = line.replace(/==|!=|<=|>=/g, "");
+        if (cleaned.indexOf("=") >= 0) {
+          return "条件判断应使用 `==`，不是赋值号 `=`。";
+        }
+      }
+      return "检查这一行的拼写、大小写和符号；Python 关键字必须小写，语句末尾该加冒号时要加 `:`。";
+    }
+    if (message.indexOf("IndentationError") >= 0) {
+      return "检查缩进：同一层代码缩进要一致，建议统一用 4 个空格。";
+    }
+    if (message.indexOf("NameError") >= 0) {
+      return "检查变量名、函数名拼写和大小写；字符串内容要加引号。";
+    }
+    if (message.indexOf("TypeError") >= 0) {
+      return "检查参与运算的数据类型是否一致，必要时用 int()、float()、str() 转换。";
+    }
+    if (message.indexOf("ValueError") >= 0) {
+      return "检查传给函数的字符串或数值是否符合要求。";
+    }
+    if (message.indexOf("ZeroDivisionError") >= 0) {
+      return "除数不能为 0。";
+    }
+    if (message.indexOf("TimeLimitError") >= 0) {
+      return "程序可能在死循环，检查 while/for 的结束条件。";
+    }
+    return "";
+  }
+
   async function runPythonCode(ref) {
     if (codeRunning) return;
     const area = $("#answerArea");
@@ -4956,14 +5092,23 @@ self.onmessage = function (event) {
     const button = $("#runBtn");
     if (!area || !outputEl || !statusEl || !button) return;
 
-    const code = area.value;
-    if (!code.trim()) {
+    const NEWLINE = String.fromCharCode(10);
+    const originalCode = area.value;
+    if (!originalCode.trim()) {
       outputEl.textContent = "[错误] 请先在代码编辑区写入代码。";
       outputEl.classList.add("error");
       statusEl.textContent = "未运行";
       statusEl.className = "run-status err";
       return;
     }
+
+    const pre = preprocessPython(originalCode);
+    if (pre.fixes.length) {
+      area.value = pre.code;
+      area.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const code = pre.code;
+    const fixNotice = formatPythonFixes(pre.fixes);
 
     codeRunning = true;
     area.readOnly = true;
@@ -4982,27 +5127,45 @@ self.onmessage = function (event) {
       if (result.truncated) notes.push("[提示] 输出过多，已截断显示。");
 
       if (result.ok) {
-        const text = [result.out.trim(), ...notes].filter(Boolean).join("\n");
+        const output = [fixNotice, result.out.trim()].filter(Boolean).join(NEWLINE);
+        const text = [output, ...notes].filter(Boolean).join(NEWLINE);
         outputEl.textContent = text || "(程序运行成功，没有输出)";
         outputEl.classList.remove("error");
-        statusEl.textContent = text ? "运行成功" : "运行成功（无输出）";
+        statusEl.textContent = result.out.trim() ? "运行成功" : "运行成功（无输出）";
         statusEl.className = "run-status ok";
       } else {
         const message = result.err || "未知错误";
         const lineMatch = message.match(/on line ([0-9]+)/);
+        const lineNumber = lineMatch ? Number(lineMatch[1]) : null;
+        const lineText = lineNumber ? code.split(NEWLINE)[lineNumber - 1] || "" : "";
+        const hint = getPythonErrorHint(message, lineText);
         const parts = [];
+        if (fixNotice) parts.push(fixNotice);
         if (result.out && result.out.trim()) parts.push(result.out.trim());
         parts.push(`[错误] ${message}`);
+        if (lineNumber && lineText) parts.push(`第 ${lineNumber} 行：${lineText.trim()}`);
+        if (hint) parts.push(`[提示] ${hint}`);
         parts.push(...notes);
-        outputEl.textContent = parts.join("\n");
+        outputEl.textContent = parts.join(NEWLINE);
         outputEl.classList.add("error");
-        statusEl.textContent = lineMatch ? `运行出错（第 ${lineMatch[1]} 行）` : "运行出错";
+        statusEl.textContent = lineMatch ? `运行出错（第 ${lineNumber} 行）` : "运行出错";
         statusEl.className = "run-status err";
       }
     } catch (error) {
       if (!outputEl.isConnected) return;
       const message = error && error.toString ? error.toString() : String(error);
-      outputEl.textContent = `[错误] ${message}`;
+      const lineMatch = message.match(/on line ([0-9]+)/);
+      const lineNumber = lineMatch ? Number(lineMatch[1]) : null;
+      const parts = [];
+      if (fixNotice) parts.push(fixNotice);
+      parts.push(`[错误] ${message}`);
+      if (lineNumber) {
+        const lineText = code.split(NEWLINE)[lineNumber - 1] || "";
+        if (lineText) parts.push(`第 ${lineNumber} 行：${lineText.trim()}`);
+        const hint = getPythonErrorHint(message, lineText);
+        if (hint) parts.push(`[提示] ${hint}`);
+      }
+      outputEl.textContent = parts.filter(Boolean).join(NEWLINE);
       outputEl.classList.add("error");
       statusEl.textContent = message.indexOf("TimeLimitError") >= 0 ? "运行超时" : "运行器错误";
       statusEl.className = "run-status err";
