@@ -2482,6 +2482,470 @@ window.BANK_MCQ = [
     "explain": "模块被导入时，__name__ 的值是模块名（文件名去掉 .py 后缀），即 \"my_math\"；只有直接运行时才是 \"__main__\"。",
     "point": "__name__ 属性",
     "trap": "导入时是模块名，不是 __main__。"
+  },
+  {
+    "id": "m116",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "Python 自带的集成开发环境（IDE）是？",
+    "options": [
+      "IDLE",
+      "PyCharm",
+      "VS Code",
+      "Jupyter Notebook"
+    ],
+    "answer": 0,
+    "explain": "IDLE 是 Python 安装包自带的简易 IDE，可以编写、运行和调试 Python 程序；PyCharm、VS Code、Jupyter Notebook 是第三方工具或环境。",
+    "point": "Python 开发环境",
+    "trap": "IDLE 是自带工具，不是第三方软件。"
+  },
+  {
+    "id": "m117",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "Python 源程序文件常用的扩展名是？",
+    "options": [
+      ".exe",
+      ".java",
+      ".html",
+      ".py"
+    ],
+    "answer": 3,
+    "explain": "Python 源文件通常保存为 .py；.pyw 也常见于 Windows 图形界面程序。.pyc 是编译后的字节码文件，不是源文件。",
+    "point": "Python 文件类型",
+    "trap": "不要把 .pyc 字节码文件当成源文件。"
+  },
+  {
+    "id": "m118",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "执行 int(3.56) 的结果是？",
+    "options": [
+      "3.56",
+      "报错",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explain": "int() 从浮点数创建整数时会截断小数部分，不是四舍五入，所以 int(3.56) 得 3；round(3.56) 才是 4。",
+    "point": "int() 类型转换",
+    "trap": "int() 是截断，不是四舍五入。"
+  },
+  {
+    "id": "m119",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "表达式 True + 1 的值是？",
+    "options": [
+      "报错",
+      "2",
+      "1",
+      "True"
+    ],
+    "answer": 1,
+    "explain": "bool 是 int 的子类，True 当作 1，False 当作 0，所以 True + 1 = 2。",
+    "point": "bool 与 int",
+    "trap": "True 参与算术运算时是 1，不是字符串。"
+  },
+  {
+    "id": "m120",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "表达式 0b1010 的值是？",
+    "options": [
+      "10",
+      "1010",
+      "8",
+      "12"
+    ],
+    "answer": 0,
+    "explain": "0b 前缀表示二进制，1010₂ = 8 + 2 = 10。0o12 表示八进制的 10，0xA 表示十六进制的 10。",
+    "point": "进制字面值",
+    "trap": "0b 是二进制，0o 是八进制，0x 是十六进制。"
+  },
+  {
+    "id": "m121",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "a=[1,2]; b=[1,2] 后，表达式 a==b 和 a is b 的值分别是？",
+    "options": [
+      "False 和 True",
+      "True 和 True",
+      "False 和 False",
+      "True 和 False"
+    ],
+    "answer": 3,
+    "explain": "== 比较两个列表的值是否相等，a 和 b 内容相同，所以 a==b 为 True；is 比较是否为同一个对象，a 和 b 是两个不同的列表对象，所以 a is b 为 False。",
+    "point": "== 与 is",
+    "trap": "对不可变小整数，is 可能为 True；不要用 is 判断值相等。"
+  },
+  {
+    "id": "m122",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "表达式 eval('2 + 3 * 4') 的值是？",
+    "options": [
+      "24",
+      "报错",
+      "14",
+      "20"
+    ],
+    "answer": 2,
+    "explain": "eval() 把字符串当成 Python 表达式求值，2 + 3 * 4 = 14。",
+    "point": "eval 函数",
+    "trap": "eval 会按 Python 运算符优先级计算。"
+  },
+  {
+    "id": "m123",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "表达式 chr(ord('A') + 1) 的结果是？",
+    "options": [
+      "'b'",
+      "'B'",
+      "'A'",
+      "66"
+    ],
+    "answer": 1,
+    "explain": "ord('A') 得到 65，加 1 为 66，chr(66) 得到 'B'。",
+    "point": "ord 与 chr",
+    "trap": "大小写字母编码相差 32，'a' 是 97。"
+  },
+  {
+    "id": "m124",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "表达式 '{:.2f}'.format(3.14159) 的结果是？",
+    "options": [
+      "'3.14'",
+      "'3.142'",
+      "3.14",
+      "'3.14159'"
+    ],
+    "answer": 0,
+    "explain": "格式说明 :.2f 表示保留两位小数并四舍五入，format 返回字符串 '3.14'。",
+    "point": "字符串格式化",
+    "trap": "格式化结果是字符串，不是浮点数。"
+  },
+  {
+    "id": "m125",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "x=3.14; y=int(x) 执行后，x 和 y 的类型分别是？",
+    "options": [
+      "int 和 float",
+      "float 和 float",
+      "int 和 int",
+      "float 和 int"
+    ],
+    "answer": 3,
+    "explain": "int(x) 生成一个新的 int 对象赋给 y，不会改变 x 本身；x 仍是 float，y 是 int。",
+    "point": "类型转换不改变原对象",
+    "trap": "转换函数不会原地改变原变量。"
+  },
+  {
+    "id": "m126",
+    "topic": "控制结构",
+    "diff": 2,
+    "q": "判断年份 year 是否为闰年，正确的条件表达式是？",
+    "options": [
+      "year % 4 == 0 or year % 400 == 0",
+      "year % 100 == 0 or year % 4 == 0",
+      "year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)",
+      "year % 4 == 0 and year % 100 == 0"
+    ],
+    "answer": 2,
+    "explain": "闰年规则：能被 400 整除，或者能被 4 整除但不能被 100 整除。所以写成 year%400==0 or (year%4==0 and year%100!=0)。",
+    "point": "逻辑运算与闰年",
+    "trap": "能被 100 整除但不能被 400 整除的年份（如 1900）不是闰年。"
+  },
+  {
+    "id": "m127",
+    "topic": "控制结构",
+    "diff": 1,
+    "q": "成绩等级规则：90 及以上为 A，80~89 为 B，70~79 为 C，60~69 为 D，60 以下为 E。输入 85 时，正确的 if-elif 结构输出？",
+    "options": [
+      "D",
+      "B",
+      "A",
+      "C"
+    ],
+    "answer": 1,
+    "explain": "85 不满足 score>=90，满足 elif score>=80，因此输出 B。多分支会执行第一个成立的分支。",
+    "point": "if-elif-else",
+    "trap": "条件从上到下判断，顺序写错会得到错误等级。"
+  },
+  {
+    "id": "m128",
+    "topic": "控制结构",
+    "diff": 1,
+    "q": "坐标点 (x, y)=(-3, 5) 位于第几象限？",
+    "options": [
+      "第二象限",
+      "第一象限",
+      "第三象限",
+      "第四象限"
+    ],
+    "answer": 0,
+    "explain": "x<0 且 y>0，位于第二象限。四象限符号依次为：(+,+) 第一、(-,+) 第二、(-,-) 第三、(+,-) 第四。",
+    "point": "多分支判断",
+    "trap": "先判断 x、y 的正负，不要只看绝对值。"
+  },
+  {
+    "id": "m129",
+    "topic": "控制结构",
+    "diff": 2,
+    "q": "已知 x=0，表达式 x != 0 and 1/x > 0 的结果是？",
+    "options": [
+      "True",
+      "ZeroDivisionError",
+      "None",
+      "False（不会执行 1/x）"
+    ],
+    "answer": 3,
+    "explain": "and 具有短路求值：左边 x != 0 为 False，整个表达式直接为 False，不会再计算右边的 1/x，所以不会报除零错误。",
+    "point": "短路求值",
+    "trap": "or 在左边为真时也会短路。"
+  },
+  {
+    "id": "m130",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "表达式 [x**3 for x in range(2, 10, 2)] 的结果是？",
+    "options": [
+      "[2, 4, 6, 8]",
+      "[4, 16, 36, 64]",
+      "[8, 64, 216, 512]",
+      "[8, 27, 64, 125]"
+    ],
+    "answer": 2,
+    "explain": "range(2,10,2) 产生 2,4,6,8，立方分别是 8,64,216,512。",
+    "point": "列表推导式",
+    "trap": "range 终点 10 不包含。"
+  },
+  {
+    "id": "m131",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "执行 [v for v in [1, 1.5, 2, 2.5, 3] if isinstance(v, int)] 的结果是？",
+    "options": [
+      "[1, 2, 3, 1.5, 2.5]",
+      "[1, 2, 3]",
+      "[1.5, 2.5]",
+      "[1, 1.5, 2, 2.5, 3]"
+    ],
+    "answer": 1,
+    "explain": "isinstance(v, int) 只保留整数类型的元素，1.5 和 2.5 是 float，被过滤掉，结果是 [1,2,3]。",
+    "point": "列表推导式与 isinstance",
+    "trap": "bool 是 int 的子类，但这里没有 bool 元素。"
+  },
+  {
+    "id": "m132",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "fruits=['苹果','梨','香蕉','西瓜']; item=fruits.pop(1) 执行后，item 和 fruits 分别是？",
+    "options": [
+      "'梨' 和 ['苹果','香蕉','西瓜']",
+      "'香蕉' 和 ['苹果','梨','西瓜']",
+      "'西瓜' 和 ['苹果','梨','香蕉']",
+      "'梨' 和 ['苹果','梨','香蕉','西瓜']"
+    ],
+    "answer": 0,
+    "explain": "pop(1) 删除并返回下标 1 的元素 '梨'，原列表变为 ['苹果','香蕉','西瓜']。",
+    "point": "pop 方法",
+    "trap": "pop() 不写下标才删除末尾元素。"
+  },
+  {
+    "id": "m133",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "nums=[1,2,3]; nums[1:2]=[7,8]; print(nums) 的输出是？",
+    "options": [
+      "[1, 7, 8, 2, 3]",
+      "[1, 7, 8]",
+      "[1, 2, 7, 8, 3]",
+      "[1, 7, 8, 3]"
+    ],
+    "answer": 3,
+    "explain": "切片 [1:2] 选中下标 1 的元素 2，用 [7,8] 替换后列表变成 [1,7,8,3]。",
+    "point": "切片赋值",
+    "trap": "切片替换的元素个数可以变化。"
+  },
+  {
+    "id": "m134",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "d={'a':1, 'b':2}，表达式 d.get('c', 0) 的值是？",
+    "options": [
+      "报错 KeyError",
+      "'c'",
+      "0",
+      "None"
+    ],
+    "answer": 2,
+    "explain": "get(键, 默认值) 在键不存在时返回默认值 0；直接写 d['c'] 才会报 KeyError。",
+    "point": "字典 get",
+    "trap": "不提供默认值时 get 返回 None。"
+  },
+  {
+    "id": "m135",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "d={'a':1, 'b':2}; v=d.pop('a') 执行后，v 和 d 分别是？",
+    "options": [
+      "报错和 {'a': 1, 'b': 2}",
+      "1 和 {'b': 2}",
+      "None 和 {'b': 2}",
+      "1 和 {'a': 1, 'b': 2}"
+    ],
+    "answer": 1,
+    "explain": "pop('a') 删除键 'a' 并返回对应的值 1，字典剩下 {'b': 2}。",
+    "point": "字典 pop",
+    "trap": "pop 不存在的键会报 KeyError。"
+  },
+  {
+    "id": "m136",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "scores={'赵元':90,'袁钟':83,'陈茜':91}，表达式 {k:v for k,v in scores.items() if v>=90} 的结果是？",
+    "options": [
+      "{'赵元': 90, '陈茜': 91}",
+      "{'袁钟': 83}",
+      "['赵元', '陈茜']",
+      "[90, 91]"
+    ],
+    "answer": 0,
+    "explain": "字典推导式遍历 items()，筛选值 v>=90 的键值对，结果是 {'赵元':90,'陈茜':91}。",
+    "point": "字典推导式",
+    "trap": "结果仍是字典，不是列表。"
+  },
+  {
+    "id": "m137",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "在 Python 中，创建一个空集合应使用？",
+    "options": [
+      "{}",
+      "[]",
+      "()",
+      "set()"
+    ],
+    "answer": 3,
+    "explain": "{} 创建的是空字典，不是空集合；空集合必须写 set()，空列表是 []，空元组是 ()。",
+    "point": "集合创建",
+    "trap": "{} 的类型是 dict。"
+  },
+  {
+    "id": "m138",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "s={1,2,3}; 执行 print(s[0]) 的结果是？",
+    "options": [
+      "2",
+      "None",
+      "报错 TypeError",
+      "1"
+    ],
+    "answer": 2,
+    "explain": "集合是无序的，不是序列，不支持用下标访问，会抛出 TypeError。可以用 for 遍历，或先转成 list 再访问。",
+    "point": "集合无序性",
+    "trap": "集合不能索引，也不能切片。"
+  },
+  {
+    "id": "m139",
+    "topic": "函数与模块",
+    "diff": 3,
+    "q": "def add(x, lst=[]): lst.append(x); return lst。连续执行 print(add(1)); print(add(2)) 的输出是？",
+    "options": [
+      "报错",
+      "[1] 然后 [1, 2]",
+      "[1] 然后 [2]",
+      "[1] 然后 [1]"
+    ],
+    "answer": 1,
+    "explain": "默认参数在函数定义时只创建一次。两次调用共用同一个默认列表：第一次变成 [1]，第二次在原列表上追加 2，变成 [1,2]。应避免用列表作默认值，可写 lst=None 并在函数内判断。",
+    "point": "可变默认参数",
+    "trap": "默认参数不是每次调用都重新创建。"
+  },
+  {
+    "id": "m140",
+    "topic": "函数与模块",
+    "diff": 3,
+    "q": "def modify(lst): lst.append(4); lst = lst + [5]; lst += [6]; return lst; original=[1,2,3]; result=modify(original)。original 和 result 分别是？",
+    "options": [
+      "[1,2,3,4] 和 [1,2,3,4,5,6]",
+      "[1,2,3,4,5,6] 和 [1,2,3,4,5,6]",
+      "[1,2,3] 和 [1,2,3,4,5,6]",
+      "[1,2,3,4] 和 [1,2,3,4]"
+    ],
+    "answer": 0,
+    "explain": "append(4) 原地修改 original，所以 original 变成 [1,2,3,4]；lst = lst + [5] 创建新列表并让局部变量 lst 指向新对象，之后的 += [6] 修改的是新列表，不再影响 original；返回的新列表是 [1,2,3,4,5,6]。",
+    "point": "可变对象与重新绑定",
+    "trap": "lst + [5] 创建新列表，而 append 是原地修改。"
+  },
+  {
+    "id": "m141",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "def f(a, *, b=2): return a + b。下列调用正确的是？",
+    "options": [
+      "f(1, 3)",
+      "f(a=1, 3)",
+      "f(1, b)",
+      "f(1, b=3)"
+    ],
+    "answer": 3,
+    "explain": "* 后面的 b 是仅限关键字参数，必须用 b=... 传递，所以 f(1, b=3) 正确，返回 4；f(1,3) 会报 TypeError。",
+    "point": "仅限关键字参数",
+    "trap": "* 不是乘号，是参数分隔符。"
+  },
+  {
+    "id": "m142",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "表达式 list(map(lambda x, y: x + y, [1,2], [10,20])) 和 list(filter(lambda x: x % 2 == 0, range(6))) 的结果分别是？",
+    "options": [
+      "[1, 2, 10, 20] 和 [0, 2, 4]",
+      "[12, 24] 和 [0, 2, 4]",
+      "[11, 22] 和 [0, 2, 4]",
+      "[11, 22] 和 [2, 4]"
+    ],
+    "answer": 2,
+    "explain": "map 对两个列表对应元素相加，得到 [11,22]；filter 保留 range(6) 中满足 x%2==0 的 0,2,4。",
+    "point": "map 与 filter",
+    "trap": "map/filter 返回迭代器，需用 list() 转成列表。"
+  },
+  {
+    "id": "m143",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "表达式 sorted(['apple', 'fig', 'banana'], key=len) 的结果是？",
+    "options": [
+      "['fig', 'banana', 'apple']",
+      "['fig', 'apple', 'banana']",
+      "['apple', 'banana', 'fig']",
+      "['banana', 'apple', 'fig']"
+    ],
+    "answer": 1,
+    "explain": "key=len 表示按字符串长度排序：'fig' 长度 3 排第一；'apple' 和 'banana' 长度都是 5，sorted 稳定，保留原顺序，所以是 ['fig','apple','banana']。",
+    "point": "sorted 的 key 参数",
+    "trap": "长度相同时按原顺序；按字母序则不要用 key=len。"
+  },
+  {
+    "id": "m144",
+    "topic": "模块与标准库",
+    "diff": 2,
+    "q": "包 my_package 中有模块 module1，module1 中定义了函数 function1。使用 import 语句导入后，正确调用 function1 的写法是？",
+    "options": [
+      "import my_package.module1; my_package.module1.function1()",
+      "import my_package.module1; function1()",
+      "import my_package; my_package.function1()",
+      "from my_package import module1; module1()"
+    ],
+    "answer": 0,
+    "explain": "import my_package.module1 导入包中的模块，需要通过完整路径 my_package.module1.function1() 调用；直接写 function1() 未导入到当前命名空间。",
+    "point": "包与模块导入",
+    "trap": "import 包.模块 不会把函数名直接带入当前命名空间。"
   }
 ];
 
@@ -2747,6 +3211,186 @@ window.BANK_SHORT = [
       }
     ],
     "explain": "模块是文件，包是目录；__init__.py 是包的标识，也可做初始化。"
+  },
+  {
+    "id": "s20",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "== 和 is 有什么区别？请举例说明。",
+    "ref": "== 比较两个对象的值是否相等；is 比较两个变量是否引用同一个对象（内存地址相同）。例如 a=[1,2]; b=[1,2] 时 a==b 为 True，但 a is b 为 False；若 b=a，则 a is b 为 True。小整数和短字符串可能因缓存出现 is 为 True，不能据此判断值相等。",
+    "rubric": [
+      {
+        "text": "说明 == 比较值",
+        "points": 2
+      },
+      {
+        "text": "说明 is 比较是否同一对象",
+        "points": 2
+      },
+      {
+        "text": "正确举例",
+        "points": 1
+      }
+    ],
+    "explain": "id() 可以查看对象标识；不要用 is 代替 == 做值比较。"
+  },
+  {
+    "id": "s21",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "比较列表方法 append、extend、insert 的区别；pop 和 remove 有什么区别？",
+    "ref": "append(x) 把 x 作为一个整体元素加到末尾；extend(iterable) 把可迭代对象中的每个元素依次加入；insert(i,x) 在指定下标 i 处插入 x。pop() 按下标删除并返回被删除元素（默认末尾）；remove(x) 按值删除第一个匹配元素，找不到会报 ValueError，不返回值。",
+    "rubric": [
+      {
+        "text": "正确说明 append 与 extend 的区别",
+        "points": 2
+      },
+      {
+        "text": "说明 insert 的作用",
+        "points": 1
+      },
+      {
+        "text": "正确说明 pop 与 remove 的区别",
+        "points": 2
+      }
+    ],
+    "explain": "append([4,5]) 会把列表作为一个元素加入；extend([4,5]) 会把 4、5 分别加入。"
+  },
+  {
+    "id": "s22",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "字典的 d[key] 和 d.get(key, default) 有什么区别？keys()、values()、items() 分别返回什么？",
+    "ref": "d[key] 在键不存在时抛出 KeyError；d.get(key, default) 不存在时返回 default（未提供则 None），不会报错。keys() 返回所有键的视图，values() 返回所有值的视图，items() 返回所有 (键, 值) 元组的视图，可用于遍历。",
+    "rubric": [
+      {
+        "text": "说明 [] 键不存在会报 KeyError",
+        "points": 2
+      },
+      {
+        "text": "说明 get 返回默认值或 None",
+        "points": 1
+      },
+      {
+        "text": "正确说明 keys/values/items",
+        "points": 2
+      }
+    ],
+    "explain": "遍历字典键值对常用 for k, v in d.items():。"
+  },
+  {
+    "id": "s23",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "简述集合（set）的主要特点和常用运算，并说明如何创建空集合。",
+    "ref": "集合元素不重复、无序，元素必须是不可变对象；不能通过下标访问。常用运算：| 并集、& 交集、- 差集、^ 对称差集；方法 add/remove/discard/update/clear。空集合必须用 set() 创建，因为 {} 是空字典。",
+    "rubric": [
+      {
+        "text": "说明集合不重复、无序",
+        "points": 2
+      },
+      {
+        "text": "说明常用运算或方法",
+        "points": 2
+      },
+      {
+        "text": "说明空集合用 set()",
+        "points": 1
+      }
+    ],
+    "explain": "集合适合去重和成员判断；列表、字典不能直接放进集合作为元素。"
+  },
+  {
+    "id": "s24",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "简述 Python 函数的常见参数类型：位置参数、关键字参数、默认值参数、*args、**kwargs。",
+    "ref": "位置参数按顺序传递；关键字参数按参数名传递，关键字参数后面不能再跟位置参数；默认值参数在定义时给形参默认值，必须从右往左设置；*args 把多余位置参数收集成元组；**kwargs 把多余关键字参数收集成字典。",
+    "rubric": [
+      {
+        "text": "说明位置参数和关键字参数",
+        "points": 2
+      },
+      {
+        "text": "说明默认值参数规则",
+        "points": 2
+      },
+      {
+        "text": "说明 *args 和 **kwargs",
+        "points": 1
+      }
+    ],
+    "explain": "例如 def f(a, b=2, *args, **kwargs) 中，a 必传，b 默认 2，args 收多余位置参数，kwargs 收多余关键字参数。"
+  },
+  {
+    "id": "s25",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "什么是 lambda 表达式？它常与哪些内置函数配合使用？请举例说明。",
+    "ref": "lambda 是匿名函数，语法 lambda 参数: 表达式，冒号后只能有一个表达式，结果自动作为返回值。常与 map、filter、sorted 配合：list(map(lambda x:x*x,[1,2,3])) 得 [1,4,9]；list(filter(lambda x:x%2==0,range(6))) 得 [0,2,4]；sorted(words,key=len) 或 key=lambda s:...。",
+    "rubric": [
+      {
+        "text": "说明 lambda 是匿名函数及语法",
+        "points": 2
+      },
+      {
+        "text": "说明只能包含一个表达式",
+        "points": 1
+      },
+      {
+        "text": "正确说明 map/filter/sorted 的配合并举例",
+        "points": 2
+      }
+    ],
+    "explain": "lambda 适合简单的一次性函数；复杂逻辑仍建议用 def 定义。"
+  },
+  {
+    "id": "s26",
+    "topic": "函数与模块",
+    "diff": 3,
+    "q": "为什么函数默认参数不建议使用列表、字典等可变对象？应如何改写？",
+    "ref": "默认参数只在函数定义时创建一次，多次调用共用同一个对象；若在函数内修改它，会影响后续调用。应使用 None 作为默认值，在函数内判断 if lst is None: lst=[]，再使用列表。",
+    "rubric": [
+      {
+        "text": "说明默认参数只在定义时创建一次",
+        "points": 2
+      },
+      {
+        "text": "说明多次调用共享、会相互影响",
+        "points": 2
+      },
+      {
+        "text": "给出 None 改写方法",
+        "points": 1
+      }
+    ],
+    "explain": "def add(x, lst=None): if lst is None: lst=[]; lst.append(x); return lst。"
+  },
+  {
+    "id": "s27",
+    "topic": "控制结构",
+    "diff": 1,
+    "q": "说明 for 循环和 while 循环的适用场景，以及 break、continue 的区别。",
+    "ref": "for 适合循环次数确定或遍历序列/可迭代对象；while 适合循环次数不确定、由条件控制的场景。break 立即结束整个当前循环；continue 只结束本轮，进入下一轮。",
+    "rubric": [
+      {
+        "text": "说明 for 的适用场景",
+        "points": 1
+      },
+      {
+        "text": "说明 while 的适用场景",
+        "points": 1
+      },
+      {
+        "text": "说明 break 与 continue 的区别",
+        "points": 2
+      },
+      {
+        "text": "表达清楚",
+        "points": 1
+      }
+    ],
+    "explain": "break 只跳出它所在的那一层循环；continue 不会结束循环。"
   }
 ];
 
@@ -3057,6 +3701,121 @@ window.BANK_FIX = [
       }
     ],
     "explain": "import 模块名 导入整个模块，成员要通过模块名访问；from my_module import add 才能直接调用 add。"
+  },
+  {
+    "id": "c16",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列函数想每次调用返回只含本次新元素的列表，但输出不符合预期。请修改。",
+    "code": "def add(item, lst=[]):\n    lst.append(item)\n    return lst\n\nprint(add(1))\nprint(add(2))",
+    "errors": [
+      "默认参数 lst=[] 只在函数定义时创建一次，两次调用共用同一个列表，第二次输出 [1,2]，不是预期的 [2]。",
+      "应改为 lst=None，并在函数内判断 if lst is None: lst = []。"
+    ],
+    "fixed": "def add(item, lst=None):\n    if lst is None:\n        lst = []\n    lst.append(item)\n    return lst\n\nprint(add(1))\nprint(add(2))",
+    "rubric": [
+      {
+        "text": "指出默认列表被多次调用共享",
+        "points": 3
+      },
+      {
+        "text": "改成 None 并在函数内创建新列表",
+        "points": 2
+      }
+    ],
+    "explain": "默认参数在定义时求值一次；用 None 可以避免共享可变对象。"
+  },
+  {
+    "id": "c17",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列函数定义运行报错，请改正。",
+    "code": "def greet(name=\"同学\", age):\n    print(name, age)\n\ngreet(18)",
+    "errors": [
+      "默认值参数必须放在非默认参数后面，def greet(name=\"同学\", age) 会报语法错误。",
+      "应改为 def greet(age, name=\"同学\")，调用 greet(18) 时 18 传给 age。"
+    ],
+    "fixed": "def greet(age, name=\"同学\"):\n    print(name, age)\n\ngreet(18)",
+    "rubric": [
+      {
+        "text": "指出默认参数必须在非默认参数之后",
+        "points": 3
+      },
+      {
+        "text": "正确调整参数顺序",
+        "points": 2
+      }
+    ],
+    "explain": "默认参数要从右往左设置；调用时位置参数按顺序匹配。"
+  },
+  {
+    "id": "c18",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "下列程序想输出不存在的键的默认值，但运行报错。请改正。",
+    "code": "prices = {\"苹果\": 6.8, \"香蕉\": 3.6}\nprint(prices[\"西瓜\"])",
+    "errors": [
+      "字典中没有键 '西瓜'，用 [] 访问会抛出 KeyError。",
+      "应使用 prices.get('西瓜', '未知')，或先用 if '西瓜' in prices 判断。"
+    ],
+    "fixed": "prices = {\"苹果\": 6.8, \"香蕉\": 3.6}\nprint(prices.get(\"西瓜\", \"未知\"))",
+    "rubric": [
+      {
+        "text": "指出 [] 访问不存在的键会报 KeyError",
+        "points": 3
+      },
+      {
+        "text": "使用 get 或 in 判断改正",
+        "points": 2
+      }
+    ],
+    "explain": "get 在键不存在时返回默认值，不会中断程序。"
+  },
+  {
+    "id": "c19",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "下列程序想删除列表的第一个元素，但写法有语法错误，请改正。",
+    "code": "fruits = [\"苹果\", \"梨\", \"香蕉\"]\ndel fruits(0)\nprint(fruits)",
+    "errors": [
+      "del 语句删除元素使用方括号，不是圆括号；del fruits(0) 语法错误。",
+      "应写 del fruits[0]，或 fruits.pop(0)。"
+    ],
+    "fixed": "fruits = [\"苹果\", \"梨\", \"香蕉\"]\ndel fruits[0]\nprint(fruits)",
+    "rubric": [
+      {
+        "text": "指出 del 应使用方括号",
+        "points": 3
+      },
+      {
+        "text": "正确改正",
+        "points": 2
+      }
+    ],
+    "explain": "del fruits[0] 删除第一个元素；fruits.pop(0) 也能删除并返回被删除元素。"
+  },
+  {
+    "id": "c20",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "下列程序想输出集合中的第一个元素，但运行报错。请改正。",
+    "code": "numbers = {3, 1, 2}\nprint(numbers[0])",
+    "errors": [
+      "集合无序，不是序列，不能用下标访问。",
+      "可以遍历集合，或先排序转成列表：sorted(numbers)[0]。"
+    ],
+    "fixed": "numbers = {3, 1, 2}\nprint(sorted(numbers)[0])",
+    "rubric": [
+      {
+        "text": "指出集合不能索引",
+        "points": 3
+      },
+      {
+        "text": "改用遍历或 sorted 转列表",
+        "points": 2
+      }
+    ],
+    "explain": "集合没有固定顺序，不能依赖“第一个元素”；需要顺序时先 sorted()。"
   }
 ];
 
@@ -3834,6 +4593,182 @@ window.BANK_CODE = [
       }
     ],
     "explain": "用字典保存 [人数, 总分]；sorted(records) 按课程名排序；平均分用 .2f 保留两位小数；空输入输出 No records.。"
+  },
+  {
+    "id": "p28",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "出租车计价",
+    "requirement": "输入总里程数（公里，正数），不足 1 公里按 1 公里计算。3 公里以内（含 3 公里）起步价 10 元；超过 3 公里到 10 公里的部分每公里 2 元；超过 10 公里的部分每公里 3 元。输出应付费用，保留 2 位小数，格式为“应付X.XX元”。",
+    "ref": "import math\n\nraw = float(input())\ndis = math.ceil(raw)\nfare = 10\nif dis > 10:\n    fare += (dis - 10) * 3 + 7 * 2\nelif dis > 3:\n    fare += (dis - 3) * 2\nprint(\"应付{:.2f}元\".format(fare))",
+    "steps": [
+      "读取里程并用 math.ceil 向上取整。",
+      "起步价 10 元。",
+      "超过 3 公里、10 公里以内按每公里 2 元加价。",
+      "超过 10 公里的部分按每公里 3 元加价。",
+      "格式化输出两位小数。"
+    ],
+    "rubric": [
+      {
+        "text": "读取里程并正确向上取整",
+        "points": 2
+      },
+      {
+        "text": "起步价 10 元正确",
+        "points": 2
+      },
+      {
+        "text": "3~10 公里部分计价正确",
+        "points": 2
+      },
+      {
+        "text": "超过 10 公里部分计价正确",
+        "points": 2
+      },
+      {
+        "text": "输出格式和两位小数正确",
+        "points": 2
+      }
+    ],
+    "explain": "注意 math.ceil：4.6 公里按 5 公里计费。超过 10 公里时，3~10 公里这 7 公里仍是每公里 2 元，超过部分才每公里 3 元。"
+  },
+  {
+    "id": "p29",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "百钱买百鸡",
+    "requirement": "公鸡每只 5 元，母鸡每只 3 元，小鸡 1 元 3 只。用 100 元买 100 只鸡，输出所有可能的公鸡、母鸡、小鸡数量。每行格式为“公鸡x只，母鸡y只，小鸡z只”，按公鸡数量从小到大输出。",
+    "ref": "for x in range(0, 21):\n    for y in range(0, 34):\n        z = 100 - x - y\n        if z >= 0 and z % 3 == 0 and 5 * x + 3 * y + z // 3 == 100:\n            print(f\"公鸡{x}只，母鸡{y}只，小鸡{z}只\")",
+    "steps": [
+      "枚举公鸡 x 的可能数量：0~20。",
+      "枚举母鸡 y 的可能数量：0~33。",
+      "小鸡数量 z = 100 - x - y。",
+      "检查 z 非负、z 能被 3 整除、总钱数等于 100。",
+      "输出所有解。"
+    ],
+    "rubric": [
+      {
+        "text": "正确使用双层循环枚举公鸡和母鸡",
+        "points": 4
+      },
+      {
+        "text": "小鸡数量用总数 100 计算",
+        "points": 3
+      },
+      {
+        "text": "正确检查小鸡是 3 的倍数和总价 100",
+        "points": 2
+      },
+      {
+        "text": "按格式输出",
+        "points": 1
+      }
+    ],
+    "explain": "公鸡最多 20 只，母鸡最多 33 只；小鸡必须按 3 只 1 元计算，所以 z % 3 == 0。共有四组解。"
+  },
+  {
+    "id": "p30",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "更相减损法求最大公约数",
+    "requirement": "输入两个正整数（空格分隔），用更相减损法求最大公约数：当两数不相等时，用较大数减去较小数，直到两数相等，输出这个数。不要调用 math.gcd。",
+    "ref": "a, b = map(int, input().split())\nwhile a != b:\n    if a > b:\n        a = a - b\n    else:\n        b = b - a\nprint(a)",
+    "steps": [
+      "读取两个正整数。",
+      "当 a != b 时循环。",
+      "用较大数减较小数。",
+      "相等时输出该数。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读取两个正整数",
+        "points": 2
+      },
+      {
+        "text": "循环条件 a != b 正确",
+        "points": 2
+      },
+      {
+        "text": "较大数减较小数逻辑正确",
+        "points": 4
+      },
+      {
+        "text": "输出正确",
+        "points": 2
+      }
+    ],
+    "explain": "例如 21 和 15：21-15=6，15-6=9，9-6=3，6-3=3，最终输出 3。"
+  },
+  {
+    "id": "p31",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "字母频次统计",
+    "requirement": "输入一行文本，统计其中英文字母出现的次数（不区分大小写，只统计 a~z），按字母升序输出，每行格式为“字母:次数”。",
+    "ref": "text = input().lower()\ncounts = {}\nfor ch in text:\n    if \"a\" <= ch <= \"z\":\n        counts[ch] = counts.get(ch, 0) + 1\nfor ch in sorted(counts):\n    print(f\"{ch}:{counts[ch]}\")",
+    "steps": [
+      "读取文本并转为小写。",
+      "遍历每个字符，只保留 a~z。",
+      "用字典累加频次。",
+      "按字母升序输出。"
+    ],
+    "rubric": [
+      {
+        "text": "读取并转小写",
+        "points": 2
+      },
+      {
+        "text": "只统计英文字母",
+        "points": 3
+      },
+      {
+        "text": "字典计数正确",
+        "points": 3
+      },
+      {
+        "text": "按字母升序输出",
+        "points": 2
+      }
+    ],
+    "explain": "不要直接用 isalpha()，因为它对中文等字母也返回 True；用 'a' <= ch <= 'z' 或 ch.isascii() and ch.isalpha() 更准确。"
+  },
+  {
+    "id": "p32",
+    "topic": "函数与模块",
+    "group": "func",
+    "diff": 2,
+    "q": "按总分排序学生成绩",
+    "requirement": "已知列表 students = [[\"李华\",85,87,80], [\"陈琪\",93,91,88], [\"余涛\",88,90,87], [\"郑燕\",82,78,80], [\"金浩\",91,88,85]]，每个学生第一项是姓名，后面三项是成绩。使用 sorted 和 lambda 按三科总分从高到低排序，每行输出“姓名 总分”。",
+    "ref": "students = [[\"李华\", 85, 87, 80], [\"陈琪\", 93, 91, 88], [\"余涛\", 88, 90, 87], [\"郑燕\", 82, 78, 80], [\"金浩\", 91, 88, 85]]\nordered = sorted(students, key=lambda s: sum(s[1:]), reverse=True)\nfor s in ordered:\n    print(s[0], sum(s[1:]))",
+    "steps": [
+      "准备学生成绩列表。",
+      "用 key=lambda s: sum(s[1:]) 指定按总分排序。",
+      "reverse=True 实现降序。",
+      "遍历输出姓名和总分。"
+    ],
+    "rubric": [
+      {
+        "text": "正确准备数据",
+        "points": 2
+      },
+      {
+        "text": "lambda 正确计算三科总分",
+        "points": 3
+      },
+      {
+        "text": "sorted 降序排序正确",
+        "points": 3
+      },
+      {
+        "text": "输出姓名和总分正确",
+        "points": 2
+      }
+    ],
+    "explain": "s[1:] 是成绩切片，sum(s[1:]) 求总分；sorted 不会修改原列表，返回新列表。"
   }
 ];
 
@@ -3959,7 +4894,12 @@ self.onmessage = function (event) {
     p24: "",
     p25: "10 3 7 4 11 1 2",
     p26: ["apple banana apple", "banana cherry apple"].join(String.fromCharCode(10)),
-    p27: ["S001,Math,85.5", "S002,English,90.0", "S003,Math,78.0", "S004,Physics,88.0", "S005,English,82.5"].join(String.fromCharCode(10))
+    p27: ["S001,Math,85.5", "S002,English,90.0", "S003,Math,78.0", "S004,Physics,88.0", "S005,English,82.5"].join(String.fromCharCode(10)),
+    p28: "4.6",
+    p29: "",
+    p30: "21 15",
+    p31: "Hello World",
+    p32: ""
   };
 
   const bankMap = {
