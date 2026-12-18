@@ -848,6 +848,78 @@ h1, h2, h3, h4, p { margin-top: 0; }
 
 .mode-card.wide { grid-column: 1 / -1; }
 
+/* ---------- 代码语法高亮编辑器 ---------- */
+.code-panel pre .bi { color: #7dd3fc; }
+.code-panel pre .num { color: #fbbf24; }
+.code-panel.light pre .kw { color: #1d4ed8; }
+.code-panel.light pre .bi { color: #0f766e; }
+.code-panel.light pre .st { color: #15803d; }
+.code-panel.light pre .cm { color: #64748b; }
+.code-panel.light pre .num { color: #b45309; }
+
+.code-editor {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.code-editor:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31, 94, 255, 0.1);
+}
+.code-highlight,
+.answer-textarea.code-area {
+  font: 13.5px/1.7 var(--mono);
+  padding: 13px 14px;
+  margin: 0;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+.code-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  color: #24324a;
+  background: #fff;
+  border-radius: 10px;
+}
+.code-highlight .kw { color: #1d4ed8; }
+.code-highlight .bi { color: #0f766e; }
+.code-highlight .st { color: #15803d; }
+.code-highlight .cm { color: #94a3b8; font-style: italic; }
+.code-highlight .num { color: #b45309; }
+.answer-textarea.code-area {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: 300px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--ink);
+  resize: vertical;
+  outline: none;
+}
+.answer-textarea.code-area:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+.answer-textarea.code-area::selection {
+  background: rgba(31, 94, 255, 0.22);
+}
+@media (max-width: 860px) {
+  .answer-textarea.code-area { min-height: 240px; }
+}
+
 </style>
 </head>
 <body>
@@ -3909,6 +3981,7 @@ self.onmessage = function (event) {
   let modalAction = null;
   let currentResult = null;
   let codeRunning = false;
+  let codeEditorObserver = null;
 
   /* ============================================================
      工具函数
@@ -3976,23 +4049,72 @@ self.onmessage = function (event) {
     return arr;
   }
 
+  const PY_HL_KEYWORDS = new Set([
+    "def", "return", "if", "elif", "else", "for", "while", "in", "is", "not", "and", "or",
+    "import", "from", "as", "with", "try", "except", "finally", "class", "global", "nonlocal",
+    "lambda", "pass", "break", "continue", "True", "False", "None", "async", "await", "del",
+    "yield", "assert", "raise"
+  ]);
+
+  const PY_HL_BUILTINS = new Set([
+    "print", "input", "open", "len", "range", "int", "float", "str", "bool", "list", "tuple",
+    "dict", "set", "frozenset", "sum", "max", "min", "sorted", "reversed", "enumerate", "zip",
+    "map", "filter", "abs", "round", "pow", "divmod", "type", "id", "isinstance", "eval", "chr",
+    "ord", "bin", "hex", "oct", "format", "any", "all", "iter", "next", "super", "object",
+    "Exception", "ValueError", "TypeError", "KeyError", "IndexError", "ZeroDivisionError",
+    "FileNotFoundError", "ImportError", "ModuleNotFoundError", "math", "random", "collections",
+    "Counter", "sqrt", "pi", "cos", "sin", "tan", "ceil", "floor", "exp", "log", "fabs",
+    "randint", "choice", "shuffle", "sample", "most_common", "append", "extend", "insert",
+    "remove", "pop", "sort", "reverse", "copy", "clear", "keys", "values", "items", "get",
+    "update", "add", "discard", "union", "intersection", "split", "join", "strip", "replace",
+    "lower", "upper", "find", "count", "startswith", "endswith", "isdigit", "isalpha", "isspace",
+    "isalnum", "setdefault", "format"
+  ]);
+
   function highlightPython(code) {
     const source = String(code == null ? "" : code);
-    const keyword = text => escapeHtml(text).replace(
-      /\b(def|return|if|elif|else|for|while|in|is|not|and|or|import|from|as|with|try|except|finally|class|global|nonlocal|lambda|True|False|None|print|open|range|len|int|float|str|list|dict|set|tuple|sum|max|min|sorted|enumerate|zip|map|filter|round|abs)\b/g,
-      '<span class="kw">$1</span>'
-    );
     const token = /(#.*$)|('''[\s\S]*?'''|"""[\s\S]*?"""|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")/gm;
+
+    const segment = text => {
+      const re = /([A-Za-z_][A-Za-z0-9_]*)|(0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)|(\s+)|([^A-Za-z0-9_\s]+)/g;
+      let out = "";
+      let match;
+      while ((match = re.exec(text)) !== null) {
+        if (match[1]) {
+          const word = match[1];
+          if (PY_HL_KEYWORDS.has(word)) out += `<span class="kw">${word}</span>`;
+          else if (PY_HL_BUILTINS.has(word)) out += `<span class="bi">${word}</span>`;
+          else out += word;
+        } else if (match[2]) {
+          out += `<span class="num">${escapeHtml(match[2])}</span>`;
+        } else {
+          out += escapeHtml(match[0]);
+        }
+      }
+      return out;
+    };
+
     let out = "";
     let last = 0;
     let match;
     while ((match = token.exec(source)) !== null) {
-      out += keyword(source.slice(last, match.index));
+      out += segment(source.slice(last, match.index));
       out += `<span class="${match[1] ? "cm" : "st"}">${escapeHtml(match[0])}</span>`;
       last = token.lastIndex;
     }
-    out += keyword(source.slice(last));
+    out += segment(source.slice(last));
     return out;
+  }
+
+  function updateCodeHighlight(area) {
+    const pre = document.getElementById("codeHighlight");
+    if (!pre || !area) return;
+    const ZWSP = String.fromCharCode(8203);
+    pre.innerHTML = highlightPython(area.value) + ZWSP;
+    pre.style.width = area.clientWidth + "px";
+    pre.style.height = area.clientHeight + "px";
+    pre.scrollTop = area.scrollTop;
+    pre.scrollLeft = area.scrollLeft;
   }
 
   function topicGroup(topic) {
@@ -4704,7 +4826,20 @@ self.onmessage = function (event) {
     </div>`;
   }
 
+  function codeEditorHtml(answer, placeholder) {
+    return `<div class="code-editor">
+      <pre id="codeHighlight" class="code-highlight" aria-hidden="true">${highlightPython(answer)}</pre>
+      <textarea id="answerArea" class="answer-textarea code-area" spellcheck="false"
+        autocomplete="off" autocapitalize="off" autocorrect="off"
+        placeholder="${placeholder}">${escapeHtml(answer)}</textarea>
+    </div>`;
+  }
+
   function renderQuestion() {
+    if (codeEditorObserver) {
+      codeEditorObserver.disconnect();
+      codeEditorObserver = null;
+    }
     const ref = currentRef();
     const q = getQuestion(ref);
     const wrap = $("#questionWrap");
@@ -4752,16 +4887,14 @@ self.onmessage = function (event) {
           <div class="code-panel-head"><span>待改代码</span><span>Python</span></div>
           <pre>${highlightPython(q.code)}</pre>
         </div>
-        <textarea id="answerArea" class="answer-textarea code-area" spellcheck="false"
-          placeholder="写出错误原因，并给出修改后的完整代码……">${escapeHtml(answer)}</textarea>
+        ${codeEditorHtml(answer, "写出错误原因，并给出修改后的完整代码……")}
         <div class="field-hint"><span>Enter 自动缩进 · Tab 缩进 / Shift+Tab 反缩进；先指出错误再改代码。</span><span id="charCount">${answer.length} 字</span></div>`;
     } else {
       const answer = state.answers[ref.id] || "";
       body = `${meta}
         <div class="q-title">${escapeHtml(q.q)}</div>
         <div class="requirement"><b>题目要求：</b>${textToHtml(q.requirement)}</div>
-        <textarea id="answerArea" class="answer-textarea code-area" spellcheck="false"
-          placeholder="在这里写出完整、可运行的 Python 代码……">${escapeHtml(answer)}</textarea>
+        ${codeEditorHtml(answer, "在这里写出完整、可运行的 Python 代码……")}
         <div class="field-hint"><span>Enter 自动缩进 · Tab 缩进 / Shift+Tab 反缩进；先运行自查。</span><span id="charCount">${answer.length} 字</span></div>
         ${renderCodeRunner(ref)}`;
     }
@@ -4810,6 +4943,7 @@ self.onmessage = function (event) {
       updateProgress();
       const count = $("#charCount");
       if (count) count.textContent = `${area.value.length} 字`;
+      updateCodeHighlight(area);
     };
 
     area.addEventListener("input", syncArea);
@@ -4871,6 +5005,20 @@ self.onmessage = function (event) {
         area.selectionStart = area.selectionEnd = start + insertion.length;
       }
     });
+    if (document.getElementById("codeHighlight")) {
+      updateCodeHighlight(area);
+      area.addEventListener("scroll", () => {
+        const pre = document.getElementById("codeHighlight");
+        if (pre) {
+          pre.scrollTop = area.scrollTop;
+          pre.scrollLeft = area.scrollLeft;
+        }
+      });
+      if (window.ResizeObserver) {
+        codeEditorObserver = new ResizeObserver(() => updateCodeHighlight(area));
+        codeEditorObserver.observe(area);
+      }
+    }
     if (ref.key === "code") bindRunnerEvents(ref);
   }
 
