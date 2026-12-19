@@ -1284,7 +1284,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 
           <div class="guide-section-title">
             <h3>高频考点思路卡</h3>
-            <span>对应本次新增 7 道编程题的核心方法</span>
+            <span>覆盖新增 13 道编程题与高频方法</span>
           </div>
           <div class="guide-topic-grid">
             <article class="guide-topic-card">
@@ -1335,6 +1335,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="guide-idea"><b>思路</b> f-string 控制小数：<code>f"{x:.2f}"</code>；列表直接用 print 会带方括号和引号；<code>print()</code> 输出空行。</p>
               <p class="guide-pitfall"><b>易错</b> <code>print("结果：", x)</code> 会自动多一个空格；精确匹配格式时用 f-string 或字符串拼接。</p>
             </article>
+            <article class="guide-topic-card">
+              <h4>递推、枚举与辗转相除</h4>
+              <p class="guide-signal"><b>识别</b> 按规律生成数列、找出范围内满足条件的数、反复取余求最大公约数。</p>
+              <p class="guide-idea"><b>思路</b> 递推：设初值 + 更新式 <code>a, b = b, a + b</code>；枚举：<code>range(2, n + 1)</code> 配判断标记；质数只需试除到 <code>d*d &lt;= x</code>；辗转相除：<code>while b: a, b = b, a % b</code>。</p>
+              <p class="guide-pitfall"><b>易错</b> 递推不要拆成两句赋值；循环要包含 n；1 不是质数；试除循环里别忘更新 d 或 break。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>字符串拆分、截断与对齐</h4>
+              <p class="guide-signal"><b>识别</b> 输入带单位或逗号，输出固定句式、固定宽度、指定小数位或空行。</p>
+              <p class="guide-idea"><b>思路</b> <code>split()</code> 拆空白、<code>split(",")</code> 拆逗号并统一中英文符号；f-string <code>{x:.2f}</code> 保留小数、<code>{name:.8}</code> 截断字符串；<code>"{:&lt;3}".format(age)</code> 左对齐最小宽度 3。</p>
+              <p class="guide-pitfall"><b>易错</b> <code>{:&lt;3}</code> 与 <code>{:&gt;3}</code> 对齐方向相反；<code>{:.8}</code> 是截断，<code>{:8}</code> 只是补空格；输入样例和输出里的冒号、逗号、空行要照抄。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>math 模块与物理建模</h4>
+              <p class="guide-signal"><b>识别</b> 出现角度、三角函数、平方根、最优值或运动轨迹。</p>
+              <p class="guide-idea"><b>思路</b> <code>import math</code>；先用物理公式列方程（如斜抛轨迹），再整理成二次方程或最值问题；<code>math.atan2(y, x)</code> 比 <code>atan(y/x)</code> 更稳，返回弧度，用 <code>math.degrees()</code> 转成度。</p>
+              <p class="guide-pitfall"><b>易错</b> 三角函数参数是弧度不是度；判别式小于 0 时方程无解、不要开根号；本题 g 取 9.81 并保留两位小数。</p>
+            </article>
           </div>
 
           <div class="guide-checklist">
@@ -1358,12 +1376,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="tiny muted">先别写代码：说出输入输出和关键步骤，再把打乱的步骤排成正确顺序。进度和笔记自动保存在本机。</p>
             </div>
             <div class="thought-progress">
-              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">33</b></span>
+              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">39</b></span>
               <button type="button" class="btn btn-ghost btn-sm" id="thoughtResetBtn">清空练习记录</button>
             </div>
           </div>
           <div class="thought-filters" id="thoughtFilters">
-            <button type="button" class="filter-btn active" data-thought-filter="new">新增 7 题</button>
+            <button type="button" class="filter-btn active" data-thought-filter="new">新增 13 题</button>
             <button type="button" class="filter-btn" data-thought-filter="all">全部编程题</button>
             <button type="button" class="filter-btn" data-thought-filter="func">函数与模块</button>
             <button type="button" class="filter-btn" data-thought-filter="data">组合数据类型</button>
@@ -5365,6 +5383,245 @@ window.BANK_CODE = [
     ],
     "explain": "split 的参数要和输入分隔符一致（中文逗号“，”）；votes.get(name, 0) + 1 用于处理首次出现的姓名；sorted(votes) 默认对字典的键（姓名）升序排序；给 sorted 传 key=lambda kv: kv[1] 才能按票数排序。",
     "trap": "不要用不带参数的 split()（输入是中文逗号分隔）；输出前 3 名要按票数降序而不是按姓名；第一行输出后有一个空行。"
+  },
+  {
+    "id": "p40",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 1,
+    "q": "斐波那契数列前 20 项",
+    "requirement": "编写程序，使用斐波那契数列生成算法算出该数列的前 20 项（a0 = 0，a1 = 1），按一行输出。输出格式：斐波那契数列前20项: 0 1 1 2 3 ... 4181（冒号为半角，项之间用一个空格分隔）。",
+    "ref": "a, b = 0, 1\nseq = []\nfor _ in range(20):\n    seq.append(a)\n    a, b = b, a + b\nprint(\"斐波那契数列前20项: \" + \" \".join(map(str, seq)))",
+    "steps": [
+      "初始化前两项 a, b = 0, 1 和空列表 seq。",
+      "循环 20 次：每次把当前 a 追加到 seq。",
+      "用 a, b = b, a + b 同时更新出下一项。",
+      "用 map(str, seq) 把数字转成字符串，再用 \" \".join(...) 以空格拼接。",
+      "按“斐波那契数列前20项: ”加拼接结果输出。"
+    ],
+    "rubric": [
+      {
+        "text": "正确初始化 a=0, b=1",
+        "points": 2
+      },
+      {
+        "text": "循环 20 次生成前 20 项",
+        "points": 3
+      },
+      {
+        "text": "递推更新 a, b = b, a + b 正确",
+        "points": 2
+      },
+      {
+        "text": "空格拼接输出无多余空格",
+        "points": 2
+      },
+      {
+        "text": "输出前缀和格式正确",
+        "points": 1
+      }
+    ],
+    "explain": "前 20 项下标为 0~19，所以循环 20 次。a, b = b, a + b 会先算右边再同时赋值；若写成 a = b; b = a + b 会使用更新后的 a，导致错误。先把列表保存起来再 join，可以避免末尾多空格。",
+    "trap": "循环次数写成 21 会多输出一项；更新顺序错误；join 前忘记把整数转成 str。"
+  },
+  {
+    "id": "p41",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "辗转相除法求最大公约数",
+    "requirement": "编写程序，输入两个正整数（用逗号隔开，可含中文逗号、英文逗号及空格），用辗转相除法算出两数的最大公约数并输出。输出格式：最大公约数为: 6（冒号后有一个空格）。例如输入 12, 18，输出 最大公约数为: 6。",
+    "ref": "raw = input().replace(\"，\", \",\")\na, b = map(int, raw.split(\",\"))\nwhile b != 0:\n    a, b = b, a % b\nprint(f\"最大公约数为: {a}\")",
+    "steps": [
+      "读取一行输入，把中文逗号统一替换为英文逗号。",
+      "用 split(\",\") 拆分字符串，再用 map(int, ...) 转成两个整数 a, b。",
+      "当 b != 0 时循环：用 a, b = b, a % b 做辗转相除。",
+      "循环结束时 b 为 0，a 就是最大公约数。",
+      "按“最大公约数为: {a}”格式输出。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读取并兼容中英文逗号/空格",
+        "points": 2
+      },
+      {
+        "text": "拆分并转换为两个整数",
+        "points": 2
+      },
+      {
+        "text": "辗转相除循环与同时赋值正确",
+        "points": 4
+      },
+      {
+        "text": "输出最大公约数及格式正确",
+        "points": 2
+      }
+    ],
+    "explain": "辗转相除法依据 gcd(a, b) = gcd(b, a % b)，反复更新直到 b 为 0，此时 a 是最大公约数。a, b = b, a % b 是同时赋值，右边用的是更新前的 a、b。",
+    "trap": "先写 a = b 再写 b = a % b 会丢失原来的 a；split(\",\") 不会自动去掉中文逗号；input 中逗号后可能有空格，int() 可以自动处理空白。"
+  },
+  {
+    "id": "p42",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "2 到 n 之间的质数",
+    "requirement": "编写程序，输入一个大于 1 的整数 n，然后：\n（1）输出从 2 到 n 之间的所有质数（用空格分隔在一行）；\n（2）统计这些质数的个数。\n输出格式（以 n=10 为例）：\n2到10之间的质数有:\n2 3 5 7\n\n共有4个质数\n（质数行与“共有…”行之间有一个空行，第一行冒号为半角。）",
+    "ref": "n = int(input())\nprimes = []\nfor x in range(2, n + 1):\n    is_prime = True\n    d = 2\n    while d * d <= x:\n        if x % d == 0:\n            is_prime = False\n            break\n        d += 1\n    if is_prime:\n        primes.append(x)\n\nprint(f\"2到{n}之间的质数有:\")\nprint(\" \".join(map(str, primes)))\nprint()\nprint(f\"共有{len(primes)}个质数\")",
+    "steps": [
+      "读取整数 n，创建空列表 primes 保存质数。",
+      "用 for x in range(2, n + 1) 依次检查 2 到 n 的每个数。",
+      "对每个 x 用 d 从 2 试除到 d * d <= x；若能整除说明不是质数，标记并 break。",
+      "没有找到因子的 x 是质数，加入 primes。",
+      "输出“2到n之间的质数有:”，空格拼接输出 primes，再输出空行和“共有X个质数”。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读取 n",
+        "points": 1
+      },
+      {
+        "text": "枚举 2 到 n 的每个数",
+        "points": 2
+      },
+      {
+        "text": "正确判断质数（含 d*d<=x 优化）",
+        "points": 3
+      },
+      {
+        "text": "收集质数并空格输出",
+        "points": 2
+      },
+      {
+        "text": "空行与质数个数统计输出正确",
+        "points": 2
+      }
+    ],
+    "explain": "判断 x 是否为质数只需试除到 sqrt(x)（条件 d*d <= x），找到因子立即 break。1 不是质数，所以从 2 开始。没有质数时 join 得到空字符串，print 会输出一个空行。",
+    "trap": "循环范围写成 range(2, n) 会漏掉 n 本身；忘记把 2 本身当作质数；输出空行要单独调用 print()，而不是多加换行符。"
+  },
+  {
+    "id": "p43",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "温度转换",
+    "requirement": "编写一个温度转换程序，实现以下功能：\n（1）读入温度值和单位（如 25 C、77 F、300 K，用空格分隔）；\n（2）支持摄氏度（C）、华氏度（F）和开尔文温度（K）之间的相互转换；\n（3）如果输入的温度低于绝对零度（-273.15°C），则输出：错误：温度不能低于绝对零度！\n转换公式：C→F：F = C × 9/5 + 32；C→K：K = C + 273.15；F→C：C = (F - 32) × 5/9；F→K：K = (F - 32) × 5/9 + 273.15；K→C：C = K - 273.15；K→F：F = (K - 273.15) × 9/5 + 32。\n正常时统一按摄氏度、华氏度、开尔文顺序输出，保留两位小数，格式为：25.00 °C = 77.00 °F = 298.15 K。",
+    "ref": "raw = input().split()\nvalue = float(raw[0])\nunit = raw[1].upper()\n\nif unit == \"C\":\n    c = value\nelif unit == \"F\":\n    c = (value - 32) * 5 / 9\nelse:\n    c = value - 273.15\n\nif c < -273.15:\n    print(\"错误：温度不能低于绝对零度！\")\nelse:\n    f = c * 9 / 5 + 32\n    k = c + 273.15\n    print(f\"{c:.2f} °C = {f:.2f} °F = {k:.2f} K\")",
+    "steps": [
+      "用 input().split() 把温度值和单位分开，温度用 float() 转换，单位用 upper() 统一大写。",
+      "按单位分支把输入换算成摄氏度 c：C 直接取值；F 用 (F-32)*5/9；K 用 K-273.15。",
+      "判断 c < -273.15：若低于绝对零度，输出错误提示。",
+      "否则由 c 计算华氏度 f 和开尔文 k。",
+      "用 f-string 保留两位小数，按“C = F = K”的格式输出。"
+    ],
+    "rubric": [
+      {
+        "text": "正确拆分输入并转换数值、单位",
+        "points": 2
+      },
+      {
+        "text": "三种单位换算为摄氏度正确",
+        "points": 3
+      },
+      {
+        "text": "绝对零度判断和错误提示正确",
+        "points": 2
+      },
+      {
+        "text": "由摄氏度计算华氏度、开尔文正确",
+        "points": 1
+      },
+      {
+        "text": "输出格式、符号和两位小数正确",
+        "points": 2
+      }
+    ],
+    "explain": "先把三种单位都换算成摄氏度，再统一判断绝对零度并计算另外两个温度，分支最简单。K 转摄氏是 K - 273.15；0 K 等于 -273.15°C，允许通过；低于 -273.15°C 才报错。",
+    "trap": "华氏度转摄氏度要先减 32 再乘 5/9；开尔文转摄氏不要写成加 273.15；单位可能是小写，统一 upper() 更稳。"
+  },
+  {
+    "id": "p44",
+    "topic": "基础语法",
+    "group": "basics",
+    "diff": 1,
+    "q": "个人信息格式化",
+    "requirement": "编写一个简单的个人信息格式化程序：\n（1）依次读入姓名、年龄（整数）和城市（共三行）；\n（2）使用 f-string 截断字符串，确保姓名最多只显示前 8 个字符；\n（3）使用 .format() 方法，按“姓名: {姓名}, 年龄: {年龄}, 城市: {城市}”的格式输出：年龄字段宽度固定为 3、城市字段宽度固定为 8，均左对齐。\n例如姓名“阿丽娅·买买提阿布拉”、年龄 18、城市“武汉”，输出：\n姓名: 阿丽娅·买买提阿, 年龄: 18 , 城市: 武汉      \n（“18”后补 1 个空格占满 3 格，“武汉”后补 6 个空格占满 8 格。）",
+    "ref": "name = input()\nage = int(input())\ncity = input()\n\nshort_name = f\"{name:.8}\"\nprint(\"姓名: {}, 年龄: {:<3}, 城市: {:<8}\".format(short_name, age, city))",
+    "steps": [
+      "依次用 input() 读入姓名、年龄和城市，年龄用 int() 转换。",
+      "用 f-string 的精度格式 f\"{name:.8}\" 截取姓名前 8 个字符。",
+      "用 .format() 写格式串：年龄 {:<3}、城市 {:<8} 表示最小宽度并左对齐。",
+      "按“姓名: ..., 年龄: ..., 城市: ...”格式输出。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读取三行输入并转换年龄",
+        "points": 2
+      },
+      {
+        "text": "f-string 截断姓名最多 8 个字符",
+        "points": 3
+      },
+      {
+        "text": ".format() 格式串和占位符正确",
+        "points": 2
+      },
+      {
+        "text": "年龄宽度 3、城市宽度 8 且左对齐",
+        "points": 2
+      },
+      {
+        "text": "输出标签、标点和顺序正确",
+        "points": 1
+      }
+    ],
+    "explain": "f-string 中 {name:.8} 的 .8 对字符串表示最多保留 8 个字符；.format() 中 {:<3} 的 < 表示左对齐、3 是最小宽度，不足用空格补齐，所以年龄 18 后有一个空格、武汉后有 6 个空格。",
+    "trap": "宽度和对齐写成 {:>3} 会变成右对齐；{:.8} 才是截断，{:8} 只会补空格；标点要用英文逗号/冒号，否则与样例不一致。"
+  },
+  {
+    "id": "p45",
+    "topic": "模块与标准库",
+    "group": "module",
+    "diff": 3,
+    "q": "通用投篮模拟程序",
+    "requirement": "在“投篮模拟”案例基础上，编写一个更通用的程序：\n（1）依次读入篮圈高度 H、机器人投篮高度 h0、投篮距离 d（单位：米，三行输入）；\n（2）取重力加速度 g = 9.81 m/s²，计算并输出使篮球恰好命中篮圈的最优投篮角度（度）和所需最小出手速度（m/s）；\n（3）扩展：假设固定出手速度 v_fixed = 8 m/s，若存在能命中篮筐的角度，计算并输出这两个可能的角度（度）；若该速度低于最小出手速度，则只输出最优结果，不输出扩展行。\n输出格式（示例 1，输入 3.05、2.0、4.6）：\n最优投篮角度: 51.43 度，所需速度: 7.52 m/s\n\n在出手速度 8.00 m/s 下，命中角度可为: 63.68 度 或 39.18 度\n示例 2（输入 3.05、1.2、4.6）只输出：最优投篮角度: 55.95 度，所需速度: 8.17 m/s\n提示：设 Δh = H - h0，斜抛轨迹满足 Δh = d·tanθ - g·d²·(1 + tan²θ) / (2v²)。",
+    "ref": "import math\n\ng = 9.81\nH = float(input())\nh0 = float(input())\nd = float(input())\ndh = H - h0\n\ntheta = 0.5 * math.atan2(d, -dh)\ns = math.sin(theta)\nc = math.cos(theta)\nvmin = math.sqrt(g * d * d / (2 * (d * s * c - dh * c * c)))\nprint(f\"最优投篮角度: {math.degrees(theta):.2f} 度，所需速度: {vmin:.2f} m/s\")\n\nv_fixed = 8.0\nA = g * d * d / (2 * v_fixed * v_fixed)\ndisc = d * d - 4 * A * (dh + A)\nif disc >= 0:\n    u1 = (d + math.sqrt(disc)) / (2 * A)\n    u2 = (d - math.sqrt(disc)) / (2 * A)\n    t1 = math.degrees(math.atan(u1))\n    t2 = math.degrees(math.atan(u2))\n    print()\n    print(f\"在出手速度 {v_fixed:.2f} m/s 下，命中角度可为: {t1:.2f} 度 或 {t2:.2f} 度\")",
+    "steps": [
+      "读入篮圈高度 H、投篮高度 h0 和距离 d，计算高度差 dh = H - h0，取 g = 9.81。",
+      "求最小速度对应的最优角度：对轨迹方程关于 θ 求最值，得 θ = 0.5 * atan2(d, -dh)。",
+      "把 θ 代入速度式求最小速度 vmin = sqrt(g*d² / (2(d·sinθ·cosθ - dh·cos²θ)))，输出第一行。",
+      "固定速度 v = 8：令 u = tanθ，将轨迹方程整理为 A·u² - d·u + (dh + A) = 0，其中 A = g·d²/(2v²)。",
+      "计算判别式 disc = d² - 4A(dh + A)：若 disc >= 0，求两个根 u1、u2，用 atan 转为角度并输出扩展行；否则不输出。"
+    ],
+    "rubric": [
+      {
+        "text": "读入三个参数并计算 dh",
+        "points": 1
+      },
+      {
+        "text": "最优角度公式 theta = 0.5*atan2(d,-dh) 正确",
+        "points": 2
+      },
+      {
+        "text": "最小速度公式与计算正确",
+        "points": 2
+      },
+      {
+        "text": "固定速度建立二次方程 A*u²-d*u+(dh+A)=0 正确",
+        "points": 2
+      },
+      {
+        "text": "判别式判断与两个角度 atan 转换正确",
+        "points": 2
+      },
+      {
+        "text": "输出格式、空格、空行和两位小数正确",
+        "points": 1
+      }
+    ],
+    "explain": "斜抛轨迹：Δh = d·tanθ - g·d²/(2v²cos²θ)，用 1/cos²θ = 1 + tan²θ 化简。最优角度使所需速度最小，求导得 tan(2θ) = -d/Δh，可用 θ = 0.5·atan2(d, -Δh) 统一处理。固定 v 时令 u = tanθ 得到二次方程 A·u² - d·u + (dh + A) = 0，判别式小于 0 说明该速度不足以命中，不输出扩展行。g 取 9.81 才能得到样例中的 63.68 和 39.18。",
+    "trap": "g 用 9.8 会让两个固定速度角度偏差约 0.05°；判别式小于 0 时仍开根号会报错；atan 返回弧度，要用 math.degrees() 转成度。"
   }
 ];
 
@@ -5723,7 +5980,7 @@ self.onmessage = function (event) {
   const WRONG_KEY = "py_mock_wrong_v4";
   const THOUGHT_KEY = "py_mock_thought_v1";
   const GUIDE_CHECK_KEY = "py_mock_guide_v1";
-  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39"];
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45"];
 
   const SECTIONS = [
     { key: "mcq", name: "单项选择题", short: "单选", roman: "一", points: 2, count: 15, total: 30, mode: "自动判分" },
@@ -5782,7 +6039,13 @@ self.onmessage = function (event) {
     p36: "100",
     p37: ["3", "Python 1991", "Java 1995", "C++ 1985", "Java 1996", "C++", "Python"].join(String.fromCharCode(10)),
     p38: ["张三 李四 王五 赵六 钱七", "王五 赵六 孙八 周九 吴十"].join(String.fromCharCode(10)),
-    p39: "李华，李华，王恒，黄晨，赵元，赵元，王恒，秦月，秦月，李华，李华，赵元，黄晨，王恒，秦月，李华，黄晨，王恒，赵元，赵元，李华"
+    p39: "李华，李华，王恒，黄晨，赵元，赵元，王恒，秦月，秦月，李华，李华，赵元，黄晨，王恒，秦月，李华，黄晨，王恒，赵元，赵元，李华",
+    p40: "",
+    p41: "12, 18",
+    p42: "10",
+    p43: "25 C",
+    p44: ["阿丽娅·买买提阿布拉", "18", "武汉"].join(String.fromCharCode(10)),
+    p45: ["3.05", "2.0", "4.6"].join(String.fromCharCode(10))
   };
 
   const bankMap = {
