@@ -1087,6 +1087,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .practice-item-meta { font-size: 11px; color: var(--faint); line-height: 1.4; }
 .practice-side-foot { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--line-soft); }
 .practice-side-foot .btn { flex: 1 1 auto; font-size: 11.5px; padding: 6px 8px; }
+.practice-safety-note { margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--faint); }
 .practice-list .empty-state { grid-column: 1 / -1; padding: 22px 12px; font-size: 12.5px; }
 
 .practice-work { padding: 18px; min-width: 0; }
@@ -1656,6 +1657,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <button type="button" class="btn btn-ghost btn-sm" id="practiceExportSelectedBtn" disabled>导出所选合集 .py</button>
           <button type="button" class="btn btn-ghost btn-sm" id="practiceResetAllBtn">清空全部作答</button>
         </div>
+        <p class="practice-safety-note">导出仅在本机生成 UTF-8 的 .py 文本：不上传、不自动执行；文件名和注释会过滤非法/控制字符，代码含 os、subprocess、eval 等会先弹窗确认。</p>
       </aside>
       <section class="panel practice-work" id="practiceWork"></section>
     </main>
@@ -9576,89 +9578,236 @@ self.onmessage = function (event) {
     }
   }
 
+  function sanitizeTextForExport(value) {
+    return String(value == null ? "" : value)
+      .replace(/\r\n?/g, "\n")
+      .replace(/\u0000/g, "")
+      .replace(/[\u0001-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+      .replace(/[\u2028\u2029]/g, "\n");
+  }
+
+  function sanitizeCommentText(value) {
+    return sanitizeTextForExport(value)
+      .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "");
+  }
+
   function sanitizeFilename(name) {
-    return String(name || "")
-      .replace(/[\\/:*?"<>|\r\n]+/g, "_")
+    const text = String(name || "");
+    const normalized = typeof text.normalize === "function" ? text.normalize("NFKC") : text;
+    return normalized
+      .replace(/[\u0000-\u001F\u007F\u200E\u200F\u202A-\u202E\u2066-\u2069\u2028\u2029]/g, "")
+      .replace(/[\\/:*?"<>|]+/g, "_")
+      .replace(/\.+/g, "_")
       .replace(/\s+/g, " ")
       .trim()
+      .replace(/^[.\s]+/, "")
       .replace(/[._\s]+$/, "")
-      .slice(0, 60) || "practice";
+      .slice(0, 60)
+      .replace(/[._\s]+$/, "") || "practice";
+  }
+
+  function ensurePyFilename(name) {
+    const base = String(name || "").replace(/\.py$/i, "");
+    return sanitizeFilename(base) + ".py";
   }
 
   function commentLines(text) {
-    return String(text).replace(/\r?\n/g, "\n# ");
+    return sanitizeCommentText(text).replace(/\n/g, "\n# ");
+  }
+
+  function stripPythonStringsAndComments(code) {
+    const text = String(code || "");
+    let out = "";
+    let i = 0;
+    while (i < text.length) {
+      const ch = text[i];
+      if (ch === "#") {
+        while (i < text.length && text[i] !== "\n") i += 1;
+        continue;
+      }
+      if (ch === "'" || ch === '"') {
+        const triple = text.slice(i, i + 3) === ch + ch + ch;
+        if (triple) {
+          i += 3;
+          while (i < text.length && text.slice(i, i + 3) !== ch + ch + ch) {
+            if (text[i] === "\n") out += "\n";
+            i += 1;
+          }
+          i += 3;
+        } else {
+          i += 1;
+          while (i < text.length) {
+            if (text[i] === "\\") {
+              i += 2;
+              continue;
+            }
+            if (text[i] === "\n") {
+              out += "\n";
+              break;
+            }
+            if (text[i] === ch) {
+              i += 1;
+              break;
+            }
+            i += 1;
+          }
+        }
+        out += " ";
+        continue;
+      }
+      out += ch;
+      i += 1;
+    }
+    return out;
+  }
+
+  function findUnsafeCode(code) {
+    const source = stripPythonStringsAndComments(code);
+    const dangerModules = new Set([
+      "os", "subprocess", "shutil", "sys", "ctypes", "socket", "importlib", "pty",
+      "pathlib", "tempfile", "urllib", "http", "requests", "ftplib", "telnetlib",
+      "smtplib", "multiprocessing", "pickle", "marshal", "shelve", "webbrowser"
+    ]);
+    const hits = [];
+    source.split(/\r?\n/).forEach(line => {
+      const trimmed = line.trim();
+      if (!trimmed) return;
+      const fromMatch = trimmed.match(/^from\s+([A-Za-z_][\w.]*)/);
+      if (fromMatch) {
+        const name = fromMatch[1].split(".")[0];
+        if (dangerModules.has(name)) hits.push(`模块 ${name}`);
+      }
+      const importMatch = trimmed.match(/^import\s+(.+)/);
+      if (importMatch) {
+        importMatch[1].split(",").forEach(part => {
+          const name = part.trim().split(/\s+as\s+/)[0].trim().split(".")[0];
+          if (dangerModules.has(name)) hits.push(`模块 ${name}`);
+        });
+      }
+      const dynRe = /(^|[^.\w])(eval|exec|compile|__import__)\s*\(/g;
+      let match;
+      while ((match = dynRe.exec(trimmed)) !== null) hits.push(`${match[2]}()`);
+      if (/(^|[^.\w])open\s*\(/.test(trimmed)) hits.push("open()");
+    });
+    return [...new Set(hits)];
   }
 
   function buildPracticeExport(item) {
     const q = item.q;
     const draft = draftOf(q.id);
+    const safeTopic = sanitizeCommentText(q.topic || "");
+    const safeCode = sanitizeTextForExport(draft.code).replace(/\s+$/, "");
+    const safeNotes = sanitizeTextForExport(draft.notes).replace(/\s+$/, "");
     const lines = [
-      "# Python 期末模拟考试系统 · 大题练习导出",
-      `# 题号：${q.id.toUpperCase()}    题型：${typeName(item.key)}    考点：${q.topic || ""}    难度：${diffName(q.diff)}`,
+      "# -*- coding: utf-8 -*-",
+      "# Python 期末模拟考试系统 · 大题练习导出（仅在本机生成，不会自动执行或上传）",
+      "# 安全提示：运行导出的 .py 前请确认代码内容，含 os / subprocess / eval 等写法时请谨慎。",
+      `# 题号：${q.id.toUpperCase()}    题型：${typeName(item.key)}    考点：${safeTopic}    难度：${diffName(q.diff)}`,
       `# 题目：${commentLines(q.q)}`,
       ""
     ];
     if (item.key === "short") {
       lines.push("# 作答（简答）：");
-      const text = draft.code.replace(/\s+$/, "") || "（未作答）";
-      text.split(/\r?\n/).forEach(line => lines.push(line ? `# ${line}` : "#"));
+      if (safeCode) {
+        safeCode.split("\n").forEach(line => lines.push(line ? `# ${line}` : "#"));
+      } else {
+        lines.push("# （未作答）");
+      }
       lines.push("");
     } else if (item.key === "fix") {
-      if (draft.notes.trim()) {
+      if (safeNotes) {
         lines.push("# 错因分析 / 修改说明：");
-        draft.notes.replace(/\s+$/, "").split(/\r?\n/).forEach(line => lines.push(line ? `# ${line}` : "#"));
+        safeNotes.split("\n").forEach(line => lines.push(line ? `# ${line}` : "#"));
         lines.push("");
       }
-      lines.push(draft.code.replace(/\s+$/, "") || "# （尚未填写修改后的代码）");
+      lines.push(safeCode || "# （尚未填写修改后的代码）");
       lines.push("");
     } else {
-      lines.push(draft.code.replace(/\s+$/, "") || "# （尚未填写代码）");
+      lines.push(safeCode || "# （尚未填写代码）");
       lines.push("");
     }
-    return lines.join("\n");
+    return lines.join("\n") + "\n";
   }
 
   function downloadTextFile(filename, content) {
-    const blob = new Blob([content], { type: "text/x-python;charset=utf-8" });
+    const safeName = ensurePyFilename(filename);
+    let safeContent = sanitizeTextForExport(content);
+    if (!safeContent.endsWith("\n")) safeContent += "\n";
+    const blob = new Blob([safeContent], { type: "text/x-python;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = filename;
+    a.download = safeName;
+    a.rel = "noopener";
     a.style.display = "none";
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
+    return safeName;
+  }
+
+  function confirmPracticeExport(items, action) {
+    const hits = [];
+    items.forEach(item => {
+      if (item.key === "code" || item.key === "fix") {
+        const draft = draftOf(item.q.id);
+        findUnsafeCode(draft.code).forEach(hit => hits.push(`${item.q.id.toUpperCase()}: ${hit}`));
+      }
+    });
+    const unique = [...new Set(hits)];
+    if (!unique.length) {
+      action();
+      return;
+    }
+    openModal({
+      title: "导出前安全确认",
+      body: `<p>导出的 <b>.py</b> 文件只会在本机下载，不会被本站执行或上传。</p>
+        <p>但代码中检测到可能影响系统或动态执行的写法：</p>
+        <p><b>${escapeHtml(unique.slice(0, 8).join("、"))}${unique.length > 8 ? " 等" : ""}</b></p>
+        <p>请确认这是你主动编写的练习代码；运行导出的文件前建议再次检查内容。</p>`,
+      confirmText: "仍然导出",
+      cancelText: "取消",
+      danger: true,
+      onConfirm: action
+    });
   }
 
   function exportPracticeItem(item) {
-    flushPracticeSave();
-    const firstLine = String(item.q.q || "").split(/\r?\n/)[0].trim();
-    const filename = `${item.q.id}_${sanitizeFilename(firstLine)}.py`;
-    downloadTextFile(filename, buildPracticeExport(item));
-    practiceToast(`已导出 ${filename}`);
+    confirmPracticeExport([item], () => {
+      flushPracticeSave();
+      const firstLine = sanitizeCommentText(String(item.q.q || "").split(/\r?\n/)[0])
+        .replace(/\s+/g, " ")
+        .trim();
+      const filename = ensurePyFilename(`${item.q.id}_${firstLine}`);
+      const safeName = downloadTextFile(filename, buildPracticeExport(item));
+      practiceToast(`已导出 ${safeName}`);
+    });
   }
 
   function exportPracticeSelected() {
     const store = getPracticeData();
     const items = store.selected.map(id => getBigQuestion(id)).filter(Boolean);
     if (!items.length) return;
-    flushPracticeSave();
-    const sections = items.map((item, idx) => {
-      const title = String(item.q.q).replace(/\s+/g, " ").trim().slice(0, 80);
-      return `# ==================== ${idx + 1}. ${item.q.id.toUpperCase()} ${title} ====================\n${buildPracticeExport(item)}`;
+    confirmPracticeExport(items, () => {
+      flushPracticeSave();
+      const sections = items.map((item, idx) => {
+        const title = sanitizeCommentText(item.q.q).replace(/\s+/g, " ").trim().slice(0, 80);
+        return `# ==================== ${idx + 1}. ${item.q.id.toUpperCase()} ${title} ====================\n${buildPracticeExport(item)}`;
+      });
+      const content = [
+        "# -*- coding: utf-8 -*-",
+        "# Python 期末模拟考试系统 · 大题练习所选合集（仅在本机生成，不会自动执行或上传）",
+        `# 导出题数：${items.length}`,
+        "",
+        sections.join("\n")
+      ].join("\n");
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const base = `大题练习合集_${items.length}题_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+      const safeName = downloadTextFile(ensurePyFilename(base), content);
+      practiceToast(`已导出 ${safeName}`);
     });
-    const content = [
-      "# Python 期末模拟考试系统 · 大题练习所选合集",
-      `# 导出题数：${items.length}`,
-      "",
-      sections.join("\n\n")
-    ].join("\n");
-    const d = new Date();
-    const pad = n => String(n).padStart(2, "0");
-    const filename = `大题练习合集_${items.length}题_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.py`;
-    downloadTextFile(filename, content);
-    practiceToast(`已导出 ${filename}`);
   }
 
   function openBigQuestion(id) {
