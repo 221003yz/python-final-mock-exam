@@ -4237,6 +4237,486 @@ window.BANK_MCQ = [
     "explain": "邻接表为每个节点保存一个相邻节点列表，空间效率高，适合边数远小于节点数平方的稀疏图；无向图的每条边会在两个端点的列表中各出现一次。",
     "point": "邻接表",
     "trap": "二维矩阵是邻接矩阵；邻接表既能表示有向图也能表示无向图。"
+  },
+  {
+    "id": "m205",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef greet():\n    print('hello')\nprint('start')\ngreet()",
+    "options": [
+      "hello\nstart",
+      "start\nhello",
+      "start",
+      "hello"
+    ],
+    "answer": 1,
+    "explain": "函数定义时不执行函数体；程序先执行 print('start')，再调用 greet() 才执行函数体输出 hello。",
+    "point": "函数定义与调用顺序",
+    "trap": "def 只是定义函数，不会立即执行 print('hello')。"
+  },
+  {
+    "id": "m206",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于函数调用的过程，下列说法正确的是？",
+    "options": [
+      "调用程序继续执行 → 执行函数体 → 形参被赋值为实参 → 返回调用点",
+      "调用程序暂停 → 执行函数体 → 把实参按位置赋给形参 → 返回调用点",
+      "调用程序暂停 → 形参按位置被赋值为实参 → 执行函数体 → 返回调用点的下一条语句",
+      "调用函数时先自动执行函数定义中的所有 print 语句 → 再执行函数体"
+    ],
+    "answer": 2,
+    "explain": "调用函数时：调用程序暂停，形参按位置接收实参的值（引用），然后执行函数体，函数结束后返回到调用点继续执行下一条语句。",
+    "point": "函数调用过程",
+    "trap": "实参赋值发生在执行函数体之前；函数定义时不会自动执行 print。"
+  },
+  {
+    "id": "m207",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "已知 def f(a, b): return a - b，下列调用会报 TypeError 的是？",
+    "options": [
+      "f(5, 2)",
+      "f(a=5, b=2)",
+      "f(5, b=2)",
+      "f(5, a=2)"
+    ],
+    "answer": 3,
+    "explain": "f(5, a=2) 中位置参数 5 已经赋给了 a，又用关键字参数 a=2 再给 a 赋值，同时缺少 b，会报 TypeError。",
+    "point": "关键字参数冲突",
+    "trap": "同一个形参不能同时由位置参数和关键字参数重复赋值；关键字参数名要与形参名一致。"
+  },
+  {
+    "id": "m208",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "def func(x, y, z): return x + y + z，d = {'x': 1, 'y': 2, 'z': 3}，则 func(**d) 的结果是？",
+    "options": [
+      "6",
+      "123",
+      "报错 TypeError",
+      "None"
+    ],
+    "answer": 0,
+    "explain": "**d 把字典解包成多个关键字参数，func(**d) 等价于 func(x=1, y=2, z=3)，返回 1+2+3=6。",
+    "point": "字典解包 **",
+    "trap": "**d 用于关键字参数，字典的键要与形参名对应；*list 才是解包位置参数。"
+  },
+  {
+    "id": "m209",
+    "topic": "函数与模块",
+    "diff": 3,
+    "q": "def f(a, b=2, *args, c=3, **kwargs): return a, b, args, c, kwargs\nprint(f(1, 4, 5, 6, c=7, d=8)) 的输出是？",
+    "options": [
+      "(1, 4, (5, 6), 7, {'d': 8})",
+      "(1, 4, [5, 6], 7, {'d': 8})",
+      "(1, 2, (4, 5, 6), 7, {'d': 8})",
+      "(1, 4, (5, 6), 3, {'c': 7, 'd': 8})"
+    ],
+    "answer": 0,
+    "explain": "实参依次分配：a=1，b=4，剩余位置参数 5、6 打包成 args=(5, 6)，c=7 传给仅限关键字参数 c，d=8 打包成 kwargs={'d': 8}。",
+    "point": "变长参数与仅限关键字参数",
+    "trap": "*args 后面的 c 只能通过关键字传；*args 是元组不是列表。"
+  },
+  {
+    "id": "m210",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef add(item, lst=None):\n    if lst is None:\n        lst = []\n    lst.append(item)\n    return lst\nprint(add('a'))\nprint(add('b'))",
+    "options": [
+      "['a']\n['a', 'b']",
+      "['a', 'b']\n['a', 'b']",
+      "['b']\n['a']",
+      "['a']\n['b']"
+    ],
+    "answer": 3,
+    "explain": "默认值是 None（不可变）；每次调用时如果 lst 为 None，就在函数内新建一个空列表，所以两次调用互不影响，分别返回 ['a'] 和 ['b']。",
+    "point": "None 作为默认值",
+    "trap": "这是避免可变默认值反复累积的推荐写法；不要直接写 lst=[]。"
+  },
+  {
+    "id": "m211",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "已知 def f(a, *, b): return a + b，下列调用正确的是？",
+    "options": [
+      "f(1, 2)",
+      "f(1, b=2)",
+      "f(a=1, 2)",
+      "f(1, 2, b=3)"
+    ],
+    "answer": 1,
+    "explain": "参数列表中的单独 * 表示后面的 b 是仅限关键字参数，必须写成 b=... 传递；f(1, b=2) 正确，f(1, 2) 会报参数过多/缺少关键字参数。",
+    "point": "仅限关键字参数 *",
+    "trap": "* 后面的参数不能按位置传；而 f(a=1, 2) 是关键字参数后面又写位置参数，SyntaxError。"
+  },
+  {
+    "id": "m212",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef f():\n    return print('hi')\nr = f()\nprint(r)",
+    "options": [
+      "hi",
+      "None",
+      "hi\nNone",
+      "None\nhi"
+    ],
+    "answer": 2,
+    "explain": "调用 f() 时先执行 print('hi') 输出 hi，print 函数的返回值是 None，所以 return print('hi') 返回 None；r 为 None，再输出 None。",
+    "point": "print 与 return 的区别",
+    "trap": "print 只负责输出并返回 None，不会把打印内容作为返回值。"
+  },
+  {
+    "id": "m213",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef find(nums, target):\n    for i, x in enumerate(nums):\n        if x == target:\n            return i\n    return -1\nprint(find([5, 3, 7], 7))\nprint(find([5, 3, 7], 9))",
+    "options": [
+      "2\n-1",
+      "1\n-1",
+      "1\nNone",
+      "None\n-1"
+    ],
+    "answer": 1,
+    "explain": "7 在列表下标 1 的位置，第一次遇到就执行 return 1 结束函数；9 不存在，循环结束后执行 return -1。",
+    "point": "循环中的 return",
+    "trap": "找到后 return 会立即结束函数，不会继续循环；找不到时要写兜底的 return -1。"
+  },
+  {
+    "id": "m214",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef add_item(lst):\n    return lst + ['x']\na = ['a', 'b']\nb = add_item(a)\nprint(a)\nprint(b)",
+    "options": [
+      "['a', 'b', 'x']\n['a', 'b', 'x']",
+      "['a', 'b']\n['a', 'b']",
+      "['a', 'b']\n['a', 'b', 'x']",
+      "报错 TypeError"
+    ],
+    "answer": 2,
+    "explain": "lst + ['x'] 会创建并返回一个新列表，不会修改原来的 a；a 仍是 ['a', 'b']，b 是新列表 ['a', 'b', 'x']。",
+    "point": "返回新列表与原地修改",
+    "trap": "+ 不会修改左操作数；append/extend 才会原地修改列表。"
+  },
+  {
+    "id": "m215",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef f():\n    x = 1\n    '说明文字'\nprint(f.__doc__)",
+    "options": [
+      "说明文字",
+      "x = 1",
+      "None",
+      "报错 AttributeError"
+    ],
+    "answer": 2,
+    "explain": "文档字符串必须是紧跟函数头部的第一个语句；这里第一个语句是 x = 1，后面的 '说明文字' 只是普通表达式，不是文档字符串，所以 f.__doc__ 为 None。",
+    "point": "文档字符串位置",
+    "trap": "文档字符串不在函数头之后第一行，就不会被识别为 __doc__。"
+  },
+  {
+    "id": "m216",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列函数定义中，同时为参数 x 标注 int、为返回值标注 str 且语法正确的是？",
+    "options": [
+      "def f(x: int) -> str: return str(x)",
+      "def f(x -> int): str",
+      "def f(x: int, -> str):",
+      "def f(x int) -> str:"
+    ],
+    "answer": 0,
+    "explain": "参数注解写在参数名之后、冒号之前（x: int），返回值注解写在右括号之后、冒号之前（-> str），结尾还要有冒号。",
+    "point": "函数注解语法",
+    "trap": "参数用 :，返回值用 ->；注解不改变函数实际运行结果。"
+  },
+  {
+    "id": "m217",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef update(d, k, v):\n    d[k] = v\ninfo = {'a': 1}\nupdate(info, 'b', 2)\nprint(info)",
+    "options": [
+      "{'a': 1}",
+      "{'a': 1, 'b': 2}",
+      "{'b': 2}",
+      "报错 KeyError"
+    ],
+    "answer": 1,
+    "explain": "字典是可变对象，形参 d 与实参 info 指向同一个字典；函数内 d[k] = v 直接给原字典新增/修改键值，所以 info 变为 {'a': 1, 'b': 2}。",
+    "point": "字典作为实参",
+    "trap": "字典按键赋值会原地修改；没有 global 也能修改字典内容，因为不是给变量名重新赋值。"
+  },
+  {
+    "id": "m218",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef f(items):\n    items.sort(reverse=True)\ndata = [3, 1, 2]\nf(data)\nprint(data)",
+    "options": [
+      "[3, 1, 2]",
+      "[1, 2, 3]",
+      "[3, 2, 1]",
+      "None"
+    ],
+    "answer": 2,
+    "explain": "list.sort() 原地排序，不返回新列表；形参 items 与外部 data 指向同一个列表，因此函数调用后 data 被改成降序 [3, 2, 1]。",
+    "point": "列表 sort 原地修改",
+    "trap": "sort() 返回 None；sorted() 才返回新列表且不修改原列表。"
+  },
+  {
+    "id": "m219",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef f(lst):\n    lst = lst + [4]\n    return lst\na = [1, 2, 3]\nb = f(a)\nprint(a)\nprint(b)",
+    "options": [
+      "[1, 2, 3, 4]\n[1, 2, 3, 4]",
+      "[1, 2, 3]\n[1, 2, 3]",
+      "None\n[1, 2, 3, 4]",
+      "[1, 2, 3]\n[1, 2, 3, 4]"
+    ],
+    "answer": 3,
+    "explain": "lst = lst + [4] 创建了一个新列表并让局部变量 lst 指向它，原来的 a 不受影响；函数返回的新列表赋给 b。",
+    "point": "重新绑定与原地修改",
+    "trap": "lst + [4] 是新列表；lst.append(4) 才会修改原列表。"
+  },
+  {
+    "id": "m220",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "score_sheet = [['李华',85,87,80], ['陈琪',93,91,88], ['余涛',88,90,87], ['郑燕',82,78,80], ['金浩',91,88,85]]，print(max(score_sheet, key=lambda x: sum(x[1:]))) 的输出是？",
+    "options": [
+      "['李华', 85, 87, 80]",
+      "['余涛', 88, 90, 87]",
+      "272",
+      "['陈琪', 93, 91, 88]"
+    ],
+    "answer": 3,
+    "explain": "key 计算每个学生的三科总分，max 按总分比较并返回总分最高的那个学生（整个子列表）；陈琪 272 分最高。",
+    "point": "max 的 key 参数",
+    "trap": "max 返回的是元素本身（整个学生列表），不是 key 的返回值 272。"
+  },
+  {
+    "id": "m221",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\nf = [lambda x: x + 1, lambda x: x * 2]\nprint(f[0](3), f[1](3))",
+    "options": [
+      "4 5",
+      "3 6",
+      "4 6",
+      "报错 TypeError"
+    ],
+    "answer": 2,
+    "explain": "lambda 也是函数对象，可以放在列表中；f[0] 是加 1 的函数，f[1] 是乘 2 的函数，分别调用 f[0](3)=4、f[1](3)=6。",
+    "point": "lambda 作为对象",
+    "trap": "f[0] 取到的是函数，要再加 (3) 才会调用；函数可以存进列表和字典。"
+  },
+  {
+    "id": "m222",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "list(filter(lambda s: len(s) >= 4, ['cat', 'tiger', 'dog', 'lion'])) 的结果是？",
+    "options": [
+      "['cat', 'dog']",
+      "['tiger']",
+      "['tiger', 'lion']",
+      "['cat', 'tiger', 'dog', 'lion']"
+    ],
+    "answer": 2,
+    "explain": "filter 保留条件为 True 的元素；长度大于等于 4 的字符串是 'tiger'（5）和 'lion'（4）。",
+    "point": "filter 与 lambda",
+    "trap": ">=4 包含长度正好为 4 的 'lion'；filter 返回迭代器，要用 list() 转成列表。"
+  },
+  {
+    "id": "m223",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "执行 from functools import reduce 后，reduce(lambda x, y: x if x > y else y, [3, 7, 2, 9, 4]) 的结果是？",
+    "options": [
+      "3",
+      "9",
+      "7",
+      "24"
+    ],
+    "answer": 1,
+    "explain": "reduce 依次两两比较并保留较大值：max(3,7)=7，max(7,2)=7，max(7,9)=9，max(9,4)=9，最终结果是 9。",
+    "point": "reduce 累积求最大值",
+    "trap": "reduce 会把上一次结果与下一个元素继续传入二元函数，不是求和。"
+  },
+  {
+    "id": "m224",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\npairs = [('b', 2), ('a', 4), ('c', 1), ('d', 3)]\nordered = sorted(pairs, key=lambda p: p[1], reverse=True)\nprint(ordered[0])",
+    "options": [
+      "('b', 2)",
+      "('a', 4)",
+      "('d', 3)",
+      "('c', 1)"
+    ],
+    "answer": 1,
+    "explain": "key=lambda p: p[1] 表示按元组第二个元素（数字）排序，reverse=True 表示降序；4 最大，所以第一个元素是 ('a', 4)。",
+    "point": "key 使用元组元素",
+    "trap": "如果不写 key，sorted 会先比较每个元组的第一个字符串；p[1] 是第二个元素。"
+  },
+  {
+    "id": "m225",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\nprint(digit_sum(1234))",
+    "options": [
+      "9",
+      "10",
+      "1234",
+      "报错 RecursionError"
+    ],
+    "answer": 1,
+    "explain": "digit_sum(1234) = 4 + digit_sum(123) = 4 + 3 + digit_sum(12) = 4+3+2+digit_sum(1) = 10；n<10 是递归基。",
+    "point": "递归求各位数字之和",
+    "trap": "n % 10 取个位、n // 10 去掉个位，两个运算不要写反。"
+  },
+  {
+    "id": "m226",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef rev(s):\n    if len(s) <= 1:\n        return s\n    return rev(s[1:]) + s[0]\nprint(rev('abc'))",
+    "options": [
+      "abc",
+      "bac",
+      "acb",
+      "cba"
+    ],
+    "answer": 3,
+    "explain": "rev('abc') = rev('bc') + 'a' = rev('c') + 'b' + 'a' = 'cba'；len(s) <= 1 是递归基。",
+    "point": "递归反转字符串",
+    "trap": "s[1:] 是除第一个字符外的其余部分；拼接顺序是“剩余部分的反转 + 第一个字符”。"
+  },
+  {
+    "id": "m227",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef outer():\n    def inner():\n        return 1\n    return inner()\nprint(outer())\nprint(inner())",
+    "options": [
+      "1\n1",
+      "报错 NameError\n1",
+      "1\n报错 NameError",
+      "inner\n1"
+    ],
+    "answer": 2,
+    "explain": "inner 是定义在 outer 内部的嵌套函数，在 outer 内部可以调用；但函数外部不能直接访问 inner，第一次输出 1，第二次调用 inner() 报 NameError。",
+    "point": "嵌套函数作用域",
+    "trap": "嵌套函数属于外层函数私有；要使用它需由外层函数调用或返回。"
+  },
+  {
+    "id": "m228",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef deco(fn):\n    def wrapper():\n        print('before')\n        fn()\n        print('after')\n    return wrapper\n@deco\ndef hello():\n    print('hello')\nhello()",
+    "options": [
+      "hello",
+      "before\nafter\nhello",
+      "报错 TypeError",
+      "before\nhello\nafter"
+    ],
+    "answer": 3,
+    "explain": "@deco 等价于 hello = deco(hello)，hello 变成 wrapper；调用 hello() 时先输出 before，再调用原 hello 输出 hello，最后输出 after。",
+    "point": "装饰器执行顺序",
+    "trap": "wrapper 必须在原函数前后执行代码，并返回 wrapper；直接调用 hello 实际调用的是增强后的函数。"
+  },
+  {
+    "id": "m229",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\nitems = [1, 2]\ndef add():\n    items.append(3)\nadd()\nprint(items)",
+    "options": [
+      "[1, 2]",
+      "报错 UnboundLocalError",
+      "[1, 2, 3]",
+      "报错 NameError"
+    ],
+    "answer": 2,
+    "explain": "函数内没有给 items 赋值（没有 items = ...），只是调用方法原地修改全局列表，所以不需要 global；调用后列表变为 [1, 2, 3]。",
+    "point": "修改可变全局对象",
+    "trap": "调用 append 不等于给变量赋值；若函数内写 items = [...] 就会变成局部变量。"
+  },
+  {
+    "id": "m230",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的运行结果是？\nx = 1\ndef f():\n    if False:\n        x = 2\n    print(x)\nf()",
+    "options": [
+      "1",
+      "报错 UnboundLocalError",
+      "2",
+      "None"
+    ],
+    "answer": 1,
+    "explain": "只要函数体内某处对 x 赋值，Python 就在整个函数作用域把 x 当作局部变量；if False 虽不执行，但 print(x) 时局部变量 x 尚未赋值，报 UnboundLocalError。",
+    "point": "局部变量编译期判定",
+    "trap": "赋值语句即使永远不执行，也会让函数内的 x 成为局部变量。"
+  },
+  {
+    "id": "m231",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的运行结果是？\ndef f():\n    print(x)\n    global x\nx = 10\nf()",
+    "options": [
+      "10",
+      "None",
+      "报错 SyntaxError",
+      "报错 NameError"
+    ],
+    "answer": 2,
+    "explain": "函数内先使用了 x，之后才写 global x，Python 规定 global 声明必须出现在该名字的使用和赋值之前，否则报 SyntaxError: name 'x' is used prior to global declaration。",
+    "point": "global 声明位置",
+    "trap": "global 通常写在函数体开头；写在 print(x) 之后会语法错误。"
+  },
+  {
+    "id": "m232",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\nx = 10\ndef f(x):\n    x = 20\n    return x\nprint(f(30))\nprint(x)",
+    "options": [
+      "30\n10",
+      "20\n20",
+      "30\n20",
+      "20\n10"
+    ],
+    "answer": 3,
+    "explain": "形参 x 是函数 f 的局部变量，修改它只影响函数内部；函数内返回 20，全局变量 x 仍为 10。",
+    "point": "形参与全局变量同名",
+    "trap": "形参本身是局部变量；调用时把 30 传给形参，不影响外面的 x=10。"
+  },
+  {
+    "id": "m233",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "在路径规划程序的 BFS 实现中，visited 集合的主要作用是？",
+    "options": [
+      "记录访问顺序并排序",
+      "保存起点到终点的完整路径",
+      "避免同一节点被重复入队访问，防止重复计算或死循环",
+      "把图转换成邻接矩阵"
+    ],
+    "answer": 2,
+    "explain": "visited 用来标记已经访问（入队）过的节点；遍历邻居时如果已经在 visited 中就跳过，保证每个节点最多入队一次，避免重复访问和环路造成死循环。",
+    "point": "BFS 的 visited 集合",
+    "trap": "保存完整路径的是队列中的 path（或前驱数组）；visited 只负责判重。"
+  },
+  {
+    "id": "m234",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "用邻接表表示无向图，若要添加 A 与 B 之间的一条边，正确做法是？",
+    "options": [
+      "只在 graph['A'] 中追加 'B'",
+      "只在 graph['B'] 中追加 'A'",
+      "删除 graph['A'] 和 graph['B'] 中的相邻记录",
+      "在 graph['A'] 中追加 'B'，同时在 graph['B'] 中追加 'A'"
+    ],
+    "answer": 3,
+    "explain": "无向图的边是双向的：A 的邻接表要记录 B，B 的邻接表也要记录 A；课件 add_edge 函数正是两个方向各 append 一次。",
+    "point": "无向图的邻接表",
+    "trap": "只加一边会变成有向边；有向图才只在起点邻接表中记录终点。"
   }
 ];
 
