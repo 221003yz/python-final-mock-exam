@@ -1284,7 +1284,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 
           <div class="guide-section-title">
             <h3>高频考点思路卡</h3>
-            <span>覆盖新增 14 道编程题与高频方法</span>
+            <span>覆盖新增题目与高频易错考点</span>
           </div>
           <div class="guide-topic-grid">
             <article class="guide-topic-card">
@@ -1358,6 +1358,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="guide-signal"><b>识别</b> 新元素到来时会淘汰一批旧的、较小的元素；只保留“后面没有更大元素”的幸存者。</p>
               <p class="guide-idea"><b>思路</b> 用列表模拟栈保存 <code>(编号, 能力值)</code>；新兵能力值 a 到来时，<code>while stack and stack[-1][1] &lt; a: stack.pop()</code>，再 <code>append((i, a))</code>；最后栈内能力值从底到顶非递增，编号天然升序。</p>
               <p class="guide-pitfall"><b>易错</b> 条件是严格小于：能力值相等的士兵不能淘汰；一次淘汰可能不止一人，必须用 while；输出按编号升序，不要按能力值排序。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>全局变量与局部变量（作用域）</h4>
+              <p class="guide-signal"><b>识别</b> 题目在函数内外使用同名变量，或要求判断输出、NameError / UnboundLocalError。</p>
+              <p class="guide-idea"><b>思路</b> 函数外定义的是全局变量；函数内赋值（含 <code>+=</code>、参数）会创建局部变量，函数结束即销毁。函数内只读全局变量可直接读；要修改全局变量需先写 <code>global 变量名</code>。同名时局部变量屏蔽全局变量。</p>
+              <p class="guide-pitfall"><b>易错</b> 函数里任何位置给 x 赋值，整个函数里的 x 都会被当成局部变量；若在赋值前读取，就会报 UnboundLocalError。读取全局变量本身不需要 global。</p>
             </article>
           </div>
 
@@ -3271,6 +3277,166 @@ window.BANK_MCQ = [
     "explain": "import my_package.module1 导入包中的模块，需要通过完整路径 my_package.module1.function1() 调用；直接写 function1() 未导入到当前命名空间。",
     "point": "包与模块导入",
     "trap": "import 包.模块 不会把函数名直接带入当前命名空间。"
+  },
+  {
+    "id": "m145",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\nx = 5\ndef f():\n    x = 10\nf()\nprint(x)",
+    "options": [
+      "10",
+      "5",
+      "报错 NameError",
+      "None"
+    ],
+    "answer": 1,
+    "explain": "函数 f 里的 x = 10 创建局部变量 x，只影响函数内部，函数结束即销毁；外部的全局变量 x 仍为 5。",
+    "point": "局部变量与全局变量",
+    "trap": "函数内给 x 赋值不会修改外部的同名全局变量。"
+  },
+  {
+    "id": "m146",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ncount = 0\ndef add():\n    global count\n    count += 3\nadd()\nadd()\nprint(count)",
+    "options": [
+      "3",
+      "0",
+      "6",
+      "报错 UnboundLocalError"
+    ],
+    "answer": 2,
+    "explain": "global count 声明函数内操作的是全局变量 count；每次调用 add() 都加 3，两次后为 6。",
+    "point": "global 修改全局变量",
+    "trap": "没有 global 时 count += 3 会报 UnboundLocalError。"
+  },
+  {
+    "id": "m147",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的运行结果是？\nx = 10\ndef f():\n    print(x)\n    x = 20\nf()",
+    "options": [
+      "输出 10",
+      "输出 20",
+      "输出 None",
+      "报错 UnboundLocalError"
+    ],
+    "answer": 3,
+    "explain": "函数体中出现 x = 20，Python 把整个函数中的 x 当作局部变量；执行 print(x) 时局部变量尚未赋值，报 UnboundLocalError。",
+    "point": "变量作用域",
+    "trap": "不是打印全局变量 10；只要函数内有赋值，整个函数内的 x 都是局部变量。"
+  },
+  {
+    "id": "m148",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\nn = 100\ndef show():\n    print(n)\nshow()",
+    "options": [
+      "报错 NameError",
+      "100",
+      "None",
+      "报错 UnboundLocalError"
+    ],
+    "answer": 1,
+    "explain": "show() 内没有给 n 赋值，n 是全局变量；读取全局变量不需要 global 声明，直接输出 100。",
+    "point": "读取全局变量",
+    "trap": "只读全局变量不需要写 global。"
+  },
+  {
+    "id": "m149",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的运行结果是？\ndef f():\n    y = 8\nf()\nprint(y)",
+    "options": [
+      "输出 8",
+      "输出 None",
+      "报错 NameError",
+      "输出 0"
+    ],
+    "answer": 2,
+    "explain": "y 是函数 f 的局部变量，只在函数执行期间存在；调用结束后 y 被销毁，函数外访问会报 NameError。",
+    "point": "局部变量生命周期",
+    "trap": "局部变量不会因为函数执行过就留在函数外。"
+  },
+  {
+    "id": "m150",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "关于 global 关键字，下列说法正确的是？",
+    "options": [
+      "函数内读取全局变量前必须先写 global，否则报错",
+      "global x 会声明一个新的局部变量 x",
+      "global 只能用于整数类型的变量",
+      "函数内用 global x 声明后，对 x 的赋值会修改全局变量"
+    ],
+    "answer": 3,
+    "explain": "global 用于声明函数内使用的名字来自全局作用域，之后对它的赋值会修改全局变量；读取全局变量本来就不需要 global，局部变量由函数内赋值自动产生。",
+    "point": "global 关键字",
+    "trap": "global 不会创建局部变量；只读全局变量无需声明。"
+  },
+  {
+    "id": "m151",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\nscore = 90\ndef show(score):\n    score = 60\n    print(score)\nshow(100)\nprint(score)",
+    "options": [
+      "60\n60",
+      "100\n90",
+      "60\n90",
+      "100\n60"
+    ],
+    "answer": 2,
+    "explain": "参数 score 是局部变量；调用 show(100) 后函数内 score = 60 修改的是局部变量并输出 60，全局变量 score 仍为 90。",
+    "point": "函数参数是局部变量",
+    "trap": "函数参数本身也是局部变量，同名时屏蔽全局变量。"
+  },
+  {
+    "id": "m152",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的运行结果是？\ntotal = 10\ndef f():\n    total = total + 5\n    return total\nprint(f())",
+    "options": [
+      "15",
+      "报错 UnboundLocalError",
+      "10",
+      "报错 NameError"
+    ],
+    "answer": 1,
+    "explain": "函数内出现 total = ...，total 被当作局部变量；计算右边 total + 5 时局部变量 total 尚未赋值，因此报 UnboundLocalError。",
+    "point": "局部变量判定规则",
+    "trap": "要修改全局变量需先写 global total；只有读取而不赋值时才可以不加 global。"
+  },
+  {
+    "id": "m153",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\nx = 1\ndef f():\n    global x\n    x = 2\ndef g():\n    x = 3\nf()\ng()\nprint(x)",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "报错 NameError"
+    ],
+    "answer": 1,
+    "explain": "f() 用 global x 把全局变量改成 2；g() 没有 global，x = 3 创建局部变量，不影响全局变量；最后输出全局变量 x，即 2。",
+    "point": "global 与局部变量",
+    "trap": "g() 内的赋值不会修改全局 x。"
+  },
+  {
+    "id": "m154",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列关于 Python 变量作用域的说法，正确的是？",
+    "options": [
+      "函数内部定义的变量，函数执行结束后仍然可以在函数外直接访问",
+      "只要函数内部读取了全局变量，就必须先用 global 声明",
+      "函数内局部变量和全局变量同名时，函数内访问到的是全局变量",
+      "函数内可以直接读取全局变量；若给同名变量赋值且未声明 global，则函数内创建并使用局部变量"
+    ],
+    "answer": 3,
+    "explain": "全局变量在函数内可以直接读取；函数内对变量赋值会创建局部变量（除非用 global 声明），同名时局部变量屏蔽全局变量；局部变量只在函数执行期间有效。",
+    "point": "变量作用域",
+    "trap": "读取不需要 global，赋值才受影响；局部变量不能跨函数访问。"
   }
 ];
 
@@ -3716,6 +3882,54 @@ window.BANK_SHORT = [
       }
     ],
     "explain": "break 只跳出它所在的那一层循环；continue 不会结束循环。"
+  },
+  {
+    "id": "s28",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "阅读下列程序，写出输出结果，并说明 f() 和 g() 中 x 的作用域：\nx = 1\ndef f():\n    global x\n    x = 2\n    print(x)\ndef g():\n    x = 3\n    print(x)\nf()\ng()\nprint(x)",
+    "ref": "输出：\n2\n3\n2\n\n说明：\nf() 中用 global x 声明 x 为全局变量，x = 2 修改全局变量并输出 2；\ng() 中没有 global，x = 3 创建局部变量 x，只在 g() 内有效并输出 3，不会影响全局变量 x；\n最后主程序输出全局变量 x，值为 2。",
+    "rubric": [
+      {
+        "text": "正确写出三行输出 2、3、2",
+        "points": 2
+      },
+      {
+        "text": "说明 f() 中 global 使 x 指向全局变量并修改它",
+        "points": 1
+      },
+      {
+        "text": "说明 g() 中 x 是局部变量、不影响全局",
+        "points": 1
+      },
+      {
+        "text": "说明最后输出全局变量 x=2 的原因",
+        "points": 1
+      }
+    ],
+    "explain": "判断输出时分清：有 global 声明的赋值改全局变量；没有 global 的函数内赋值创建局部变量。"
+  },
+  {
+    "id": "s29",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "判断正误并说明理由：在函数内部只要读取全局变量，就必须先用 global 声明。",
+    "ref": "错误。函数内部可以直接读取全局变量，不需要 global 声明；只有当函数内部要修改（给全局变量赋值）时，才需要用 global 声明。否则函数内的赋值会被当作创建局部变量，可能导致 UnboundLocalError。",
+    "rubric": [
+      {
+        "text": "判断为错误",
+        "points": 1
+      },
+      {
+        "text": "说明只读全局变量不需要 global",
+        "points": 2
+      },
+      {
+        "text": "说明修改全局变量才需要 global，否则赋值会被当作局部变量",
+        "points": 2
+      }
+    ],
+    "explain": "global 的作用是声明函数内对名字的赋值指向全局变量，而不是读取全局变量的必要条件。"
   }
 ];
 
@@ -4141,6 +4355,62 @@ window.BANK_FIX = [
       }
     ],
     "explain": "集合没有固定顺序，不能依赖“第一个元素”；需要顺序时先 sorted()。"
+  },
+  {
+    "id": "c21",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序想在函数中先输出全局变量 x，再把 x 改成 20，但运行报错。请指出原因并改正。",
+    "code": "x = 10\ndef change():\n    print(x)\n    x = 20\nchange()\nprint(x)",
+    "errors": [
+      "函数体内出现 x = 20，Python 会把整个函数中的 x 当作局部变量。",
+      "执行 print(x) 时局部变量 x 还没有赋值，抛出 UnboundLocalError。",
+      "要在函数内修改全局变量 x，应在函数开头先用 global x 声明。"
+    ],
+    "fixed": "x = 10\ndef change():\n    global x\n    print(x)\n    x = 20\nchange()\nprint(x)",
+    "rubric": [
+      {
+        "text": "指出 x 被当作局部变量",
+        "points": 2
+      },
+      {
+        "text": "指出 print(x) 前局部变量未赋值导致 UnboundLocalError",
+        "points": 1
+      },
+      {
+        "text": "正确加 global x 声明并修改全局变量",
+        "points": 2
+      }
+    ],
+    "explain": "函数内任何位置对 x 赋值都会让 x 在整个函数内成为局部变量，除非用 global 声明；改正后程序输出 10 和 20。"
+  },
+  {
+    "id": "c22",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序想在调用函数后输出 y，但运行报错。请指出原因并改正。",
+    "code": "def f():\n    y = 5\n    return y\nf()\nprint(y)",
+    "errors": [
+      "y 是在函数 f 内部定义的局部变量，只在函数执行期间存在。",
+      "函数调用结束后局部变量 y 被销毁，函数外无法访问，因此报 NameError。",
+      "可以在外部接收返回值（y = f()），或直接 print(f())。"
+    ],
+    "fixed": "def f():\n    y = 5\n    return y\ny = f()\nprint(y)",
+    "rubric": [
+      {
+        "text": "指出 y 是函数内的局部变量",
+        "points": 2
+      },
+      {
+        "text": "指出函数外不能访问局部变量，会报 NameError",
+        "points": 1
+      },
+      {
+        "text": "正确修改：通过返回值接收或直接打印 f()",
+        "points": 2
+      }
+    ],
+    "explain": "局部变量的作用域只在函数内部；要把结果带到函数外，应通过 return 返回并由调用处接收，而不是直接访问函数内部的局部变量。"
   }
 ];
 
