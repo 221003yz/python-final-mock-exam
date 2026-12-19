@@ -1284,7 +1284,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 
           <div class="guide-section-title">
             <h3>高频考点思路卡</h3>
-            <span>覆盖新增 13 道编程题与高频方法</span>
+            <span>覆盖新增 14 道编程题与高频方法</span>
           </div>
           <div class="guide-topic-grid">
             <article class="guide-topic-card">
@@ -1353,6 +1353,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="guide-idea"><b>思路</b> <code>import math</code>；先用物理公式列方程（如斜抛轨迹），再整理成二次方程或最值问题；<code>math.atan2(y, x)</code> 比 <code>atan(y/x)</code> 更稳，返回弧度，用 <code>math.degrees()</code> 转成度。</p>
               <p class="guide-pitfall"><b>易错</b> 三角函数参数是弧度不是度；判别式小于 0 时方程无解、不要开根号；本题 g 取 9.81 并保留两位小数。</p>
             </article>
+            <article class="guide-topic-card">
+              <h4>栈与单调栈（严厉的教官）</h4>
+              <p class="guide-signal"><b>识别</b> 新元素到来时会淘汰一批旧的、较小的元素；只保留“后面没有更大元素”的幸存者。</p>
+              <p class="guide-idea"><b>思路</b> 用列表模拟栈保存 <code>(编号, 能力值)</code>；新兵能力值 a 到来时，<code>while stack and stack[-1][1] &lt; a: stack.pop()</code>，再 <code>append((i, a))</code>；最后栈内能力值从底到顶非递增，编号天然升序。</p>
+              <p class="guide-pitfall"><b>易错</b> 条件是严格小于：能力值相等的士兵不能淘汰；一次淘汰可能不止一人，必须用 while；输出按编号升序，不要按能力值排序。</p>
+            </article>
           </div>
 
           <div class="guide-checklist">
@@ -1376,12 +1382,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="tiny muted">先别写代码：说出输入输出和关键步骤，再把打乱的步骤排成正确顺序。进度和笔记自动保存在本机。</p>
             </div>
             <div class="thought-progress">
-              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">39</b></span>
+              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">40</b></span>
               <button type="button" class="btn btn-ghost btn-sm" id="thoughtResetBtn">清空练习记录</button>
             </div>
           </div>
           <div class="thought-filters" id="thoughtFilters">
-            <button type="button" class="filter-btn active" data-thought-filter="new">新增 13 题</button>
+            <button type="button" class="filter-btn active" data-thought-filter="new">新增 14 题</button>
             <button type="button" class="filter-btn" data-thought-filter="all">全部编程题</button>
             <button type="button" class="filter-btn" data-thought-filter="func">函数与模块</button>
             <button type="button" class="filter-btn" data-thought-filter="data">组合数据类型</button>
@@ -5622,6 +5628,46 @@ window.BANK_CODE = [
     ],
     "explain": "斜抛轨迹：Δh = d·tanθ - g·d²/(2v²cos²θ)，用 1/cos²θ = 1 + tan²θ 化简。最优角度使所需速度最小，求导得 tan(2θ) = -d/Δh，可用 θ = 0.5·atan2(d, -Δh) 统一处理。固定 v 时令 u = tanθ 得到二次方程 A·u² - d·u + (dh + A) = 0，判别式小于 0 说明该速度不足以命中，不输出扩展行。g 取 9.81 才能得到样例中的 63.68 和 39.18。",
     "trap": "g 用 9.8 会让两个固定速度角度偏差约 0.05°；判别式小于 0 时仍开根号会报错；atan 返回弧度，要用 math.degrees() 转成度。"
+  },
+  {
+    "id": "p46",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "严厉的教官",
+    "requirement": "传闻肖教官要求非常严格：组建队伍时只保留能力值最高的那些士兵。每当一名新战士入伍，他会勒令队伍中能力值小于新战士能力值的战士都退伍。已知共入伍 n 名士兵，第 i 名士兵能力值为 a_i，队伍一开始为空。求最后留在队伍中的士兵编号。\n输入：第一行正整数 n（1 ≤ n ≤ 1000）；接下来 n 行，第 i 个数为 a_i（1 ≤ a_i ≤ 100000）。\n输出：第一行整数 m，表示最后留在队伍中的人数；接下来 m 行，每行一个士兵编号，按编号从小到大的顺序输出。\n样例输入：\n4\n114514\n1919\n5655\n1551\n样例输出：\n3\n1\n3\n4",
+    "ref": "n = int(input())\nstack = []\nfor i in range(1, n + 1):\n    a = int(input())\n    while stack and stack[-1][1] < a:\n        stack.pop()\n    stack.append((i, a))\n\nprint(len(stack))\nfor idx, ability in stack:\n    print(idx)",
+    "steps": [
+      "读入士兵人数 n，创建空列表 stack 用来模拟队伍（栈）。",
+      "用 for i in range(1, n + 1) 依次处理每名士兵，读入其能力值 a。",
+      "当栈不为空且栈顶士兵的能力值小于 a 时，用 stack.pop() 让其退伍；注意用 while 连续弹出所有比新兵弱的人。",
+      "把当前士兵的 (编号 i, 能力值 a) 压入栈，能力值相等的士兵要保留。",
+      "所有士兵处理完后，栈里就是从底到顶按编号递增的幸存士兵；先输出 len(stack)，再逐行输出编号。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读取 n 并依次读入 n 个能力值",
+        "points": 2
+      },
+      {
+        "text": "用列表模拟队伍/栈保存士兵信息",
+        "points": 2
+      },
+      {
+        "text": "用 while 弹出栈顶所有能力值小于新兵的士兵",
+        "points": 3
+      },
+      {
+        "text": "能力值相等时不淘汰，正确压入新兵",
+        "points": 1
+      },
+      {
+        "text": "先输出人数，再按编号从小到大逐行输出编号",
+        "points": 2
+      }
+    ],
+    "explain": "每名新兵只会淘汰当前队伍中能力值严格小于他的人，而且队伍里能力值从底到顶保持非递增，所以只需从栈顶不断弹出，直到栈顶能力值不小于新兵，再压入新兵。最后栈中的编号天然按从小到大排列（编号按入栈顺序递增，弹出只发生在栈顶）。",
+    "trap": "条件写成 <= 会把能力值相等的士兵也淘汰；用 if 只弹一次可能仍有更弱的士兵留在队伍里，应该用 while；不要按能力值排序输出，题目要求按编号从小到大。"
   }
 ];
 
@@ -5980,7 +6026,7 @@ self.onmessage = function (event) {
   const WRONG_KEY = "py_mock_wrong_v4";
   const THOUGHT_KEY = "py_mock_thought_v1";
   const GUIDE_CHECK_KEY = "py_mock_guide_v1";
-  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45"];
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46"];
 
   const SECTIONS = [
     { key: "mcq", name: "单项选择题", short: "单选", roman: "一", points: 2, count: 15, total: 30, mode: "自动判分" },
@@ -6045,7 +6091,8 @@ self.onmessage = function (event) {
     p42: "10",
     p43: "25 C",
     p44: ["阿丽娅·买买提阿布拉", "18", "武汉"].join(String.fromCharCode(10)),
-    p45: ["3.05", "2.0", "4.6"].join(String.fromCharCode(10))
+    p45: ["3.05", "2.0", "4.6"].join(String.fromCharCode(10)),
+    p46: ["4", "114514", "1919", "5655", "1551"].join(String.fromCharCode(10))
   };
 
   const bankMap = {
