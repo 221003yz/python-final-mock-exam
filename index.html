@@ -3437,6 +3437,806 @@ window.BANK_MCQ = [
     "explain": "全局变量在函数内可以直接读取；函数内对变量赋值会创建局部变量（除非用 global 声明），同名时局部变量屏蔽全局变量；局部变量只在函数执行期间有效。",
     "point": "变量作用域",
     "trap": "读取不需要 global，赋值才受影响；局部变量不能跨函数访问。"
+  },
+  {
+    "id": "m155",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列关于函数定义和调用的说法，正确的是？",
+    "options": [
+      "函数定义时就会执行函数体中的语句",
+      "函数只有被调用时才会执行函数体",
+      "函数定义后会自动执行一次并返回结果",
+      "一个函数最多只能被调用一次"
+    ],
+    "answer": 1,
+    "explain": "函数定义只是创建函数对象，不会执行函数体；只有调用函数时，形参按位置接收实参、执行函数体，并在结束后返回到调用点。",
+    "point": "函数定义与调用",
+    "trap": "定义不等于执行；函数可以多次调用。"
+  },
+  {
+    "id": "m156",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "要定义一个名为 draw_rect、接收高度和宽度两个参数的函数，下列写法正确的是？",
+    "options": [
+      "def draw_rect(height, width):",
+      "def draw_rect(height, width)",
+      "draw_rect(height, width):",
+      "def draw_rect[height, width]:"
+    ],
+    "answer": 0,
+    "explain": "函数头由 def、函数名、圆括号参数表和结尾冒号组成，函数体在下一行缩进书写；圆括号和冒号都不能省略。",
+    "point": "函数定义语法",
+    "trap": "缺少冒号或圆括号都会报 SyntaxError。"
+  },
+  {
+    "id": "m157",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "执行\ndef demo(a, b, c):\n    print(a, b, c)\n后，调用 demo(1, 2) 的结果是？",
+    "options": [
+      "输出 1 2",
+      "输出 1 2 None",
+      "报错 TypeError（参数个数不匹配）",
+      "输出 1 2 3"
+    ],
+    "answer": 2,
+    "explain": "位置参数按顺序对应，实参个数必须与形参相同；demo 需要 3 个参数却只给了 2 个，因此报 TypeError。",
+    "point": "位置参数",
+    "trap": "少传参数不会自动补 None。"
+  },
+  {
+    "id": "m158",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "在 Python 中，print()、len()、abs() 这类函数属于哪一类？",
+    "options": [
+      "标准库模块函数",
+      "第三方扩展库函数",
+      "用户自定义函数",
+      "内置函数"
+    ],
+    "answer": 3,
+    "explain": "print、len、abs 等位于内置命名空间（__builtins__），无需 import 即可直接使用；math.sqrt、random.randint 属于标准库模块函数。",
+    "point": "Python 函数的类型",
+    "trap": "内置函数不需要 import，标准库函数需要 import 对应模块。"
+  },
+  {
+    "id": "m159",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "调用函数时，实参是如何传递给形参的？",
+    "options": [
+      "把实参的值完整复制一份给形参，形参与实参完全无关",
+      "只把实参的变量名传给形参，形参必须与实参同名",
+      "由 Python 随机决定按值传递还是按地址传递",
+      "把实参对象的引用赋给形参，形参与实参指向同一个对象"
+    ],
+    "answer": 3,
+    "explain": "Python 函数调用时传递的是对象的引用（内存地址），形参与实参最初指向同一个对象；对可变对象原地修改会互相影响，对形参重新赋值则不会改变外部变量。",
+    "point": "形参与实参传递",
+    "trap": "不是复制一份数据；形参名也不必与实参名相同。"
+  },
+  {
+    "id": "m160",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "已知 def draw_rect(height, width, star): ...，下列调用会报 SyntaxError 的是？",
+    "options": [
+      "draw_rect(3, 4, star='A')",
+      "draw_rect(height=3, width=4, star='A')",
+      "draw_rect(width=4, star='A', height=3)",
+      "draw_rect(height=3, 4, star='A')"
+    ],
+    "answer": 3,
+    "explain": "关键字参数之后不能再出现位置参数；draw_rect(height=3, 4, star='A') 中关键字参数 height=3 后面跟了位置参数 4，会报 SyntaxError: positional argument follows keyword argument。",
+    "point": "关键字参数顺序",
+    "trap": "关键字参数内部顺序可以任意，但所有位置参数必须写在关键字参数前面。"
+  },
+  {
+    "id": "m161",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列函数定义中，语法正确的是？",
+    "options": [
+      "def f(a=1, b, c=3):",
+      "def f(a, b=2, c):",
+      "def f(a=1, b=2, c):",
+      "def f(a, b=2, c=3):"
+    ],
+    "answer": 3,
+    "explain": "默认参数必须从右往左连续设置，即默认值参数后面不能再出现没有默认值的普通位置参数；def f(a, b=2, c=3) 正确。",
+    "point": "默认参数位置",
+    "trap": "def f(a=1, b) 这种写法会报 SyntaxError。"
+  },
+  {
+    "id": "m162",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef add(item, lst=[]):\n    lst.append(item)\n    return lst\nprint(add('a'))\nprint(add('b'))",
+    "options": [
+      "['a']\n['b']",
+      "['a', 'b']\n['a', 'b']",
+      "['a']\n['a', 'b']",
+      "['b']\n['a', 'b']"
+    ],
+    "answer": 2,
+    "explain": "默认值列表 lst=[] 只在函数定义时创建一次，不会在每次调用时重新创建；第一次调用把 'a' 加入列表，第二次调用继续在同一个列表上 append 'b'，得到 ['a', 'b']。",
+    "point": "可变默认值参数",
+    "trap": "避免用列表、字典等可变对象作默认值，可写成 lst=None 再在函数内创建新列表。"
+  },
+  {
+    "id": "m163",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "在 def order(customer, *dishes, **comments): 中，dishes 和 comments 的类型分别是？",
+    "options": [
+      "列表、字典",
+      "元组、字典",
+      "字典、元组",
+      "元组、列表"
+    ],
+    "answer": 1,
+    "explain": "*args 把额外的位置参数打包成元组，**kwargs 把额外的关键字参数打包成字典。",
+    "point": "变长参数",
+    "trap": "*args 是元组不是列表；**kwargs 是字典。"
+  },
+  {
+    "id": "m164",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "已知 def greet(name, /, greeting='你好'): return f'{greeting}，{name}！'，下列调用会报错的是？",
+    "options": [
+      "greet('王涛')",
+      "greet('陈东', '嗨')",
+      "greet('李飞', greeting='嘿')",
+      "greet(name='何平')"
+    ],
+    "answer": 3,
+    "explain": "/ 前面的参数是仅限位置参数，name 不能通过关键字传递；greet(name='何平') 会报 TypeError。greeting 在 / 后面，可以用位置或关键字传递。",
+    "point": "仅限位置参数 /",
+    "trap": "/ 之前的参数不能用关键字传参。"
+  },
+  {
+    "id": "m165",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "已知 def func(x, y, z): return x * y * z，args = [2, 3, 4]，则 func(*args) 的结果是？",
+    "options": [
+      "24",
+      "9",
+      "234",
+      "报错 TypeError"
+    ],
+    "answer": 0,
+    "explain": "*args 在调用时把列表或元组解包成多个位置参数，func(*args) 等价于 func(2, 3, 4)，返回 2*3*4=24。",
+    "point": "实参解包",
+    "trap": "形参定义时的 *args 是打包；调用时的 * 是解包。"
+  },
+  {
+    "id": "m166",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef f():\n    print('hello')\nr = f()\nprint(r)",
+    "options": [
+      "hello\nNone",
+      "hello",
+      "None\nhello",
+      "报错 NameError"
+    ],
+    "answer": 0,
+    "explain": "f() 没有 return 语句，函数执行完打印 hello 后以返回 None 结束；r 得到 None，随后 print(r) 输出 None。",
+    "point": "无返回值的函数",
+    "trap": "没有 return 等价于返回 None，不是没有返回值。"
+  },
+  {
+    "id": "m167",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef check(x):\n    if x > 0:\n        return '正数'\n    return '非正数'\n    print('不会执行')\nprint(check(5))",
+    "options": [
+      "报错 SyntaxError",
+      "正数",
+      "非正数",
+      "None"
+    ],
+    "answer": 1,
+    "explain": "x=5 满足 x>0，执行 return '正数' 后函数立即结束，后面的 return 和 print('不会执行') 都不会执行；return 后面的代码语法上允许但不可达。",
+    "point": "return 结束函数",
+    "trap": "一旦执行 return，函数立即返回，后续语句不再执行。"
+  },
+  {
+    "id": "m168",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "执行 def mvf(): return 1, (2, 3), [4, 5, 6] 后，v = mvf()，则 type(v) 和 v 分别是？",
+    "options": [
+      "<class 'list'> 和 [1, (2, 3), [4, 5, 6]]",
+      "<class 'tuple'> 和 (1, 2, 3, 4, 5, 6)",
+      "<class 'tuple'> 和 (1, (2, 3), [4, 5, 6])",
+      "<class 'NoneType'> 和 None"
+    ],
+    "answer": 2,
+    "explain": "return 后面用逗号分隔多个值，Python 会把它们自动打包成一个元组返回，嵌套的元组和列表保持原样，因此类型是 tuple，值是 (1, (2, 3), [4, 5, 6])。",
+    "point": "返回多个值",
+    "trap": "返回多个值本质是一个元组，不会自动合并嵌套序列。"
+  },
+  {
+    "id": "m169",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "已知 def describe(dataset): ... return max_value, min_value, average，调用 a, b, c = describe(nums) 使用了什么语法？",
+    "options": [
+      "列表推导式",
+      "序列解包赋值",
+      "关键字参数",
+      "匿名函数"
+    ],
+    "answer": 1,
+    "explain": "describe 返回一个包含 3 个值的元组；a, b, c = describe(nums) 把元组中的元素按位置依次赋给三个变量，这称为序列解包赋值。",
+    "point": "返回元组与解包",
+    "trap": "左边变量个数要与返回元组的元素个数一致。"
+  },
+  {
+    "id": "m170",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于 Python 函数的文档字符串，下列说法正确的是？",
+    "options": [
+      "文档字符串写在函数体的最后一行",
+      "文档字符串必须用 # 注释书写",
+      "每次调用函数时，文档字符串会自动打印出来",
+      "文档字符串是紧跟函数头部的第一个字符串，可以通过 函数名.__doc__ 获取"
+    ],
+    "answer": 3,
+    "explain": "文档字符串（PEP 257）是定义函数时紧跟函数头部的第一个多行字符串，用来说明函数功能、参数、返回值等，可通过 函数名.__doc__ 获取。",
+    "point": "文档字符串",
+    "trap": "不是 # 注释，也不是函数体最后一行。"
+  },
+  {
+    "id": "m171",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列关于函数注解的写法，正确的是？",
+    "options": [
+      "def f(x -> int): int",
+      "def f(x: int): -> int",
+      "def f(x: int) -> int:",
+      "def f(x = int) => int:"
+    ],
+    "answer": 2,
+    "explain": "参数注解写在形参后面，形式为 参数名: 表达式；返回值注解写在参数列表的右括号之后，形式为 -> 表达式，最后还要有冒号：def f(x: int) -> int:。",
+    "point": "函数注解语法",
+    "trap": "参数用冒号 :，返回值用箭头 ->，都写在 def 头部。"
+  },
+  {
+    "id": "m172",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "对于 def fuzzy(one: int, another: int) -> int: return one + another，下列说法正确的是？",
+    "options": [
+      "Python 运行时强制要求传入的两个参数都是 int，否则直接报 TypeError",
+      "注解只是类型提示，不会强制检查实参类型；只要 + 运算支持，其他类型也能调用",
+      "注解会自动把返回值转换成 int",
+      "注解会让函数变成匿名函数"
+    ],
+    "answer": 1,
+    "explain": "函数注解只是声明期望的类型，用来提高可读性；Python 解释器不会检查实参和返回值类型，也不会自动转换类型。",
+    "point": "函数注解作用",
+    "trap": "调用 fuzzy(1.2, 3.4) 或 fuzzy('a', 'b') 都能正常运行。"
+  },
+  {
+    "id": "m173",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "已知 def fuzzy(one: int, another: int) -> int: return one + another，调用 fuzzy('whu', 666) 的结果是？",
+    "options": [
+      "返回 'whu666'",
+      "返回 'whu' + 666 的字符串",
+      "报错 TypeError，因为字符串和整数不能直接相加",
+      "注解自动把 666 转成 '666'，返回 'whu666'"
+    ],
+    "answer": 2,
+    "explain": "注解不会做类型检查或转换；函数执行 one + another 时是 str + int，Python 不支持这种加法，因此在这一行报 TypeError，而不是注解本身报错。",
+    "point": "函数注解不强制类型",
+    "trap": "报错来自加法运算本身；'fuzzy' + ' expection' 两个字符串却能正常运行。"
+  },
+  {
+    "id": "m174",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef increment_count(count, increment):\n    count += increment\nn = 100\nincrement_count(n, 10)\nprint(n)",
+    "options": [
+      "110",
+      "0",
+      "100",
+      "报错 UnboundLocalError"
+    ],
+    "answer": 2,
+    "explain": "整数是不可变对象；函数内 count += increment 让局部形参 count 指向新的整数 110，不会改变外部变量 n 引用的 100。",
+    "point": "不可变对象作实参",
+    "trap": "形参被重新绑定不会改变外部变量。"
+  },
+  {
+    "id": "m175",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef increment_counts(counts, increment):\n    for i in range(len(counts)):\n        counts[i] += increment\nvalues = [100, 200, 300]\nincrement_counts(values, 10)\nprint(values)",
+    "options": [
+      "[100, 200, 300]",
+      "[10, 20, 30]",
+      "[110, 210, 310]",
+      "None"
+    ],
+    "answer": 2,
+    "explain": "列表是可变对象，形参 counts 与实参 values 指向同一个列表；通过下标原地修改元素会直接影响外部列表，输出 [110, 210, 310]。",
+    "point": "可变对象作实参",
+    "trap": "不是通过形参重新赋值，而是修改了共享列表的元素。"
+  },
+  {
+    "id": "m176",
+    "topic": "函数与模块",
+    "diff": 3,
+    "q": "下列程序的输出是？\ndef modify(my_list):\n    my_list.append(4)\n    my_list = my_list + [5]\n    my_list += [6]\n    return my_list\noriginal = [1, 2, 3]\nnew_list = modify(original)\nprint(original)\nprint(new_list)",
+    "options": [
+      "[1, 2, 3]\n[1, 2, 3, 4, 5, 6]",
+      "[1, 2, 3, 4]\n[1, 2, 3, 4]",
+      "[1, 2, 3, 4, 5, 6]\n[1, 2, 3, 4, 5, 6]",
+      "[1, 2, 3, 4]\n[1, 2, 3, 4, 5, 6]"
+    ],
+    "answer": 3,
+    "explain": "append(4) 原地修改原列表，original 变成 [1,2,3,4]；my_list = my_list + [5] 创建新列表并让形参指向它；my_list += [6] 对这个新列表原地追加 6，最终返回新列表 [1,2,3,4,5,6]。",
+    "point": "原地修改与重新绑定",
+    "trap": "a = a + [x] 会创建新对象；列表的 += 原地扩展左边的对象（此处已是新列表）。"
+  },
+  {
+    "id": "m177",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "函数 def process(data): data.append('已处理'); return data 会修改传入的列表。若不想修改原始列表 original，下列做法最合适的是？",
+    "options": [
+      "直接调用 process(original)，函数会自动保护原列表",
+      "把形参名 data 改成 original",
+      "先复制 data_copy = original.copy()，再调用 process(data_copy)",
+      "在函数末尾加一句 print(data)"
+    ],
+    "answer": 2,
+    "explain": "向函数传递列表副本（如 original.copy()、original[:] 或 list(original)）后，函数内 append 修改的是副本，不会影响原始列表 original。",
+    "point": "避免意外修改",
+    "trap": "直接传原列表仍会修改原列表；改形参名或加 print 都不能保护原列表。"
+  },
+  {
+    "id": "m178",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于函数式编程和纯函数，下列说法正确的是？",
+    "options": [
+      "函数式编程要求必须用循环逐步描述怎么做",
+      "纯函数必须用 global 修改外部状态才能返回结果",
+      "纯函数给定相同输入总是得到相同输出，并且不修改外部状态",
+      "Python 是纯粹的函数式编程语言，不支持循环"
+    ],
+    "answer": 2,
+    "explain": "函数式编程更关注“想要什么结果”，强调用函数组合描述计算；纯函数给定相同输入总是返回相同输出，且不修改外部状态。Python 吸收了函数式特性，但不是纯函数式语言。",
+    "point": "函数式编程与纯函数",
+    "trap": "纯函数避免副作用，不需要修改外部状态。"
+  },
+  {
+    "id": "m179",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "在 Python 中，关于“函数是对象”，下列说法错误的是？",
+    "options": [
+      "可以把函数赋值给变量",
+      "可以把函数作为参数传给另一个函数",
+      "可以把函数作为另一个函数的返回值",
+      "函数不能存储在列表或字典中"
+    ],
+    "answer": 3,
+    "explain": "Python 中函数是一等对象，可以赋值给变量、作为参数传递、作为返回值，也可以存入列表或字典；计算器案例中 operations 列表和 operation_map 字典都存放了函数。",
+    "point": "函数作为对象",
+    "trap": "函数和数字、字符串一样可以放进容器。"
+  },
+  {
+    "id": "m180",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef add(x, y):\n    return x + y\ndef get_op(op):\n    return {'+': add}.get(op)\nprint(get_op('+')(2, 3))",
+    "options": [
+      "5",
+      "'+'",
+      "add",
+      "None"
+    ],
+    "answer": 0,
+    "explain": "get_op('+') 从字典中取出函数对象 add 并返回；后面的 (2, 3) 立刻调用该函数，得到 2+3=5。",
+    "point": "函数作为返回值",
+    "trap": "get_op('+') 返回的是函数本身，不是字符串或函数名。"
+  },
+  {
+    "id": "m181",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "执行 m = map(lambda x: x * x, [1, 2, 3, 4]) 后，下列说法正确的是？",
+    "options": [
+      "m 直接就是列表 [1, 4, 9, 16]",
+      "m 是元组 (1, 4, 9, 16)",
+      "m 是 map 对象，需要用 list(m) 转换后才能按 [1, 4, 9, 16] 输出",
+      "map 会直接修改原列表为平方值"
+    ],
+    "answer": 2,
+    "explain": "map() 返回一个 map 对象（可迭代对象），不是列表；要用 list() 转换后输出。原列表不会被修改。",
+    "point": "map() 的返回值",
+    "trap": "map/filter 返回的是迭代器对象，不是列表。"
+  },
+  {
+    "id": "m182",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "list(map(lambda x, y: x + y, [1, 2, 3], [10, 20, 30])) 的结果是？",
+    "options": [
+      "[11, 22, 33, 0]",
+      "[11, 22, 33]",
+      "[1, 2, 3, 10, 20, 30]",
+      "报错，因为 map 只能传一个可迭代对象"
+    ],
+    "answer": 1,
+    "explain": "map() 可以接收多个可迭代对象，函数参数个数要与可迭代对象个数相同；lambda x, y 分别取两个列表对应位置的元素相加，得到 [11, 22, 33]。",
+    "point": "map() 处理多个序列",
+    "trap": "map 会按最短的可迭代对象对齐，不是拼接。"
+  },
+  {
+    "id": "m183",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于 lambda 表达式，下列说法正确的是？",
+    "options": [
+      "lambda 可以包含多条语句和循环",
+      "lambda 必须用 def 定义名字才能使用",
+      "lambda 内部不能调用其他函数",
+      "lambda 的表达式计算结果就是函数的返回值"
+    ],
+    "answer": 3,
+    "explain": "lambda 语法为 lambda 参数: 表达式；只能包含一个表达式，不能包含复合语句；表达式结果就是返回值；可以调用其他函数，也可以赋值给变量后多次调用。",
+    "point": "lambda 表达式",
+    "trap": "lambda 可赋值给变量后多次使用；但它不能写多条语句。"
+  },
+  {
+    "id": "m184",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "score_sheet = [['李华',85,87,80], ['陈琪',93,91,88], ['余涛',88,90,87], ['郑燕',82,78,80], ['金浩',91,88,85]]，执行 ordered = sorted(score_sheet, key=lambda s: sum(s[1:]), reverse=True) 后，ordered[0][0] 是？",
+    "options": [
+      "李华",
+      "余涛",
+      "郑燕",
+      "陈琪"
+    ],
+    "answer": 3,
+    "explain": "key 计算每个学生的三科总分：李华 252、陈琪 272、余涛 265、郑燕 240、金浩 264；reverse=True 按总分从高到低排序，最高的是陈琪 272。",
+    "point": "sorted 的 key 与 lambda",
+    "trap": "key 返回的是排序依据，不会改变元素本身；不加 reverse 会出现最低分在前。"
+  },
+  {
+    "id": "m185",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4, 5, 6])) 的结果是？",
+    "options": [
+      "[1, 3, 5]",
+      "[1, 2, 3, 4, 5, 6]",
+      "[2, 4, 6]",
+      "[0, 2, 4, 6]"
+    ],
+    "answer": 2,
+    "explain": "filter() 保留判断函数返回 True 的元素；lambda 判断偶数，所以保留 2、4、6，结果为 [2, 4, 6]。",
+    "point": "filter() 过滤",
+    "trap": "filter 是保留条件为 True 的元素，不是过滤掉它们。"
+  },
+  {
+    "id": "m186",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "执行 from functools import reduce 后，reduce(lambda x, y: x * y, [1, 2, 3, 4, 5]) 的结果是？",
+    "options": [
+      "120",
+      "15",
+      "24",
+      "报错，因为没有导入 functools"
+    ],
+    "answer": 0,
+    "explain": "reduce() 将二元函数累积应用于序列元素：先算 1*2=2，再 2*3=6、6*4=24、24*5=120，最终结果为 120。",
+    "point": "reduce() 累积",
+    "trap": "reduce 在 functools 模块中，需要 from functools import reduce。"
+  },
+  {
+    "id": "m187",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于列表的 sort() 方法与内置函数 sorted()，下列说法正确的是？",
+    "options": [
+      "两者都返回新列表，不修改原列表",
+      "list.sort() 返回新列表，sorted() 原地排序并返回 None",
+      "sorted() 返回新列表，list.sort() 原地排序并返回 None",
+      "两者都不能使用 key 参数自定义排序规则"
+    ],
+    "answer": 2,
+    "explain": "list.sort() 直接修改原列表并返回 None；sorted() 返回一个新的已排序列表，不修改原列表；两者都支持 key 和 reverse 参数，都可以配合 lambda 使用。",
+    "point": "sort 与 sorted",
+    "trap": "不要写 x = lst.sort()，这样 x 得到的是 None。"
+  },
+  {
+    "id": "m188",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于递归函数，下列说法正确的是？",
+    "options": [
+      "递归函数必须直接调用自己，不能间接调用自己",
+      "递归函数必须有递归基（基本情形），并让问题规模不断靠近递归基",
+      "递归函数不需要终止条件，Python 会自动停止",
+      "递归一定比循环运行更快"
+    ],
+    "answer": 1,
+    "explain": "递归函数是直接或间接调用自己的函数；必须设置递归基（终止条件），并让每次递归都向递归基靠近，否则会无限递归；递归可读性好，但可能栈溢出，性能通常不如循环。",
+    "point": "递归函数概念",
+    "trap": "间接调用也是递归；没有终止条件会无限递归。"
+  },
+  {
+    "id": "m189",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "定义递归函数 fact(n)：当 n 为 0 或 1 时返回 1，否则返回 n * fact(n - 1)。fact(5) 的结果是？",
+    "options": [
+      "5",
+      "24",
+      "1",
+      "120"
+    ],
+    "answer": 3,
+    "explain": "fact(5)=5*fact(4)=5*4*fact(3)=...=5*4*3*2*1=120；n=0 或 1 是递归基。",
+    "point": "递归求阶乘",
+    "trap": "递归基写错会导致无限递归；0! 和 1! 都等于 1。"
+  },
+  {
+    "id": "m190",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "递归函数 fib(n) 的规则为：n 为 0 或 1 时返回 n，否则返回 fib(n-1)+fib(n-2)。fib(10) 的值是？",
+    "options": [
+      "34",
+      "55",
+      "89",
+      "10"
+    ],
+    "answer": 1,
+    "explain": "斐波那契数列从 0、1 开始：fib(10)=55。可直接按递推序列 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55 得出。",
+    "point": "递归求斐波那契",
+    "trap": "fib(0)=0，fib(1)=1，不要把起点记成 1、1 后错位。"
+  },
+  {
+    "id": "m191",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "用递归法解决汉诺塔问题，将 3 个圆盘从 X 塔移到 Z 塔（借助 Y 塔），最少需要移动多少次？",
+    "options": [
+      "3",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": 2,
+    "explain": "n 个圆盘汉诺塔最少移动次数为 2^n - 1；n=3 时为 7 次。递归思路：先把上面 n-1 个移到辅助塔，再移最大盘，再把 n-1 个移到目标塔。",
+    "point": "汉诺塔与递归",
+    "trap": "汉诺塔每次只能移动一个盘且大盘不能压小盘；不是 2n 或 3n 次。"
+  },
+  {
+    "id": "m192",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列关于递归法与迭代法的说法，正确的是？",
+    "options": [
+      "递归一定比迭代省内存，且不会栈溢出",
+      "迭代没有终止条件，不会出现无限循环",
+      "递归和迭代都不能解决阶乘问题",
+      "迭代通常性能更好；递归可读性较好，但过深可能导致栈溢出"
+    ],
+    "answer": 3,
+    "explain": "迭代明确使用循环结构，通常性能更好；递归通过函数重复调用实现，可读性较好，但层数过深会占用大量栈空间，可能栈溢出。两者都需要终止条件，否则都可能无限执行。",
+    "point": "递归与迭代比较",
+    "trap": "递归不是一定更快或更省内存。"
+  },
+  {
+    "id": "m193",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef outer():\n    def inner(x):\n        return x * 2\n    return inner(5)\nprint(outer())",
+    "options": [
+      "5",
+      "报错 NameError",
+      "inner",
+      "10"
+    ],
+    "answer": 3,
+    "explain": "inner 是定义在 outer 内部的嵌套函数，在 outer 内可以直接调用；inner(5) 返回 5*2=10，outer 返回 10 并输出。",
+    "point": "嵌套定义函数",
+    "trap": "嵌套函数属于外层函数私有，在 outer 外部不能直接调用 inner；但在 outer 内部可以正常调用。"
+  },
+  {
+    "id": "m194",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "在函数定义前写 @decor，它等价于下列哪一句？",
+    "options": [
+      "decor = func",
+      "func = decor(func)",
+      "func = func(decor)",
+      "decor(func)()"
+    ],
+    "answer": 1,
+    "explain": "装饰器本质上是一个高阶函数，接收原函数并返回增强后的函数；@decor 写在 def func 前面，等价于 func = decor(func)。",
+    "point": "装饰器本质",
+    "trap": "不是 func(decor)，也不是直接调用一次而不保存返回值。"
+  },
+  {
+    "id": "m195",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "在函数内部引用一个变量时，Python 搜索名称的顺序是？",
+    "options": [
+      "全局命名空间 → 局部命名空间 → 内置命名空间",
+      "局部命名空间 → 全局命名空间 → 内置命名空间",
+      "内置命名空间 → 局部命名空间 → 全局命名空间",
+      "局部命名空间 → 内置命名空间 → 全局命名空间"
+    ],
+    "answer": 1,
+    "explain": "引用变量时 Python 按局部命名空间 → 全局命名空间 → 内置命名空间的顺序查找；在嵌套函数中还涉及非局部作用域。",
+    "point": "变量查找顺序",
+    "trap": "不是先找内置；本函数局部找不到才去全局，再找不到才去内置。"
+  },
+  {
+    "id": "m196",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于局部变量，下列说法错误的是？",
+    "options": [
+      "函数的形参也属于局部变量",
+      "函数执行结束后，局部变量自动删除",
+      "不同函数中的同名局部变量互不干扰",
+      "局部变量在函数外仍然可以访问"
+    ],
+    "answer": 3,
+    "explain": "局部变量包括形参，只在函数内部有效；函数执行结束后自动删除，不同函数可以有同名局部变量互不影响；在函数外部不能访问。",
+    "point": "局部变量特性",
+    "trap": "局部变量在函数外访问会报 NameError。"
+  },
+  {
+    "id": "m197",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "在函数内部调用 locals()，返回的是什么？",
+    "options": [
+      "全局命名空间的字典",
+      "全局变量名字组成的列表",
+      "当前局部命名空间的字典",
+      "一个包含函数名的字符串"
+    ],
+    "answer": 2,
+    "explain": "globals() 返回全局命名空间的字典，locals() 返回当前局部命名空间的字典；命名空间可看作名称到对象的映射。",
+    "point": "globals() 与 locals()",
+    "trap": "返回的是字典；globals() 看全局，locals() 看当前局部。"
+  },
+  {
+    "id": "m198",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef demo():\n    global z\n    z = 5\ndemo()\nprint(z)",
+    "options": [
+      "None",
+      "5",
+      "报错 NameError",
+      "报错 UnboundLocalError"
+    ],
+    "answer": 1,
+    "explain": "在函数内用 global z 声明后，z = 5 会在全局命名空间创建（或修改）全局变量 z；demo() 执行后 z 已存在，输出 5。",
+    "point": "global 创建全局变量",
+    "trap": "如果只写 global z 而不写 z = 5，函数执行后外部引用 z 仍会报 NameError。"
+  },
+  {
+    "id": "m199",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef outer():\n    x = 10\n    def inner():\n        nonlocal x\n        x = 20\n    inner()\n    print(x)\nouter()",
+    "options": [
+      "10",
+      "20",
+      "报错 NameError",
+      "None"
+    ],
+    "answer": 1,
+    "explain": "inner 中 nonlocal x 声明 x 不是 inner 的局部变量，而是外层函数 outer 的局部变量；x = 20 修改了外层变量，所以 outer 最后输出 20。",
+    "point": "nonlocal 嵌套作用域",
+    "trap": "去掉 nonlocal x 后 inner 的 x=20 会创建局部变量，outer 仍输出 10。"
+  },
+  {
+    "id": "m200",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于 global 和 nonlocal 关键字，下列说法正确的是？",
+    "options": [
+      "nonlocal 用于声明并修改全局变量",
+      "global 用于嵌套函数中修改外层函数的局部变量",
+      "global 指向模块级全局变量，nonlocal 指向嵌套函数外层函数的局部变量",
+      "两者都只能在函数外部使用"
+    ],
+    "answer": 2,
+    "explain": "global 用于函数内声明模块级全局变量，nonlocal 用于嵌套函数内声明外层函数的局部变量；两者都写在函数内部。",
+    "point": "global 与 nonlocal 区别",
+    "trap": "global 对应全局作用域，nonlocal 对应非局部（外层函数局部）作用域，不要混淆。"
+  },
+  {
+    "id": "m201",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "在无权图中寻找边数最少的最短路径，课件中的路径规划程序采用的算法是？",
+    "options": [
+      "冒泡排序",
+      "广度优先搜索（BFS）",
+      "深度优先搜索（DFS）",
+      "二分查找"
+    ],
+    "answer": 1,
+    "explain": "BFS 按层推进，先访问离起点近的节点，因此在所有边权相等的无权图中，第一次到达目标节点的路径就是边数最少的路径。",
+    "point": "BFS 最短路径",
+    "trap": "DFS 不保证无权图的最短路径；二分查找用于有序序列。"
+  },
+  {
+    "id": "m202",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "在路径规划程序的 BFS 实现中，用来保存待访问节点的是什么数据结构？",
+    "options": [
+      "栈：后进先出，用 pop() 取出",
+      "集合：随机取出元素",
+      "队列：先进先出，使用 deque 的 popleft() 出队",
+      "字典：按键排序后取出"
+    ],
+    "answer": 2,
+    "explain": "BFS 使用队列（FIFO）保证按层访问；课件用 collections.deque 作为队列，append() 入队、popleft() 出队，并配合 visited 集合避免重复访问。",
+    "point": "BFS 与队列",
+    "trap": "BFS 用队列不是栈；栈适合 DFS。"
+  },
+  {
+    "id": "m203",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "课件路径规划示例图中，从节点 A 到节点 F 的最短路径距离（边数）是多少？",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explain": "课件示例图存在路径 A→B→D→F（或 A→C→D→F），共经过 3 条边；BFS 按层访问，第一次到达 F 时边数最少，输出距离为 3。",
+    "point": "BFS 距离计算",
+    "trap": "距离是边数不是节点个数；A→B→D→F 经过 4 个节点但只有 3 条边。"
+  },
+  {
+    "id": "m204",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "关于课件中用邻接表表示图，下列说法正确的是？",
+    "options": [
+      "为每个节点维护一个列表，记录与它相邻的所有节点，适合稀疏图",
+      "邻接表必须用二维矩阵记录任意两节点之间是否有边",
+      "邻接表只能表示有向图，不能表示无向图",
+      "邻接表不能用于 BFS 算法"
+    ],
+    "answer": 0,
+    "explain": "邻接表为每个节点保存一个相邻节点列表，空间效率高，适合边数远小于节点数平方的稀疏图；无向图的每条边会在两个端点的列表中各出现一次。",
+    "point": "邻接表",
+    "trap": "二维矩阵是邻接矩阵；邻接表既能表示有向图也能表示无向图。"
   }
 ];
 
