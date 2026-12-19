@@ -920,6 +920,134 @@ h1, h2, h3, h4, p { margin-top: 0; }
   .answer-textarea.code-area { min-height: 240px; }
 }
 
+/* ---------- 做题指导 · 回顾与思路练习 ---------- */
+.guide-panel { margin-top: 20px; }
+.guide-head { align-items: flex-start; margin-bottom: 14px; }
+.guide-sub { margin: 5px 0 0; font-size: 12px; color: var(--faint); }
+.guide-tabs { display: inline-flex; gap: 4px; padding: 4px; background: #f2f4f7; border-radius: 11px; flex: 0 0 auto; }
+.guide-tab { border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 8px; transition: 0.15s ease; display: inline-flex; align-items: center; gap: 5px; }
+.guide-tab:hover { color: var(--ink); }
+.guide-tab.active { background: #fff; color: var(--primary-dark); box-shadow: var(--shadow-sm); }
+.guide-tab .badge { margin-left: 0; }
+.guide-pane { border-top: 1px solid var(--line-soft); padding-top: 16px; }
+
+.guide-time { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.guide-time-item { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 11px; background: #fbfcfe; display: grid; gap: 2px; }
+.guide-time-item span { font-size: 11px; color: var(--faint); font-weight: 700; letter-spacing: 0.02em; }
+.guide-time-item b { font-size: 14px; color: var(--primary-dark); }
+.guide-time-item em { font-style: normal; font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+.guide-section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 20px 0 10px; flex-wrap: wrap; }
+.guide-section-title h3 { font-size: 15px; margin: 0; }
+.guide-section-title span { font-size: 11.5px; color: var(--faint); }
+
+.guide-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.guide-step { border: 1px solid var(--line-soft); border-left: 3px solid var(--primary); border-radius: 0 10px 10px 0; padding: 11px 12px; background: #fff; }
+.guide-step b { display: block; font-size: 12.5px; color: var(--primary-dark); margin-bottom: 4px; }
+.guide-step p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+.guide-type-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.guide-type-card { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; background: #fff; }
+.guide-type-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.guide-type-head b { font-size: 12px; color: var(--faint); font-weight: 650; }
+.guide-type-card ol { margin: 0; padding-left: 19px; display: grid; gap: 3px; }
+.guide-type-card li { font-size: 12.5px; color: #475467; line-height: 1.6; }
+.guide-type-card code, .guide-topic-card code { font-family: var(--mono); font-size: 11.5px; background: #f4f6fa; border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 4px; color: #24324a; white-space: nowrap; }
+
+.guide-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.guide-topic-card { border: 1px solid var(--line-soft); border-radius: 12px; padding: 13px 14px; background: #fbfcfe; }
+.guide-topic-card h4 { margin: 0 0 7px; font-size: 14px; }
+.guide-topic-card p { margin: 0 0 6px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.guide-topic-card p:last-child { margin-bottom: 0; }
+.guide-topic-card p b { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-right: 5px; vertical-align: 1px; }
+.guide-signal b { background: var(--primary-soft); color: var(--primary-dark); }
+.guide-idea b { background: var(--green-soft); color: var(--green); }
+.guide-pitfall b { background: var(--amber-soft); color: var(--amber); }
+
+.guide-checklist { margin-top: 18px; border: 1px solid var(--line-soft); border-radius: 12px; padding: 13px 14px; background: #fbfcfe; }
+.guide-checklist-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.guide-checklist-head h3 { margin: 0; font-size: 14px; }
+.guide-checklist-head span { font-size: 11.5px; color: var(--faint); }
+.guide-check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 14px; }
+.guide-check { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: #475467; line-height: 1.5; cursor: pointer; }
+.guide-check input { margin: 3px 0 0; flex: 0 0 auto; width: 15px; height: 15px; accent-color: var(--primary); }
+.guide-check code { font-family: var(--mono); font-size: 11.5px; }
+
+.thought-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.thought-top h3 { margin: 0 0 4px; font-size: 15px; }
+.thought-top p { margin: 0; }
+.thought-progress { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.thought-progress b { color: var(--primary-dark); font-size: 14px; }
+.thought-filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+.thought-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; align-items: start; }
+.thought-list { display: grid; gap: 7px; max-height: 660px; overflow-y: auto; padding-right: 3px; }
+.thought-item { display: grid; gap: 3px; text-align: left; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; background: #fff; color: var(--ink); transition: 0.15s ease; }
+.thought-item:hover { border-color: #b9c8f2; background: #fbfcff; }
+.thought-item.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(31,94,255,0.07); }
+.thought-item.mastered .thought-item-meta { color: var(--green); font-weight: 650; }
+.thought-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.thought-id { font-family: var(--mono); font-size: 10.5px; color: var(--faint); font-weight: 700; letter-spacing: 0.04em; }
+.thought-item-title { font-size: 12.5px; font-weight: 700; line-height: 1.45; }
+.thought-item-meta { font-size: 11px; color: var(--faint); }
+
+.thought-work { min-width: 0; }
+.thought-card { border: 1px solid var(--line); border-radius: 12px; padding: 15px; background: #fff; }
+.thought-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.thought-card-head h3 { margin: 7px 0 0; font-size: 17px; line-height: 1.35; }
+.thought-req { background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 9px; padding: 11px 13px; font-size: 13px; line-height: 1.7; color: #334155; margin-bottom: 13px; }
+.thought-req b { color: var(--ink); }
+.thought-step-block { margin-top: 15px; }
+.thought-step-block h4 { margin: 0 0 8px; font-size: 13px; }
+.thought-prompts { margin: 0 0 9px; padding-left: 19px; display: grid; gap: 2px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.thought-notes { width: 100%; min-height: 82px; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 13px; line-height: 1.6; resize: vertical; outline: none; color: var(--ink); background: #fff; }
+.thought-notes:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31,94,255,0.1); }
+.thought-sort-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.thought-sort-head h4 { margin: 0; }
+.thought-sort-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.thought-pool-box, .thought-order-box { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px; background: #fbfcfe; min-height: 120px; }
+.thought-box-label { font-size: 11px; letter-spacing: 0.03em; color: var(--faint); font-weight: 700; margin-bottom: 7px; }
+.thought-pool { display: grid; gap: 6px; }
+.thought-step-chip { text-align: left; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: #fff; font-size: 12px; line-height: 1.5; color: #334155; display: flex; gap: 7px; align-items: flex-start; }
+.thought-step-chip:hover { border-color: #b9c8f2; background: var(--primary-soft); }
+.thought-step-chip .chip-letter { font-family: var(--mono); font-weight: 800; color: var(--primary-dark); font-size: 11px; flex: 0 0 auto; }
+.thought-pool-empty { font-size: 12px; color: var(--faint); padding: 6px 2px; }
+.thought-order { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.thought-order li { display: flex; gap: 7px; align-items: flex-start; }
+.thought-order-empty { font-size: 12px; color: var(--faint); padding: 6px 2px; }
+.thought-order-btn { flex: 1 1 auto; text-align: left; border: 1px solid #cdd9fb; border-radius: 8px; padding: 7px 9px; background: #fff; font-size: 12px; line-height: 1.5; color: #24324a; display: flex; gap: 7px; align-items: flex-start; }
+.thought-order-btn:hover { border-color: #f0b4ad; background: var(--red-soft); }
+.thought-order-num { font-family: var(--mono); font-weight: 800; color: var(--primary-dark); font-size: 11px; flex: 0 0 auto; }
+.thought-order-remove { color: var(--faint); font-weight: 800; font-size: 11px; flex: 0 0 auto; padding-top: 1px; }
+.thought-order-btn:hover .thought-order-remove { color: var(--red); }
+
+.thought-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.thought-result { margin-top: 11px; border-radius: 9px; padding: 9px 11px; font-size: 12.5px; line-height: 1.55; }
+.thought-result.good { background: var(--green-soft); border: 1px solid #b9e2d4; color: #0b5f49; }
+.thought-result.bad { background: var(--amber-soft); border: 1px solid #f3d9ae; color: #7a4a05; }
+.thought-reveal { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 11px; }
+.thought-reveal h4 { margin: 0 0 8px; font-size: 13px; }
+.thought-correct-list { margin: 0 0 11px; padding-left: 20px; display: grid; gap: 4px; font-size: 12.5px; color: #334155; line-height: 1.6; }
+.thought-correct-list li::marker { color: var(--green); font-weight: 800; }
+
+@media (max-width: 1020px) {
+  .guide-time { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guide-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .thought-layout { grid-template-columns: 210px minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .guide-type-grid, .guide-topic-grid, .guide-check-grid { grid-template-columns: 1fr; }
+  .thought-layout { grid-template-columns: 1fr; }
+  .thought-list { max-height: 220px; }
+  .thought-sort-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .guide-time { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-steps { grid-template-columns: 1fr; }
+  .guide-head { flex-direction: column; }
+  .guide-tabs { width: 100%; }
+  .guide-tab { flex: 1; justify-content: center; }
+}
+
 </style>
 </head>
 <body>
@@ -1075,6 +1203,179 @@ h1, h2, h3, h4, p { margin-top: 0; }
         </div>
         <div class="recent-history" id="recentHistory"><span class="tiny muted">只记录已交卷的考试。</span></div>
         <div class="tiny muted" style="margin-top:6px">记录保存在当前浏览器；换文件、换浏览器或清除网站数据后不会合并。</div>
+      </section>
+
+      <!-- 做题指导 · 思路练习 -->
+      <section class="panel panel-pad guide-panel" id="guidePanel">
+        <div class="panel-head guide-head">
+          <div>
+            <h2>做题指导 · 回顾与思路练习</h2>
+            <p class="guide-sub">先看方法再练思路：不写代码，也能把解题步骤说清楚</p>
+          </div>
+          <div class="guide-tabs" id="guideTabs" role="tablist">
+            <button type="button" class="guide-tab active" data-tab="review" role="tab">做题指导</button>
+            <button type="button" class="guide-tab" data-tab="practice" role="tab">思路练习 <b class="badge" id="thoughtBadge">0</b></button>
+          </div>
+        </div>
+
+        <!-- 做题指导 -->
+        <div class="guide-pane" id="guideReview">
+          <div class="guide-time">
+            <div class="guide-time-item"><span>单选 30 分</span><b>约 22 分钟</b><em>1.5 分钟/题 · 先易后难</em></div>
+            <div class="guide-time-item"><span>简答 10 分</span><b>约 15 分钟</b><em>每题 6–8 分钟 · 分点作答</em></div>
+            <div class="guide-time-item"><span>改错 10 分</span><b>约 15 分钟</b><em>先读意图 · 再逐处改</em></div>
+            <div class="guide-time-item"><span>编程 50 分</span><b>约 55 分钟</b><em>先做有把握的 3–4 题</em></div>
+            <div class="guide-time-item"><span>检查</span><b>约 8–10 分钟</b><em>查漏题 · 边界 · 格式</em></div>
+          </div>
+
+          <div class="guide-section-title">
+            <h3>通用四步做题法</h3>
+            <span>审题 → 定位 → 作答 → 检查</span>
+          </div>
+          <div class="guide-steps">
+            <div class="guide-step"><b>01 审题</b><p>圈出输入、输出、取值范围和格式要求；注意“不正确”“至少”“保留两位小数”“用中文逗号分隔”等关键词。</p></div>
+            <div class="guide-step"><b>02 定位</b><p>判断题目对应哪个知识点：分支循环、列表字典集合、函数参数、递归、lambda 高阶函数或模块。</p></div>
+            <div class="guide-step"><b>03 作答</b><p>先写主干再补细节。编程题先在草稿写“输入 → 处理 → 输出”；主观题先给结论再分点展开。</p></div>
+            <div class="guide-step"><b>04 检查</b><p>用样例和边界（空、0/1、重复、并列、最大值）验证；核对缩进、冒号、等号和输出格式。</p></div>
+          </div>
+
+          <div class="guide-section-title">
+            <h3>分题型答题模板</h3>
+            <span>照着流程走，避免漏步骤</span>
+          </div>
+          <div class="guide-type-grid">
+            <article class="guide-type-card">
+              <div class="guide-type-head"><span class="chip blue">单选</span><b>15 题 × 2 分</b></div>
+              <ol>
+                <li>先看最后一句问什么，再回到题干找条件。</li>
+                <li>圈出否定词和例外词：“不正确的是”“错误的是”“除了”。</li>
+                <li>排除法 + 代入特例：0、1、空列表、负数、边界值。</li>
+                <li>不确定的题先标记，交卷前再回看，不要空着。</li>
+              </ol>
+            </article>
+            <article class="guide-type-card">
+              <div class="guide-type-head"><span class="chip blue">简答</span><b>2 题 × 5 分</b></div>
+              <ol>
+                <li>第一句先给结论，再展开解释。</li>
+                <li>按“概念 → 区别 → 示例”分点，用 ①②③ 编号。</li>
+                <li>对比类题目用“相同点 / 不同点”两段写。</li>
+                <li>不会也写上相关定义和关键词，不要整题空白。</li>
+              </ol>
+            </article>
+            <article class="guide-type-card">
+              <div class="guide-type-head"><span class="chip blue">改错</span><b>2 题 × 5 分</b></div>
+              <ol>
+                <li>先通读代码，猜出程序想做什么。</li>
+                <li>按清单找错：冒号/缩进/括号引号、变量拼写、<code>=</code> 与 <code>==</code>、参数与返回值、下标越界、循环边界。</li>
+                <li>每处错误先用一句话说明原因。</li>
+                <li>最后写出修改后的完整可运行代码。</li>
+              </ol>
+            </article>
+            <article class="guide-type-card">
+              <div class="guide-type-head"><span class="chip blue">编程</span><b>5 题 × 10 分</b></div>
+              <ol>
+                <li>在草稿写清“输入 → 处理 → 输出”，注意格式和标点。</li>
+                <li>选数据结构：计数/映射用字典，去重/关系用集合，有序序列用列表。</li>
+                <li>先写函数签名/主流程，再补分支、循环与边界。</li>
+                <li>用样例、边界（空、单元素、重复、并列）和输出格式自测。</li>
+              </ol>
+            </article>
+          </div>
+
+          <div class="guide-section-title">
+            <h3>高频考点思路卡</h3>
+            <span>对应本次新增 7 道编程题的核心方法</span>
+          </div>
+          <div class="guide-topic-grid">
+            <article class="guide-topic-card">
+              <h4>默认参数与关键字参数</h4>
+              <p class="guide-signal"><b>识别</b> 题目出现“默认值”“可选参数”“用关键字参数调用”。</p>
+              <p class="guide-idea"><b>思路</b> <code>def f(a, b=默认值, c='x')</code>：带默认值的参数写在后边；调用 <code>f(1, c=2)</code> 可跳过 b 直接按名字传 c。</p>
+              <p class="guide-pitfall"><b>易错</b> 默认参数放在必选参数之前会报错；关键字参数不能写在位置参数前面。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>可变对象作为函数参数</h4>
+              <p class="guide-signal"><b>识别</b> 题目要求函数“不返回值”，直接修改传入的字典或列表。</p>
+              <p class="guide-idea"><b>思路</b> 列表的 <code>append/extend</code>、字典的 <code>d[k]=v</code> 都是原地修改；先判断键是否存在，再追加或新建条目。</p>
+              <p class="guide-pitfall"><b>易错</b> <code>d[k] = [新值]</code> 会覆盖旧列表；<code>d = {}</code> 只是重新绑定局部变量，外部字典不会变。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>lambda 与 map / filter / sorted / reduce</h4>
+              <p class="guide-signal"><b>识别</b> 要求“使用 lambda”“按规则变换/筛选/排序/两两比较”。</p>
+              <p class="guide-idea"><b>思路</b> <code>map</code> 逐个变换（长度不变）；<code>filter</code> 保留条件为 True 的项；<code>sorted(key=..., reverse=True)</code> 排序；<code>reduce</code> 两两累积（需从 functools 导入）。</p>
+              <p class="guide-pitfall"><b>易错</b> map/filter 返回迭代器，print 前要 <code>list()</code>；filter 的条件是“保留”而不是“排除”。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>递归：终止条件 + 缩小规模</h4>
+              <p class="guide-signal"><b>识别</b> 题目指定递归函数，或大问题能拆成同样形式的小问题。</p>
+              <p class="guide-idea"><b>思路</b> 三步：找递归基（什么时候停）→ 找递推（规模怎样缩小）→ 调用自身。质因数分解每次找到一个因子 p，就递归处理 <code>n // p</code>。</p>
+              <p class="guide-pitfall"><b>易错</b> 漏终止条件会无限递归；质数本身要作为一个因子；试除到 <code>p*p &gt; n</code> 就停，避免大数超时。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>字典：计数 / 修改 / 删除 / 查询</h4>
+              <p class="guide-signal"><b>识别</b> 按姓名、字符、课程或语言名做统计、修改、删除、查询。</p>
+              <p class="guide-idea"><b>思路</b> 计数 <code>d[k] = d.get(k, 0) + 1</code>；新增/修改 <code>d[k] = v</code>；删除 <code>del d[k]</code>；判断 <code>k in d</code>；遍历 <code>d.items()</code>。</p>
+              <p class="guide-pitfall"><b>易错</b> 对不存在的键直接取值或删除会 KeyError；查询不到时要按题目要求输出提示。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>集合：交集 / 并集 / 差集 / 对称差集</h4>
+              <p class="guide-signal"><b>识别</b> 两个名单求“共同”“一共”“只在一边”“只在一个班”。</p>
+              <p class="guide-idea"><b>思路</b> 交集 <code>&amp;</code>、并集 <code>|</code>、差集 <code>-</code>、对称差集 <code>^</code>；先 <code>set()</code> 去重，要升序输出用 <code>sorted()</code>。</p>
+              <p class="guide-pitfall"><b>易错</b> 差集有方向（A−B ≠ B−A）；<code>^</code> 是对称差集不是并集；集合不能下标访问。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>频次统计与 Top N 排序</h4>
+              <p class="guide-signal"><b>识别</b> 统计单词/字母/票数，并按次数取前几名。</p>
+              <p class="guide-idea"><b>思路</b> 字典计数 → <code>sorted(d.items(), key=lambda kv: kv[1], reverse=True)</code> → 切片 <code>[:3]</code>；按姓名排序用 <code>sorted(d)</code>。</p>
+              <p class="guide-pitfall"><b>易错</b> 不写 key 时 sorted 比较的是键值对；降序要写 <code>reverse=True</code>；输出的分隔符和单位要照抄题面。</p>
+            </article>
+            <article class="guide-topic-card">
+              <h4>格式化输出与边界检查</h4>
+              <p class="guide-signal"><b>识别</b> 题面给出固定句式、保留小数、中文标点或空行要求。</p>
+              <p class="guide-idea"><b>思路</b> f-string 控制小数：<code>f"{x:.2f}"</code>；列表直接用 print 会带方括号和引号；<code>print()</code> 输出空行。</p>
+              <p class="guide-pitfall"><b>易错</b> <code>print("结果：", x)</code> 会自动多一个空格；精确匹配格式时用 f-string 或字符串拼接。</p>
+            </article>
+          </div>
+
+          <div class="guide-checklist">
+            <div class="guide-checklist-head"><h3>交卷前 60 秒检查清单</h3><span>逐项打勾再交卷</span></div>
+            <div class="guide-check-grid" id="guideChecklist">
+              <label class="guide-check"><input type="checkbox" data-check="mcq"> 单选题已全部作答，没有漏选或错位</label>
+              <label class="guide-check"><input type="checkbox" data-check="blank"> 简答、改错、编程题没有整题空白</label>
+              <label class="guide-check"><input type="checkbox" data-check="name"> 函数名、参数名和题目要求一致</label>
+              <label class="guide-check"><input type="checkbox" data-check="syntax"> 代码缩进、冒号、引号、<code>==</code> 与 <code>=</code> 没问题</label>
+              <label class="guide-check"><input type="checkbox" data-check="format"> 输出格式、标点、小数位和空行与题目一致</label>
+              <label class="guide-check"><input type="checkbox" data-check="edge"> 已用样例和边界（空、0/1、重复、并列）检查</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 思路练习 -->
+        <div class="guide-pane hidden" id="guidePractice">
+          <div class="thought-top">
+            <div>
+              <h3>思路练习</h3>
+              <p class="tiny muted">先别写代码：说出输入输出和关键步骤，再把打乱的步骤排成正确顺序。进度和笔记自动保存在本机。</p>
+            </div>
+            <div class="thought-progress">
+              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">33</b></span>
+              <button type="button" class="btn btn-ghost btn-sm" id="thoughtResetBtn">清空练习记录</button>
+            </div>
+          </div>
+          <div class="thought-filters" id="thoughtFilters">
+            <button type="button" class="filter-btn active" data-thought-filter="new">新增 7 题</button>
+            <button type="button" class="filter-btn" data-thought-filter="all">全部编程题</button>
+            <button type="button" class="filter-btn" data-thought-filter="func">函数与模块</button>
+            <button type="button" class="filter-btn" data-thought-filter="data">组合数据类型</button>
+            <button type="button" class="filter-btn" data-thought-filter="control">控制结构</button>
+            <button type="button" class="filter-btn" data-thought-filter="module">模块与标准库</button>
+            <button type="button" class="filter-btn" data-thought-filter="basics">基础语法</button>
+          </div>
+          <div class="thought-layout">
+            <aside class="thought-list" id="thoughtList"></aside>
+            <div class="thought-work" id="thoughtWork"></div>
+          </div>
+        </div>
       </section>
     </main>
   </section>
@@ -4769,6 +5070,301 @@ window.BANK_CODE = [
       }
     ],
     "explain": "s[1:] 是成绩切片，sum(s[1:]) 求总分；sorted 不会修改原列表，返回新列表。"
+  },
+  {
+    "id": "p33",
+    "topic": "函数与模块",
+    "group": "func",
+    "diff": 2,
+    "q": "BMI 健康指数计算",
+    "requirement": "编写函数 calculate_bmi(weight, height, unit='metric', name='Guest')，用于计算身体质量指数（BMI）。\n（1）unit 为 'metric'（默认）时，weight 单位为千克、height 单位为米，公式：BMI = weight / (height ** 2)。\n（2）unit 为 'imperial' 时，weight 单位为磅、height 单位为英寸，公式：BMI = 703 * weight / (height ** 2)。\n（3）在函数内部，根据 BMI 值给出健康建议：BMI < 18.5 为“偏瘦”；18.5 <= BMI < 24 为“正常”；24 <= BMI < 28 为“偏胖”；BMI >= 28 为“肥胖”。\n（4）函数返回格式化字符串：\"{name}的BMI指数为: {bmi:.2f}，您的体重属于【{建议}】范围。\"\n编写主程序，调用该函数 4 次，分别使用默认单位、英制单位，并展示关键字参数和默认参数的使用。例如：print(calculate_bmi(70, 1.75))、print(calculate_bmi(154, 69, unit='imperial')) 等。",
+    "ref": "def calculate_bmi(weight, height, unit='metric', name='Guest'):\n    if unit == 'imperial':\n        bmi = 703 * weight / (height ** 2)\n    else:\n        bmi = weight / (height ** 2)\n\n    if bmi < 18.5:\n        advice = \"偏瘦\"\n    elif bmi < 24:\n        advice = \"正常\"\n    elif bmi < 28:\n        advice = \"偏胖\"\n    else:\n        advice = \"肥胖\"\n\n    return f\"{name}的BMI指数为: {bmi:.2f}，您的体重属于【{advice}】范围。\"\n\n# 主程序\nprint(calculate_bmi(70, 1.75))\nprint(calculate_bmi(154, 69, unit='imperial'))\nprint(calculate_bmi(154, 69, unit='imperial', name='Tom'))\nprint(calculate_bmi(85, 1.75, name='王五'))",
+    "steps": [
+      "定义函数 calculate_bmi(weight, height, unit='metric', name='Guest')，后两个参数带默认值。",
+      "根据 unit 选择公式：英制用 703 * weight / (height ** 2)，公制用 weight / (height ** 2)。",
+      "用 if/elif/else 按 BMI 区间确定健康建议：18.5、24、28 为分界。",
+      "用 f-string 按题目指定格式返回字符串。",
+      "主程序调用 4 次：默认参数、unit 关键字参数、自定义 name 关键字参数。"
+    ],
+    "rubric": [
+      {
+        "text": "函数定义与默认参数正确",
+        "points": 3
+      },
+      {
+        "text": "公制/英制公式分支正确",
+        "points": 2
+      },
+      {
+        "text": "健康建议区间判断正确",
+        "points": 2
+      },
+      {
+        "text": "返回字符串格式正确（含两位小数）",
+        "points": 2
+      },
+      {
+        "text": "主程序调用 4 次并体现默认/关键字参数",
+        "points": 1
+      }
+    ],
+    "explain": "默认参数要写在必选参数后面；unit='imperial'、name='Tom' 是关键字参数，调用顺序可以调整。f-string 的 {bmi:.2f} 保留两位小数；边界 18.5、24、28 分别归入后一个区间。",
+    "trap": "默认参数写在必选参数前面会报 SyntaxError；关键字参数必须写出参数名。"
+  },
+  {
+    "id": "p34",
+    "topic": "函数与模块",
+    "group": "func",
+    "diff": 2,
+    "q": "更新学生成绩字典",
+    "requirement": "编写函数 update_student_scores(scores_dict, new_scores)。\n（1）scores_dict 是字典，键为学生姓名（字符串），值为该生之前的成绩列表（整数列表）。\n（2）new_scores 是列表，元素为 (学生姓名, 新成绩) 形式的元组。\n（3）函数遍历 new_scores，把新成绩添加到对应学生的成绩列表中；若学生姓名不在 scores_dict 中，则创建新条目，成绩列表只包含这个新成绩。\n（4）函数不应返回任何值，直接修改传入的 scores_dict。\n主程序读入两行：第一行是原成绩字典（Python 字典字面量），第二行是新成绩数据列表（Python 列表字面量，元素为元组）。先输出“更新前的字典：...”，调用函数后再输出“更新后的字典：...”。\n例如输入：\n{'张三': [85, 90], '李四': [78, 82, 88]}\n[('张三', 92), ('王五', 75), ('李四', 95)]\n输出：\n更新前的字典：{'张三': [85, 90], '李四': [78, 82, 88]}\n更新后的字典：{'张三': [85, 90, 92], '李四': [78, 82, 88, 95], '王五': [75]}",
+    "ref": "def update_student_scores(scores_dict, new_scores):\n    for name, score in new_scores:\n        if name in scores_dict:\n            scores_dict[name].append(score)\n        else:\n            scores_dict[name] = [score]\n\nscores = eval(input())\nnew_scores = eval(input())\nprint(f\"更新前的字典：{scores}\")\nupdate_student_scores(scores, new_scores)\nprint(f\"更新后的字典：{scores}\")",
+    "steps": [
+      "读取两行输入，用 eval(input()) 把字符串转成原成绩字典和新增成绩列表。",
+      "先输出更新前的字典（必须在调用函数之前输出）。",
+      "定义函数，遍历 new_scores，每次拆出姓名 name 和成绩 score。",
+      "姓名已在字典中就用 scores_dict[name].append(score) 追加；不存在就创建 [score] 新条目。",
+      "函数不写 return；主程序调用后再输出同一个字典，验证已被原地修改。"
+    ],
+    "rubric": [
+      {
+        "text": "读取两行输入并转为字典/列表",
+        "points": 2
+      },
+      {
+        "text": "遍历 new_scores 并正确拆包",
+        "points": 2
+      },
+      {
+        "text": "已有学生用 append 追加成绩",
+        "points": 2
+      },
+      {
+        "text": "新学生创建新列表条目",
+        "points": 2
+      },
+      {
+        "text": "先输出更新前、调用后再输出更新后",
+        "points": 2
+      }
+    ],
+    "explain": "字典和列表都是可变对象，函数内 append 或按键赋值会直接影响实参，不需要 return。输出顺序要注意：先打印原字典，再调用函数，否则看不到“更新前”的内容。",
+    "trap": "对已有学生不能写成 scores_dict[name] = [score]（会覆盖旧成绩）；也不要写 scores_dict = {} 重新绑定，那样外部字典不会改变。"
+  },
+  {
+    "id": "p35",
+    "topic": "函数与模块",
+    "group": "func",
+    "diff": 2,
+    "q": "lambda 与 map/filter/sorted/reduce",
+    "requirement": "给定字符串列表 words = ['Python', 'is', 'AWESOME', 'and', 'so', 'is', 'functional', 'programming']。\n（1）使用 map() 函数和 lambda 表达式，生成包含原列表中每个字符串长度的新列表。\n（2）使用 filter() 函数和 lambda 表达式，生成只包含长度大于等于 4 的字符串的新列表。\n（3）使用 sorted() 函数和 lambda 表达式，将原列表按字符串长度进行降序排序。\n（4）使用 functools.reduce() 和 lambda 表达式，找出列表中最长的字符串。\n分别打印四项结果，输出格式如下：\n各单词长度： [6, 2, 7, 3, 2, 2, 10, 11]\n长度>=4的单词： ['Python', 'AWESOME', 'functional', 'programming']\n按长度降序排序： ['programming', 'functional', 'AWESOME', 'Python', 'and', 'is', 'so', 'is']\n最长的单词： programming",
+    "ref": "from functools import reduce\n\nwords = ['Python', 'is', 'AWESOME', 'and', 'so', 'is', 'functional', 'programming']\nlengths = list(map(lambda w: len(w), words))\nlong_words = list(filter(lambda w: len(w) >= 4, words))\nsorted_words = sorted(words, key=lambda w: len(w), reverse=True)\nlongest = reduce(lambda a, b: a if len(a) >= len(b) else b, words)\n\nprint(\"各单词长度：\", lengths)\nprint(\"长度>=4的单词：\", long_words)\nprint(\"按长度降序排序：\", sorted_words)\nprint(\"最长的单词：\", longest)",
+    "steps": [
+      "准备 words 列表，并从 functools 模块导入 reduce。",
+      "用 map(lambda w: len(w), words) 求每个单词长度，再用 list() 转成列表。",
+      "用 filter(lambda w: len(w) >= 4, words) 保留长度不小于 4 的单词，再用 list() 转成列表。",
+      "用 sorted(words, key=lambda w: len(w), reverse=True) 按长度降序排序。",
+      "用 reduce(lambda a, b: a if len(a) >= len(b) else b, words) 两两比较求最长单词。",
+      "按题目顺序打印四行结果。"
+    ],
+    "rubric": [
+      {
+        "text": "正确导入 functools.reduce",
+        "points": 1
+      },
+      {
+        "text": "map + lambda 求长度列表正确",
+        "points": 2
+      },
+      {
+        "text": "filter + lambda 筛选长度>=4 正确",
+        "points": 2
+      },
+      {
+        "text": "sorted + lambda 按长度降序正确",
+        "points": 2
+      },
+      {
+        "text": "reduce + lambda 求最长单词正确",
+        "points": 2
+      },
+      {
+        "text": "四行输出格式正确",
+        "points": 1
+      }
+    ],
+    "explain": "map、filter 返回的是迭代器，直接 print 看不到列表内容，需要用 list() 转换；sorted 的 key 指定排序依据，reverse=True 表示降序；reduce 会把前一次结果与下一个元素一起传给 lambda。",
+    "trap": "忘记 from functools import reduce；filter 是保留条件为 True 的元素；sorted 默认升序，按长度降序要写 reverse=True。"
+  },
+  {
+    "id": "p36",
+    "topic": "函数与模块",
+    "group": "func",
+    "diff": 3,
+    "q": "递归质因数分解",
+    "requirement": "输入一个正整数 n（n >= 2）。编写递归函数 factors(n, fac)，把 n 的所有质因数按非递减顺序添加到列表 fac 中（函数不需要返回值）：\n• 若 n 能被 2 整除，把 2 加入 fac，并对 n // 2 递归分解；\n• 否则从 3 开始只尝试奇数因子 p（每次加 2，且只需尝试到 p * p <= n），找到能整除 n 的最小质因数后加入 fac，并对 n // p 递归分解；\n• 若 n 不能被任何不超过平方根的因子整除，说明 n 本身是质数，把 n 加入 fac。\n主程序读入正整数 n，创建列表 fac，调用 factors(n, fac)，按“n = p1*p2*...*pk”的格式输出。例如输入 100，输出：100 = 2*2*5*5。",
+    "ref": "def factors(n, fac):\n    if n == 1:\n        return\n    if n % 2 == 0:\n        fac.append(2)\n        factors(n // 2, fac)\n        return\n    p = 3\n    while p * p <= n:\n        if n % p == 0:\n            fac.append(p)\n            factors(n // p, fac)\n            return\n        p += 2\n    fac.append(n)\n\nn = int(input())\nfac = []\nfactors(n, fac)\nprint(str(n) + \" = \" + \"*\".join(map(str, fac)))",
+    "steps": [
+      "读取正整数 n，创建空列表 fac。",
+      "递归函数先处理终止情况：n == 1 时直接 return。",
+      "若 n % 2 == 0，把 2 加入 fac，并对 n // 2 递归调用。",
+      "否则从 p = 3 开始只枚举奇数，循环条件用 p * p <= n，减少尝试次数。",
+      "找到第一个能整除 n 的因子 p 就加入 fac 并递归分解 n // p；循环结束仍未找到因子，则把 n 本身加入 fac。",
+      "主程序调用 factors(n, fac)，输出“n = p1*p2*...*pk”。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读取 n 并创建 fac 列表",
+        "points": 1
+      },
+      {
+        "text": "定义递归函数 factors(n, fac)",
+        "points": 1
+      },
+      {
+        "text": "处理因子 2 并递归 n//2",
+        "points": 2
+      },
+      {
+        "text": "只枚举奇数且用 p*p<=n 优化",
+        "points": 2
+      },
+      {
+        "text": "处理质数本身并正确终止递归",
+        "points": 2
+      },
+      {
+        "text": "输出“n = p1*p2*...”格式",
+        "points": 2
+      }
+    ],
+    "explain": "每找到一个质因数 p，就把问题缩小为分解 n // p，规模变小所以可以递归；p * p <= n 是关键优化，能避免对质数做大量无效试除。列表 fac 是可变对象，递归函数直接往里面 append 即可。",
+    "trap": "只从 3 开始检查会漏掉因子 2，必须先把 2 单独处理；循环条件写成 p <= n 在大质数时会超时；函数没有返回值，结果在传入的 fac 列表里。"
+  },
+  {
+    "id": "p37",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "编程语言发明年份字典管理",
+    "requirement": "创建一个空字典保存编程语言及其发明年份（例如 Python 1991、Java 1996、C++ 1985、JavaScript 1995、Go 2009、Rust 2010 等）。按以下流程读入数据并操作：\n（1）输入语言数量 n，再输入 n 行“语言名称 发明年份”（用空格分隔），添加到字典；\n（2）输入要修改的语言名称和发明年份（用空格分隔），修改该语言的年份；\n（3）输入要删除的语言名称，删除该语言；\n（4）输入要查询的语言名称，查询其发明年份；\n（5）遍历并打印所有语言及其年份。\n输出格式：\n• 查询到：`Python发明于1991年`；查询不到：`未找到XXX的信息`；\n• 然后输出一行 `所有编程语言及其发明年份：`，再逐行输出 `Python（1991年）`（使用全角括号）。\n例如依次输入 3、Python 1991、Java 1995、C++ 1985、Java 1996、C++、Python，输出：\nPython发明于1991年\n所有编程语言及其发明年份：\nPython（1991年）\nJava（1996年）",
+    "ref": "langs = {}\n\nn = int(input())\nfor _ in range(n):\n    name, year = input().split()\n    langs[name] = int(year)\n\nname, year = input().split()\nlangs[name] = int(year)\n\nname = input()\ndel langs[name]\n\nname = input()\nif name in langs:\n    print(f\"{name}发明于{langs[name]}年\")\nelse:\n    print(f\"未找到{name}的信息\")\n\nprint(\"所有编程语言及其发明年份：\")\nfor lang, year in langs.items():\n    print(f\"{lang}（{year}年）\")",
+    "steps": [
+      "创建空字典 langs。",
+      "读取语言数量 n，循环 n 次，每次用 split() 拆出名称和年份，年份转为 int 后存入字典。",
+      "读入要修改的语言名称和新年份，直接用 langs[name] = int(year) 更新。",
+      "读入要删除的语言名称，用 del langs[name] 删除。",
+      "读入要查询的语言名称，用 name in langs 判断并输出查询结果（不存在输出“未找到…”）。",
+      "遍历 langs.items()，逐行输出所有语言及发明年份。"
+    ],
+    "rubric": [
+      {
+        "text": "创建字典并读取语言数量 n",
+        "points": 1
+      },
+      {
+        "text": "循环添加语言与年份正确",
+        "points": 3
+      },
+      {
+        "text": "修改指定语言年份正确",
+        "points": 2
+      },
+      {
+        "text": "删除指定语言正确",
+        "points": 1
+      },
+      {
+        "text": "查询并处理未找到的情况",
+        "points": 2
+      },
+      {
+        "text": "遍历输出全部语言及年份",
+        "points": 1
+      }
+    ],
+    "explain": "字典按键直接操作：langs[name] = year 既能新增也能修改，del langs[name] 删除，name in langs 判断存在，items() 同时取得键和值。Python 3.7 以后字典保持插入顺序，所以删除 C++ 后输出 Python、Java。",
+    "trap": "查询不存在的键直接用 langs[name] 会触发 KeyError；删除前应确保键存在（本题输入保证存在）；年份用 int 转换后输出更自然。"
+  },
+  {
+    "id": "p38",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 1,
+    "q": "两班名单的集合运算",
+    "requirement": "分别输入两个选课班级的学生名单（每行姓名用空格分隔），例如：\n1班：张三 李四 王五 赵六 钱七\n2班：王五 赵六 孙八 周九 吴十\n分别转换为集合后完成：\n（1）输出同时在两个班级的学生人数（交集元素个数）；\n（2）输出两个班级一共有多少名学生（并集元素个数）；\n（3）找出只在一班出现的学生（差集 1班 - 2班），转换成列表按升序排序后输出；\n（4）找出只在一个班级出现的学生（对称差集），转换成列表按升序排序后输出。\n输出格式：\n同时在两个班级的学生：2人\n所有学生共8人\n只在1班出现的学生： ['张三', '李四', '钱七']\n只在一个班级出现的学生： ['吴十', '周九', '孙八', '张三', '李四', '钱七']",
+    "ref": "class1 = set(input().split())\nclass2 = set(input().split())\n\ncommon = class1 & class2\nall_students = class1 | class2\nonly1 = sorted(class1 - class2)\nonly_one = sorted(class1 ^ class2)\n\nprint(f\"同时在两个班级的学生：{len(common)}人\")\nprint(f\"所有学生共{len(all_students)}人\")\nprint(\"只在1班出现的学生：\", only1)\nprint(\"只在一个班级出现的学生：\", only_one)",
+    "steps": [
+      "读取两行名单：先 input().split() 拆成列表，再用 set() 转成集合。",
+      "用交集 class1 & class2 求同时在两个班级的学生，len() 求人数。",
+      "用并集 class1 | class2 求所有学生，len() 求总人数。",
+      "用差集 class1 - class2 求只在一班的学生，sorted() 转成升序列表输出。",
+      "用对称差集 class1 ^ class2 求只在一个班级的学生，sorted() 转成升序列表输出。"
+    ],
+    "rubric": [
+      {
+        "text": "读入两行名单并转成集合",
+        "points": 2
+      },
+      {
+        "text": "交集与交集人数正确",
+        "points": 2
+      },
+      {
+        "text": "并集与总人数正确",
+        "points": 2
+      },
+      {
+        "text": "差集并排序输出正确",
+        "points": 2
+      },
+      {
+        "text": "对称差集并排序输出正确",
+        "points": 2
+      }
+    ],
+    "explain": "集合运算：& 交集（共同）、| 并集（全部）、- 差集（在左不在右）、^ 对称差集（只在其中一个）。集合无序，要按升序输出必须先 sorted() 转成列表。",
+    "trap": "差集有方向，class1 - class2 与 class2 - class1 不同；^ 是对称差集不是并集；集合不能下标访问。"
+  },
+  {
+    "id": "p39",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "投票统计",
+    "requirement": "输入一行投票数据，候选人姓名之间用中文逗号“，”分隔。用字典统计每位候选人的得票数，然后：\n（1）输出提名总人数（字典长度）及按姓名升序排列的所有候选人列表，格式为：共提名X人次，提名[...]；\n（2）按得票数从高到低排序，输出得票数最多的 3 人：先输出一行“得票数最多的3个人：”，再每人一行“姓名-票数票”。\n第一行与第二部分之间输出一个空行。\n示例输入：\n李华，李华，王恒，黄晨，赵元，赵元，王恒，秦月，秦月，李华，李华，赵元，黄晨，王恒，秦月，李华，黄晨，王恒，赵元，赵元，李华\n示例输出：\n共提名5人次，提名['李华', '王恒', '秦月', '赵元', '黄晨']\n\n得票数最多的3个人：\n李华-6票\n赵元-5票\n王恒-4票",
+    "ref": "names = input().split(\"，\")\nvotes = {}\nfor name in names:\n    votes[name] = votes.get(name, 0) + 1\n\nprint(f\"共提名{len(votes)}人次，提名{sorted(votes)}\")\nprint()\nprint(\"得票数最多的3个人：\")\ntop3 = sorted(votes.items(), key=lambda item: item[1], reverse=True)[:3]\nfor name, count in top3:\n    print(f\"{name}-{count}票\")",
+    "steps": [
+      "读入一行字符串，用 split('，') 按中文逗号拆分出所有选票上的姓名。",
+      "创建空字典 votes，遍历姓名，用 votes.get(name, 0) + 1 累加票数。",
+      "用 len(votes) 得提名人数，sorted(votes) 得按姓名升序的候选人列表，输出第一行。",
+      "用 sorted(votes.items(), key=lambda kv: kv[1], reverse=True) 按票数降序排序。",
+      "取前 3 项，逐行输出“姓名-票数票”，注意先用 print() 输出一个空行。"
+    ],
+    "rubric": [
+      {
+        "text": "按中文逗号正确拆分输入",
+        "points": 2
+      },
+      {
+        "text": "字典统计票数正确",
+        "points": 3
+      },
+      {
+        "text": "输出提名人数和升序候选人列表",
+        "points": 2
+      },
+      {
+        "text": "按票数降序排序正确",
+        "points": 2
+      },
+      {
+        "text": "输出前 3 名及格式正确",
+        "points": 1
+      }
+    ],
+    "explain": "split 的参数要和输入分隔符一致（中文逗号“，”）；votes.get(name, 0) + 1 用于处理首次出现的姓名；sorted(votes) 默认对字典的键（姓名）升序排序；给 sorted 传 key=lambda kv: kv[1] 才能按票数排序。",
+    "trap": "不要用不带参数的 split()（输入是中文逗号分隔）；输出前 3 名要按票数降序而不是按姓名；第一行输出后有一个空行。"
   }
 ];
 
@@ -4781,6 +5377,283 @@ const BANK = {
   fix: window.BANK_FIX,
   code: window.BANK_CODE
 };
+
+</script>
+<script>
+/* Skulpt 运行时补丁：eval 字面量求值、functools.reduce、ast.literal_eval。
+   该函数会被序列化后注入 Web Worker，因此所有辅助函数都写在函数体内。 */
+(function (root) {
+  "use strict";
+
+  function installSkulptPolyfills(Sk) {
+    function parseLiteral(source) {
+      var text = String(source == null ? "" : source);
+      var pos = 0;
+
+      function error(msg) {
+        throw new Sk.builtin.ValueError("eval: " + msg);
+      }
+
+      function skip() {
+        while (pos < text.length && /\s/.test(text[pos])) pos += 1;
+      }
+
+      function parseValue() {
+        skip();
+        if (pos >= text.length) error("unexpected end of input");
+        var ch = text[pos];
+        if (ch === "{") return parseDict();
+        if (ch === "[") return parseList();
+        if (ch === "(") return parseTuple();
+        if (ch === "'" || ch === '"') return parseString();
+        if (ch === "-" || ch === "+" || ch === "." || (ch >= "0" && ch <= "9")) return parseNumber();
+        if ((ch >= "A" && ch <= "Z") || (ch >= "a" && ch <= "z") || ch === "_") return parseName();
+        error("unexpected character '" + ch + "'");
+      }
+
+      function parseString() {
+        var quote = text[pos];
+        pos += 1;
+        var out = "";
+        while (pos < text.length) {
+          var ch = text[pos];
+          pos += 1;
+          if (ch === quote) return out;
+          if (ch === "\\") {
+            if (pos >= text.length) error("bad escape");
+            var e = text[pos];
+            pos += 1;
+            if (e === "n") out += "\n";
+            else if (e === "t") out += "\t";
+            else if (e === "r") out += "\r";
+            else if (e === "\\") out += "\\";
+            else if (e === "'") out += "'";
+            else if (e === '"') out += '"';
+            else if (e === "u") {
+              var hex = text.slice(pos, pos + 4);
+              if (!/^[0-9a-fA-F]{4}$/.test(hex)) error("bad unicode escape");
+              out += String.fromCharCode(parseInt(hex, 16));
+              pos += 4;
+            } else {
+              out += e;
+            }
+          } else {
+            out += ch;
+          }
+        }
+        error("unterminated string");
+      }
+
+      function parseNumber() {
+        var start = pos;
+        if (text[pos] === "+" || text[pos] === "-") pos += 1;
+        var hasDigits = false;
+        while (pos < text.length && text[pos] >= "0" && text[pos] <= "9") {
+          pos += 1;
+          hasDigits = true;
+        }
+        var isFloat = false;
+        if (text[pos] === ".") {
+          isFloat = true;
+          pos += 1;
+          while (pos < text.length && text[pos] >= "0" && text[pos] <= "9") {
+            pos += 1;
+            hasDigits = true;
+          }
+        }
+        if (text[pos] === "e" || text[pos] === "E") {
+          isFloat = true;
+          pos += 1;
+          if (text[pos] === "+" || text[pos] === "-") pos += 1;
+          while (pos < text.length && text[pos] >= "0" && text[pos] <= "9") pos += 1;
+        }
+        if (!hasDigits) error("bad number");
+        var raw = text.slice(start, pos);
+        return isFloat ? parseFloat(raw) : parseInt(raw, 10);
+      }
+
+      function parseName() {
+        var start = pos;
+        while (pos < text.length && /[A-Za-z0-9_]/.test(text[pos])) pos += 1;
+        var name = text.slice(start, pos);
+        if (name === "True") return true;
+        if (name === "False") return false;
+        if (name === "None") return null;
+        error("unsupported name '" + name + "'");
+      }
+
+      function parseList() {
+        pos += 1;
+        var items = [];
+        skip();
+        if (text[pos] === "]") {
+          pos += 1;
+          return { t: "list", items: items };
+        }
+        while (true) {
+          items.push(parseValue());
+          skip();
+          if (text[pos] === ",") {
+            pos += 1;
+            skip();
+            if (text[pos] === "]") {
+              pos += 1;
+              break;
+            }
+            continue;
+          }
+          if (text[pos] === "]") {
+            pos += 1;
+            break;
+          }
+          error("expected , or ]");
+        }
+        return { t: "list", items: items };
+      }
+
+      function parseTuple() {
+        pos += 1;
+        var items = [];
+        skip();
+        if (text[pos] === ")") {
+          pos += 1;
+          return { t: "tuple", items: items };
+        }
+        while (true) {
+          items.push(parseValue());
+          skip();
+          if (text[pos] === ",") {
+            pos += 1;
+            skip();
+            if (text[pos] === ")") {
+              pos += 1;
+              break;
+            }
+            continue;
+          }
+          if (text[pos] === ")") {
+            pos += 1;
+            break;
+          }
+          error("expected , or )");
+        }
+        if (items.length === 1) return items[0];
+        return { t: "tuple", items: items };
+      }
+
+      function parseDict() {
+        pos += 1;
+        var pairs = [];
+        skip();
+        if (text[pos] === "}") {
+          pos += 1;
+          return { t: "dict", pairs: pairs };
+        }
+        while (true) {
+          var key = parseValue();
+          skip();
+          if (text[pos] !== ":") error("expected :");
+          pos += 1;
+          var value = parseValue();
+          pairs.push([key, value]);
+          skip();
+          if (text[pos] === ",") {
+            pos += 1;
+            skip();
+            if (text[pos] === "}") {
+              pos += 1;
+              break;
+            }
+            continue;
+          }
+          if (text[pos] === "}") {
+            pos += 1;
+            break;
+          }
+          error("expected , or }");
+        }
+        return { t: "dict", pairs: pairs };
+      }
+
+      var result = parseValue();
+      skip();
+      if (pos < text.length) error("unexpected trailing characters");
+      return result;
+    }
+
+    function toSkulpt(value) {
+      if (value === null) return Sk.builtin.none.none$;
+      if (typeof value === "boolean") return new Sk.builtin.bool(value);
+      if (typeof value === "number") {
+        if (Math.floor(value) === value && Math.abs(value) <= 9007199254740991) {
+          return new Sk.builtin.int_(value);
+        }
+        return new Sk.builtin.float_(value);
+      }
+      if (typeof value === "string") return new Sk.builtin.str(value);
+      if (value && value.t === "list") return new Sk.builtin.list(value.items.map(toSkulpt));
+      if (value && value.t === "tuple") return new Sk.builtin.tuple(value.items.map(toSkulpt));
+      if (value && value.t === "dict") {
+        var entries = [];
+        value.pairs.forEach(function (pair) {
+          entries.push(toSkulpt(pair[0]));
+          entries.push(toSkulpt(pair[1]));
+        });
+        return new Sk.builtin.dict(entries);
+      }
+      throw new Sk.builtin.ValueError("eval: unsupported literal");
+    }
+
+    var evalFn = function (source) {
+      var raw = (source && typeof source.v === "string") ? source.v : Sk.ffi.remapToJs(source);
+      if (typeof raw !== "string") {
+        throw new Sk.builtin.TypeError("eval() arg 1 must be a string");
+      }
+      try {
+        return toSkulpt(parseLiteral(raw));
+      } catch (error) {
+        if (error && error.tp$name) throw error;
+        throw new Sk.builtin.ValueError("eval: " + (error && error.message ? error.message : String(error)));
+      }
+    };
+
+    if (Sk.builtins && Sk.builtins["eval_$rw$"]) {
+      Sk.builtins["eval_$rw$"].$meth = evalFn;
+    }
+    Sk.builtin.eval_ = evalFn;
+
+    if (Sk.builtinFiles && Sk.builtinFiles.files) {
+      Sk.builtinFiles.files["src/lib/functools.py"] = [
+        "_missing = object()",
+        "",
+        "def reduce(function, sequence, initial=_missing):",
+        "    it = iter(sequence)",
+        "    if initial is _missing:",
+        "        try:",
+        "            value = next(it)",
+        "        except StopIteration:",
+        "            raise TypeError('reduce() of empty sequence with no initial value')",
+        "    else:",
+        "        value = initial",
+        "    for item in it:",
+        "        value = function(value, item)",
+        "    return value",
+        ""
+      ].join("\n");
+
+      Sk.builtinFiles.files["src/lib/ast.py"] = [
+        "def literal_eval(node_or_string):",
+        "    return eval(node_or_string)",
+        ""
+      ].join("\n");
+    }
+  }
+
+  if (root) root.installSkulptPolyfills = installSkulptPolyfills;
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { installSkulptPolyfills: installSkulptPolyfills };
+  }
+})(typeof window !== "undefined" ? window : null);
 
 </script>
 <!-- Skulpt runtime is embedded as base64 and executed in a Web Worker -->
@@ -4848,6 +5721,9 @@ self.onmessage = function (event) {
   const LAST_KEY = "py_mock_last_v4";
   const HISTORY_KEY = "py_mock_history_v4";
   const WRONG_KEY = "py_mock_wrong_v4";
+  const THOUGHT_KEY = "py_mock_thought_v1";
+  const GUIDE_CHECK_KEY = "py_mock_guide_v1";
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39"];
 
   const SECTIONS = [
     { key: "mcq", name: "单项选择题", short: "单选", roman: "一", points: 2, count: 15, total: 30, mode: "自动判分" },
@@ -4899,7 +5775,14 @@ self.onmessage = function (event) {
     p29: "",
     p30: "21 15",
     p31: "Hello World",
-    p32: ""
+    p32: "",
+    p33: "",
+    p34: ["{'张三': [85, 90], '李四': [78, 82, 88]}", "[('张三', 92), ('王五', 75), ('李四', 95)]"].join(String.fromCharCode(10)),
+    p35: "",
+    p36: "100",
+    p37: ["3", "Python 1991", "Java 1995", "C++ 1985", "Java 1996", "C++", "Python"].join(String.fromCharCode(10)),
+    p38: ["张三 李四 王五 赵六 钱七", "王五 赵六 孙八 周九 吴十"].join(String.fromCharCode(10)),
+    p39: "李华，李华，王恒，黄晨，赵元，赵元，王恒，秦月，秦月，李华，李华，赵元，黄晨，王恒，秦月，李华，黄晨，王恒，赵元，赵元，李华"
   };
 
   const bankMap = {
@@ -4922,6 +5805,7 @@ self.onmessage = function (event) {
   let currentResult = null;
   let codeRunning = false;
   let codeEditorObserver = null;
+  let thoughtUi = { showReveal: false, showCode: false };
 
   /* ============================================================
      工具函数
@@ -5595,6 +6479,473 @@ self.onmessage = function (event) {
   }
 
   /* ============================================================
+     做题指导 · 思路练习
+     ============================================================ */
+  function getGuideChecks() {
+    try {
+      const list = JSON.parse(localStorage.getItem(GUIDE_CHECK_KEY) || "[]");
+      return new Set(Array.isArray(list) ? list : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function renderGuideChecklist() {
+    const checks = getGuideChecks();
+    $$("#guideChecklist input[data-check]").forEach(box => {
+      box.checked = checks.has(box.dataset.check);
+    });
+  }
+
+  function saveGuideChecks(checks) {
+    try {
+      localStorage.setItem(GUIDE_CHECK_KEY, JSON.stringify([...checks]));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function getThoughtStore() {
+    let data = null;
+    try {
+      data = JSON.parse(localStorage.getItem(THOUGHT_KEY) || "null");
+    } catch (e) {
+      data = null;
+    }
+    const safe = data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    return {
+      notes: safe.notes && typeof safe.notes === "object" ? safe.notes : {},
+      mastered: safe.mastered && typeof safe.mastered === "object" ? safe.mastered : {},
+      orders: safe.orders && typeof safe.orders === "object" ? safe.orders : {},
+      results: safe.results && typeof safe.results === "object" ? safe.results : {},
+      current: typeof safe.current === "string" ? safe.current : null,
+      filter: typeof safe.filter === "string" ? safe.filter : "new"
+    };
+  }
+
+  function saveThoughtStore(store) {
+    try {
+      localStorage.setItem(THOUGHT_KEY, JSON.stringify({
+        notes: store.notes,
+        mastered: store.mastered,
+        orders: store.orders,
+        results: store.results,
+        current: store.current,
+        filter: store.filter
+      }));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function thoughtFilteredQuestions(filter) {
+    const all = window.BANK_CODE || [];
+    if (filter === "new") return all.filter(q => NEW_CODE_IDS.includes(q.id));
+    if (filter === "all") return all;
+    return all.filter(q => q.group === filter);
+  }
+
+  function thoughtShuffledIndexes(q) {
+    const n = Array.isArray(q.steps) ? q.steps.length : 0;
+    const indices = Array.from({ length: n }, (_, i) => i);
+    let seed = 2166136261;
+    const text = q.id + "|" + (q.q || "");
+    for (let i = 0; i < text.length; i++) {
+      seed ^= text.charCodeAt(i);
+      seed = Math.imul(seed, 16777619) >>> 0;
+    }
+    for (let i = n - 1; i > 0; i--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const j = seed % (i + 1);
+      const tmp = indices[i];
+      indices[i] = indices[j];
+      indices[j] = tmp;
+    }
+    if (n > 1 && indices.every((value, index) => value === index)) {
+      indices.push(indices.shift());
+    }
+    return indices;
+  }
+
+  function normalizeThoughtOrder(q, list) {
+    const n = Array.isArray(q.steps) ? q.steps.length : 0;
+    const seen = new Set();
+    const order = [];
+    (Array.isArray(list) ? list : []).forEach(value => {
+      const index = Number(value);
+      if (Number.isInteger(index) && index >= 0 && index < n && !seen.has(index)) {
+        seen.add(index);
+        order.push(index);
+      }
+    });
+    return order;
+  }
+
+  function currentThoughtQuestion() {
+    const work = $("#thoughtWork");
+    const id = work ? work.dataset.qid : "";
+    return (window.BANK_CODE || []).find(q => q.id === id) || null;
+  }
+
+  function renderThoughtPanel() {
+    const practice = $("#guidePractice");
+    if (!practice) return;
+    const store = getThoughtStore();
+    const all = window.BANK_CODE || [];
+    const total = all.length;
+    const masteredTotal = all.filter(q => store.mastered[q.id]).length;
+    const masteredCount = $("#thoughtMasteredCount");
+    const totalCount = $("#thoughtTotalCount");
+    const badge = $("#thoughtBadge");
+    if (masteredCount) masteredCount.textContent = masteredTotal;
+    if (totalCount) totalCount.textContent = total;
+    if (badge) badge.textContent = masteredTotal;
+
+    $$("#thoughtFilters .filter-btn").forEach(button => {
+      button.classList.toggle("active", button.dataset.thoughtFilter === store.filter);
+    });
+
+    const list = thoughtFilteredQuestions(store.filter);
+    if (!list.length) {
+      $("#thoughtList").innerHTML = "";
+      $("#thoughtWork").innerHTML = '<div class="empty-state">这个分类下暂时没有编程题。</div>';
+      return;
+    }
+
+    let current = list.find(q => q.id === store.current);
+    if (!current) {
+      current = list[0];
+      store.current = current.id;
+      saveThoughtStore(store);
+      thoughtUi.showReveal = false;
+      thoughtUi.showCode = false;
+    }
+
+    const listEl = $("#thoughtList");
+    if (listEl) {
+      listEl.innerHTML = list.map(q => {
+        const classes = ["thought-item"];
+        if (q.id === current.id) classes.push("active");
+        if (store.mastered[q.id]) classes.push("mastered");
+        return `<button type="button" class="${classes.join(" ")}" data-thought-qid="${q.id}">
+          <span class="thought-item-top">
+            <span class="thought-id">${q.id.toUpperCase()}</span>
+            <span class="chip diff-${q.diff}">${diffName(q.diff)}</span>
+          </span>
+          <span class="thought-item-title">${escapeHtml(q.q)}</span>
+          <span class="thought-item-meta">${escapeHtml(q.topic)} · ${store.mastered[q.id] ? "已掌握" : "未掌握"}</span>
+        </button>`;
+      }).join("");
+    }
+
+    renderThoughtWork(current, store);
+  }
+
+  function renderThoughtWork(q, store) {
+    const work = $("#thoughtWork");
+    if (!work) return;
+    work.dataset.qid = q.id;
+
+    const steps = Array.isArray(q.steps) ? q.steps : [];
+    const shuffled = thoughtShuffledIndexes(q);
+    const chosen = normalizeThoughtOrder(q, store.orders[q.id]);
+    const chosenSet = new Set(chosen);
+    const mastered = Boolean(store.mastered[q.id]);
+
+    let poolHtml = "";
+    shuffled.forEach((origIdx, displayIdx) => {
+      if (chosenSet.has(origIdx)) return;
+      poolHtml += `<button type="button" class="thought-step-chip" data-step-add="${origIdx}">
+        <span class="chip-letter">${letter(displayIdx)}</span>
+        <span>${escapeHtml(steps[origIdx] || "")}</span>
+      </button>`;
+    });
+    if (!poolHtml) {
+      poolHtml = '<div class="thought-pool-empty">全部步骤已排好，检查一下顺序吧。</div>';
+    }
+
+    let orderHtml = "";
+    chosen.forEach((origIdx, pos) => {
+      orderHtml += `<li>
+        <button type="button" class="thought-order-btn" data-step-remove="${pos}" title="点击移除这一步">
+          <span class="thought-order-num">${pos + 1}.</span>
+          <span>${escapeHtml(steps[origIdx] || "")}</span>
+          <span class="thought-order-remove">×</span>
+        </button>
+      </li>`;
+    });
+    if (!orderHtml) {
+      orderHtml = '<li class="thought-order-empty">点击左侧步骤，按正确顺序依次加入。</li>';
+    }
+
+    const result = store.results[q.id];
+    let resultHtml = "";
+    if (result === "correct") {
+      resultHtml = '<div class="thought-result good">思路正确！这道题的解题步骤已经掌握。</div>';
+    } else if (result === "wrong") {
+      const wrongCount = chosen.filter((value, index) => value !== index).length;
+      resultHtml = `<div class="thought-result bad">顺序还不对（有 ${wrongCount} 个位置需要调整）。再想想每一步的前后依赖，也可以点“查看正确思路”。</div>`;
+    }
+
+    const revealHtml = thoughtUi.showReveal
+      ? `<div class="thought-reveal" id="thoughtReveal">
+          <h4>正确思路顺序</h4>
+          <ol class="thought-correct-list">${steps.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
+          <div class="explain-box">
+            <h4>关键提醒</h4>
+            <p>${escapeHtml(q.explain || "")}</p>
+            ${q.trap ? `<div class="trap-line"><b>易错提醒：</b>${escapeHtml(q.trap)}</div>` : ""}
+          </div>
+        </div>`
+      : "";
+
+    const codeHtml = thoughtUi.showCode
+      ? `<div class="thought-reveal" id="thoughtCode">
+          <h4>参考代码</h4>
+          <div class="code-panel light">
+            <div class="code-panel-head"><span>参考实现</span><span>Python</span></div>
+            <pre>${highlightPython(q.ref)}</pre>
+          </div>
+        </div>`
+      : "";
+
+    const allPlaced = chosen.length === steps.length && steps.length > 0;
+
+    work.innerHTML = `<div class="thought-card">
+      <div class="thought-card-head">
+        <div>
+          <div class="q-meta">
+            <span class="chip blue">编程思路</span>
+            <span class="chip diff-${q.diff}">${diffName(q.diff)}</span>
+            <span class="chip">${escapeHtml(q.topic)}</span>
+            ${NEW_CODE_IDS.includes(q.id) ? '<span class="chip amber">新增</span>' : ""}
+          </div>
+          <h3>${escapeHtml(q.q)}</h3>
+        </div>
+        ${mastered ? '<span class="chip green">已掌握</span>' : ""}
+      </div>
+
+      <div class="thought-req"><b>题目要求：</b>${textToHtml(q.requirement)}</div>
+
+      <div class="thought-step-block">
+        <h4>第一步：先自己说思路（不用写代码）</h4>
+        <ul class="thought-prompts">
+          <li>输入是什么？输出格式是什么？</li>
+          <li>需要哪些变量或数据结构（列表 / 字典 / 集合 / 函数）？</li>
+          <li>分几步完成？每一步做什么？</li>
+          <li>有哪些边界情况（空、0/1、重复、并列、质数）？</li>
+        </ul>
+        <textarea id="thoughtNotes" class="thought-notes" data-note-qid="${q.id}" spellcheck="false"
+          placeholder="写关键词即可，不用写完整代码……（自动保存）">${escapeHtml(store.notes[q.id] || "")}</textarea>
+      </div>
+
+      <div class="thought-step-block">
+        <div class="thought-sort-head">
+          <h4>第二步：把打乱的步骤排成正确顺序</h4>
+          <button type="button" class="btn btn-ghost btn-sm" id="thoughtShuffleReset">重排</button>
+        </div>
+        <div class="thought-sort-grid">
+          <div class="thought-pool-box">
+            <div class="thought-box-label">待选步骤（点击按顺序加入）</div>
+            <div class="thought-pool" id="thoughtPool">${poolHtml}</div>
+          </div>
+          <div class="thought-order-box">
+            <div class="thought-box-label">我的解题顺序（点击可移除）</div>
+            <ol class="thought-order" id="thoughtOrder">${orderHtml}</ol>
+          </div>
+        </div>
+        <div class="thought-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="thoughtCheckBtn" ${allPlaced ? "" : "disabled"}>检查思路</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="thoughtRevealBtn">${thoughtUi.showReveal ? "收起正确思路" : "查看正确思路"}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="thoughtCodeBtn">${thoughtUi.showCode ? "收起参考代码" : "查看参考代码"}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="thoughtMasterBtn">${mastered ? "取消已掌握" : "标记已掌握"}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="thoughtNextBtn">下一题 →</button>
+        </div>
+        ${resultHtml}
+        ${revealHtml}
+        ${codeHtml}
+      </div>
+    </div>`;
+  }
+
+  function setGuideTab(name) {
+    const review = $("#guideReview");
+    const practice = $("#guidePractice");
+    if (review) review.classList.toggle("hidden", name !== "review");
+    if (practice) practice.classList.toggle("hidden", name !== "practice");
+    $$("#guideTabs .guide-tab").forEach(button => {
+      button.classList.toggle("active", button.dataset.tab === name);
+    });
+    if (name === "practice") renderThoughtPanel();
+  }
+
+  function bindGuideEvents() {
+    const tabs = $("#guideTabs");
+    if (tabs) {
+      tabs.addEventListener("click", event => {
+        const tab = event.target.closest(".guide-tab");
+        if (!tab) return;
+        setGuideTab(tab.dataset.tab || "review");
+      });
+    }
+
+    const checklist = $("#guideChecklist");
+    if (checklist) {
+      checklist.addEventListener("change", event => {
+        const box = event.target.closest('input[type="checkbox"][data-check]');
+        if (!box) return;
+        const checks = getGuideChecks();
+        if (box.checked) checks.add(box.dataset.check);
+        else checks.delete(box.dataset.check);
+        saveGuideChecks(checks);
+      });
+    }
+
+    const practice = $("#guidePractice");
+    if (!practice) return;
+
+    practice.addEventListener("input", event => {
+      const area = event.target.closest("#thoughtNotes");
+      if (!area) return;
+      const id = area.dataset.noteQid;
+      if (!id) return;
+      const store = getThoughtStore();
+      store.notes[id] = area.value;
+      saveThoughtStore(store);
+    });
+
+    practice.addEventListener("click", event => {
+      const filterBtn = event.target.closest("[data-thought-filter]");
+      if (filterBtn) {
+        const store = getThoughtStore();
+        store.filter = filterBtn.dataset.thoughtFilter;
+        store.current = null;
+        saveThoughtStore(store);
+        thoughtUi.showReveal = false;
+        thoughtUi.showCode = false;
+        renderThoughtPanel();
+        return;
+      }
+
+      const itemBtn = event.target.closest(".thought-item[data-thought-qid]");
+      if (itemBtn) {
+        const store = getThoughtStore();
+        store.current = itemBtn.dataset.thoughtQid;
+        saveThoughtStore(store);
+        thoughtUi.showReveal = false;
+        thoughtUi.showCode = false;
+        renderThoughtPanel();
+        return;
+      }
+
+      const q = currentThoughtQuestion();
+      if (!q) return;
+
+      if (event.target.closest("#thoughtResetBtn")) {
+        openModal({
+          title: "清空思路练习记录？",
+          body: "将清空思路练习的笔记、已排步骤、检查结果和已掌握标记，不影响考试成绩和错题本。",
+          confirmText: "清空记录",
+          danger: true,
+          onConfirm: () => {
+            try { localStorage.removeItem(THOUGHT_KEY); } catch (e) { /* ignore */ }
+            thoughtUi.showReveal = false;
+            thoughtUi.showCode = false;
+            renderThoughtPanel();
+          }
+        });
+        return;
+      }
+
+      const addBtn = event.target.closest("[data-step-add]");
+      if (addBtn) {
+        const idx = Number(addBtn.dataset.stepAdd);
+        const store = getThoughtStore();
+        const order = normalizeThoughtOrder(q, store.orders[q.id]);
+        if (!order.includes(idx)) order.push(idx);
+        store.orders[q.id] = order;
+        delete store.results[q.id];
+        saveThoughtStore(store);
+        renderThoughtPanel();
+        return;
+      }
+
+      const removeBtn = event.target.closest("[data-step-remove]");
+      if (removeBtn) {
+        const pos = Number(removeBtn.dataset.stepRemove);
+        const store = getThoughtStore();
+        const order = normalizeThoughtOrder(q, store.orders[q.id]);
+        if (pos >= 0 && pos < order.length) order.splice(pos, 1);
+        store.orders[q.id] = order;
+        delete store.results[q.id];
+        saveThoughtStore(store);
+        renderThoughtPanel();
+        return;
+      }
+
+      if (event.target.closest("#thoughtShuffleReset")) {
+        const store = getThoughtStore();
+        store.orders[q.id] = [];
+        delete store.results[q.id];
+        saveThoughtStore(store);
+        renderThoughtPanel();
+        return;
+      }
+
+      if (event.target.closest("#thoughtCheckBtn")) {
+        const steps = Array.isArray(q.steps) ? q.steps : [];
+        const store = getThoughtStore();
+        const order = normalizeThoughtOrder(q, store.orders[q.id]);
+        if (order.length !== steps.length) return;
+        const correct = order.every((value, index) => value === index);
+        store.results[q.id] = correct ? "correct" : "wrong";
+        if (correct) store.mastered[q.id] = true;
+        saveThoughtStore(store);
+        renderThoughtPanel();
+        return;
+      }
+
+      if (event.target.closest("#thoughtRevealBtn")) {
+        thoughtUi.showReveal = !thoughtUi.showReveal;
+        renderThoughtPanel();
+        return;
+      }
+
+      if (event.target.closest("#thoughtCodeBtn")) {
+        thoughtUi.showCode = !thoughtUi.showCode;
+        renderThoughtPanel();
+        return;
+      }
+
+      if (event.target.closest("#thoughtMasterBtn")) {
+        const store = getThoughtStore();
+        if (store.mastered[q.id]) delete store.mastered[q.id];
+        else store.mastered[q.id] = true;
+        saveThoughtStore(store);
+        renderThoughtPanel();
+        return;
+      }
+
+      if (event.target.closest("#thoughtNextBtn")) {
+        const store = getThoughtStore();
+        const list = thoughtFilteredQuestions(store.filter);
+        if (!list.length) return;
+        let index = list.findIndex(item => item.id === q.id);
+        index = (index + 1) % list.length;
+        store.current = list[index].id;
+        saveThoughtStore(store);
+        thoughtUi.showReveal = false;
+        thoughtUi.showCode = false;
+        renderThoughtPanel();
+        if (window.innerWidth < 860) {
+          const panel = $("#guidePractice");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  }
+
+  /* ============================================================
      页面切换
      ============================================================ */
   function showView(name) {
@@ -5611,6 +6962,8 @@ self.onmessage = function (event) {
     showView("setup");
     renderLastResult();
     renderLearningPanel();
+    renderGuideChecklist();
+    renderThoughtPanel();
   }
 
   function showExam() {
@@ -5995,7 +7348,11 @@ self.onmessage = function (event) {
       throw new Error("Python 运行器解码失败，请刷新页面后重试。");
     }
     const runner = codeEl.textContent || "";
-    const blob = new Blob([core, "\n", stdlib, "\n", runner], { type: "application/javascript" });
+    const polyfillFn = typeof window.installSkulptPolyfills === "function"
+      ? window.installSkulptPolyfills.toString()
+      : "";
+    const polyfill = polyfillFn ? ";\n(" + polyfillFn + ")(Sk);\n" : "";
+    const blob = new Blob([core, "\n", stdlib, "\n", polyfill, runner], { type: "application/javascript" });
     skulptWorkerUrl = URL.createObjectURL(blob);
     return skulptWorkerUrl;
   }
@@ -7008,6 +8365,8 @@ self.onmessage = function (event) {
      静态事件绑定
      ============================================================ */
   function bindStaticEvents() {
+    bindGuideEvents();
+
     const modeGrid = $("#modeGrid");
     if (modeGrid) {
       modeGrid.addEventListener("change", event => {
