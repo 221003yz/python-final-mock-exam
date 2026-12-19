@@ -1048,6 +1048,98 @@ h1, h2, h3, h4, p { margin-top: 0; }
   .guide-tab { flex: 1; justify-content: center; }
 }
 
+/* ---------- 大题练习入口 ---------- */
+.practice-entry { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.practice-entry-copy { min-width: 0; }
+.practice-entry h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.practice-entry p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 740px; }
+.practice-entry p b { color: var(--ink); }
+.practice-entry code { font-family: var(--mono); font-size: 12px; background: #f4f6fa; border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 4px; color: #24324a; }
+.practice-entry-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+.practice-entry > .btn { flex: 0 0 auto; }
+
+/* ---------- 大题练习页 ---------- */
+.practice-header .result-header-inner { max-width: 1280px; }
+.practice-header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+#practiceSaveHint { color: #b9c5df; max-width: 260px; }
+.practice-main { max-width: 1280px; margin: 0 auto; padding: 18px 24px 70px; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start; }
+.practice-sidebar { padding: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
+.practice-side-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.practice-side-head h2 { margin: 0 0 3px; font-size: 17px; }
+.practice-side-head p { margin: 0; line-height: 1.45; }
+.practice-type-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.practice-search { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 8px 11px; font-size: 13px; color: var(--ink); outline: none; background: #fff; }
+.practice-search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31,94,255,0.1); }
+.practice-select-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 9px; padding: 7px 9px; }
+.practice-select-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+.practice-select-actions .btn { padding: 5px 8px; font-size: 11.5px; }
+.practice-list { display: grid; gap: 6px; overflow-y: auto; flex: 1 1 auto; min-height: 120px; padding-right: 3px; align-content: start; }
+.practice-item { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: 0.15s ease; min-width: 0; }
+.practice-item:hover { border-color: #b9c8f2; background: #fbfcff; }
+.practice-item.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(31,94,255,0.07); }
+.practice-item.done .practice-item-meta { color: var(--green); font-weight: 650; }
+.practice-pick { display: flex; align-items: flex-start; padding: 11px 0 0 9px; cursor: pointer; flex: 0 0 auto; }
+.practice-pick input { width: 15px; height: 15px; accent-color: var(--primary); margin: 0; cursor: pointer; }
+.practice-item-btn { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--ink); text-align: left; padding: 8px 9px 9px 7px; display: grid; gap: 3px; }
+.practice-item-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.practice-item-id { font: 700 10.5px var(--mono); color: var(--faint); letter-spacing: 0.03em; }
+.practice-item-title { font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: break-word; }
+.practice-item-meta { font-size: 11px; color: var(--faint); line-height: 1.4; }
+.practice-side-foot { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+.practice-side-foot .btn { flex: 1 1 auto; font-size: 11.5px; padding: 6px 8px; }
+.practice-list .empty-state { grid-column: 1 / -1; padding: 22px 12px; font-size: 12.5px; }
+
+.practice-work { padding: 18px; min-width: 0; }
+.practice-work-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.practice-work-head h2 { margin: 7px 0 0; font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; }
+.practice-head-actions { display: flex; gap: 6px; flex-wrap: wrap; flex: 0 0 auto; }
+.practice-qbox { background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 9px; padding: 11px 13px; font-size: 13px; line-height: 1.7; color: #334155; margin-bottom: 13px; }
+.practice-qbox b { color: var(--ink); }
+.practice-qbox .qtext { margin: 0 0 7px; font-weight: 650; color: var(--ink); line-height: 1.65; }
+.practice-qbox .qtext:last-child { margin-bottom: 0; }
+.practice-block { margin-top: 14px; }
+.practice-block > h3, .practice-block-head h3 { margin: 0; font-size: 13.5px; }
+.practice-block > h3 { margin-bottom: 7px; }
+.practice-block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+.practice-notes { width: 100%; min-height: 82px; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 13px; line-height: 1.65; resize: vertical; outline: none; color: var(--ink); background: #fff; }
+.practice-notes:focus, .practice-short-area:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31,94,255,0.1); }
+.practice-short-area { width: 100%; min-height: 210px; resize: vertical; }
+.practice-editor .code-highlight, .practice-editor .answer-textarea.code-area { min-height: 280px; }
+.practice-ref { margin-top: 16px; border: 1px solid var(--line-soft); border-radius: 10px; background: #fbfcfe; padding: 0 12px; }
+.practice-ref summary { cursor: pointer; padding: 10px 0; font-size: 13px; font-weight: 750; color: var(--primary-dark); }
+.practice-ref-body { border-top: 1px dashed var(--line); padding: 10px 0 12px; }
+.practice-ref-body .explain-box { margin-top: 11px; }
+.practice-ref-body .ref-block:first-child { margin-top: 0; }
+.practice-ref-body .steps-block { margin-top: 0; }
+.practice-ref-body .rubric-block { margin-top: 12px; }
+.practice-rubric { display: grid; gap: 6px; }
+.practice-rubric .rubric-item { cursor: default; padding: 7px 9px; font-size: 12.5px; background: #fff; }
+.practice-rubric .rubric-item:hover { border-color: var(--line); background: #fff; }
+.practice-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.practice-nav-center { font-size: 11.5px; color: var(--faint); flex: 1 1 auto; text-align: center; }
+.practice-work > .empty-state { padding: 46px 20px; }
+
+@media (max-width: 1020px) {
+  .practice-main { grid-template-columns: 300px minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .practice-entry { flex-direction: column; align-items: flex-start; }
+  .practice-main { grid-template-columns: 1fr; padding: 14px 16px 55px; }
+  .practice-sidebar { position: static; max-height: none; }
+  .practice-list { max-height: 300px; }
+  .practice-header .result-header-inner { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .practice-header-actions { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .practice-work { padding: 14px; }
+  .practice-work-head h2 { font-size: 17px; }
+  .practice-head-actions { width: 100%; }
+  .practice-head-actions .btn { flex: 1 1 auto; }
+  .practice-nav .btn { flex: 1 1 auto; }
+  .practice-nav-center { order: 3; flex-basis: 100%; }
+  .practice-editor .code-highlight, .practice-editor .answer-textarea.code-area { min-height: 220px; }
+}
+
 </style>
 </head>
 <body>
@@ -1203,6 +1295,22 @@ h1, h2, h3, h4, p { margin-top: 0; }
         </div>
         <div class="recent-history" id="recentHistory"><span class="tiny muted">只记录已交卷的考试。</span></div>
         <div class="tiny muted" style="margin-top:6px">记录保存在当前浏览器；换文件、换浏览器或清除网站数据后不会合并。</div>
+      </section>
+
+      <!-- 大题练习入口 -->
+      <section class="panel panel-pad practice-entry" id="practiceEntry">
+        <div class="practice-entry-copy">
+          <div class="eyebrow">BIG QUESTIONS · SELF-SELECTED PRACTICE</div>
+          <h2>大题练习 · 自选题</h2>
+          <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
+          <div class="practice-entry-chips">
+            <span class="chip blue"><b id="practiceEntryCount">81</b> 道大题可选</span>
+            <span class="chip green">草稿自动保存</span>
+            <span class="chip amber">导出 .py</span>
+            <span class="chip">浏览器内运行 Python</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" id="openPracticeBtn">进入大题练习</button>
       </section>
 
       <!-- 做题指导 · 思路练习 -->
@@ -1501,6 +1609,56 @@ h1, h2, h3, h4, p { margin-top: 0; }
       </div>
     </header>
     <main class="result-main" id="resultMain"></main>
+  </section>
+
+  <!-- ================= 大题练习页 ================= -->
+  <section id="practiceView" class="practice-view hidden">
+    <header class="result-header practice-header">
+      <div class="result-header-inner">
+        <div class="brand">
+          <div class="brand-mark">Py</div>
+          <div>
+            <div class="brand-title">大题练习 · 自选题</div>
+            <div class="brand-sub">简答 / 改错 / 编程 · 草稿自动保存 · 导出 .py</div>
+          </div>
+        </div>
+        <div class="practice-header-actions">
+          <span class="tiny muted" id="practiceSaveHint">草稿自动保存在本机</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="practiceHomeBtn">返回首页</button>
+        </div>
+      </div>
+    </header>
+    <main class="practice-main">
+      <aside class="panel practice-sidebar">
+        <div class="practice-side-head">
+          <div>
+            <h2>选择题库</h2>
+            <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
+          </div>
+          <span class="chip blue" id="practiceTotalChip">共 81 题</span>
+        </div>
+        <div class="practice-type-tabs" id="practiceTypeTabs">
+          <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
+          <button type="button" class="filter-btn" data-practice-type="code">编程题</button>
+          <button type="button" class="filter-btn" data-practice-type="fix">改错题</button>
+          <button type="button" class="filter-btn" data-practice-type="short">简答题</button>
+        </div>
+        <input type="search" id="practiceSearch" class="practice-search" placeholder="搜索题号、标题或知识点……" autocomplete="off">
+        <div class="practice-select-bar">
+          <span class="tiny muted">已选 <b id="practiceSelectedCount">0</b> 题</span>
+          <div class="practice-select-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="practiceSelectFilteredBtn">选中当前筛选</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="practiceClearSelectedBtn">清空所选</button>
+          </div>
+        </div>
+        <div class="practice-list" id="practiceList"></div>
+        <div class="practice-side-foot">
+          <button type="button" class="btn btn-ghost btn-sm" id="practiceExportSelectedBtn" disabled>导出所选合集 .py</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="practiceResetAllBtn">清空全部作答</button>
+        </div>
+      </aside>
+      <section class="panel practice-work" id="practiceWork"></section>
+    </main>
   </section>
 </div>
 
@@ -7576,6 +7734,7 @@ self.onmessage = function (event) {
   const WRONG_KEY = "py_mock_wrong_v4";
   const THOUGHT_KEY = "py_mock_thought_v1";
   const GUIDE_CHECK_KEY = "py_mock_guide_v1";
+  const PRACTICE_KEY = "py_mock_practice_v1";
   const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46"];
 
   const SECTIONS = [
@@ -7666,6 +7825,11 @@ self.onmessage = function (event) {
   let codeRunning = false;
   let codeEditorObserver = null;
   let thoughtUi = { showReveal: false, showCode: false };
+  let practice = null;
+  let practiceUi = { type: "all", search: "", refOpen: false };
+  let practiceSaveTimer = null;
+  let practiceToastTimer = null;
+  let practiceEditorObserver = null;
 
   /* ============================================================
      工具函数
@@ -7790,8 +7954,8 @@ self.onmessage = function (event) {
     return out;
   }
 
-  function updateCodeHighlight(area) {
-    const pre = document.getElementById("codeHighlight");
+  function updateCodeHighlight(area, preId = "codeHighlight") {
+    const pre = document.getElementById(preId);
     if (!pre || !area) return;
     const ZWSP = String.fromCharCode(8203);
     pre.innerHTML = highlightPython(area.value) + ZWSP;
@@ -8809,7 +8973,7 @@ self.onmessage = function (event) {
      页面切换
      ============================================================ */
   function showView(name) {
-    ["setup", "exam", "result"].forEach(key => {
+    ["setup", "exam", "result", "practice"].forEach(key => {
       const el = document.getElementById(`${key}View`);
       if (el) el.classList.toggle("hidden", key !== name);
     });
@@ -8819,14 +8983,17 @@ self.onmessage = function (event) {
 
   function showSetup() {
     stopTimer();
+    cleanupPracticeEditor();
     showView("setup");
     renderLastResult();
     renderLearningPanel();
     renderGuideChecklist();
     renderThoughtPanel();
+    updatePracticeEntryCount();
   }
 
   function showExam() {
+    cleanupPracticeEditor();
     showView("exam");
     $("#examModeLabel").textContent = `${(MODES[state.mode] || MODES.standard).name} · ${state.duration / 60} 分钟`;
     renderExam();
@@ -8834,8 +9001,850 @@ self.onmessage = function (event) {
   }
 
   function showResult() {
+    cleanupPracticeEditor();
     showView("result");
     renderResult();
+  }
+
+  function showPractice() {
+    stopTimer();
+    showView("practice");
+    renderPracticeView();
+  }
+
+  /* ============================================================
+     大题练习（自选题 + 运行 + 导出 .py）
+     ============================================================ */
+  function getBigQuestions() {
+    const items = [];
+    (window.BANK_CODE || []).forEach(q => items.push({ key: "code", id: q.id, q }));
+    (window.BANK_FIX || []).forEach(q => items.push({ key: "fix", id: q.id, q }));
+    (window.BANK_SHORT || []).forEach(q => items.push({ key: "short", id: q.id, q }));
+    return items;
+  }
+
+  function getBigQuestion(id) {
+    if (!id) return null;
+    const prefix = String(id)[0];
+    const key = prefix === "p" ? "code" : prefix === "c" ? "fix" : prefix === "s" ? "short" : null;
+    if (!key) return null;
+    const q = getQuestion({ key, id });
+    return q ? { key, id, q } : null;
+  }
+
+  function getPracticeData() {
+    if (practice) return practice;
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(PRACTICE_KEY) || "{}") || {};
+    } catch (e) {
+      saved = {};
+    }
+    const valid = new Set(getBigQuestions().map(item => item.id));
+    const selected = Array.isArray(saved.selected)
+      ? [...new Set(saved.selected.filter(id => valid.has(id)))]
+      : [];
+    practice = {
+      selected,
+      current: typeof saved.current === "string" && valid.has(saved.current) ? saved.current : null,
+      drafts: saved.drafts && typeof saved.drafts === "object" && !Array.isArray(saved.drafts) ? saved.drafts : {},
+      inputs: saved.inputs && typeof saved.inputs === "object" && !Array.isArray(saved.inputs) ? saved.inputs : {},
+      done: saved.done && typeof saved.done === "object" && !Array.isArray(saved.done) ? saved.done : {}
+    };
+    return practice;
+  }
+
+  function draftOf(id) {
+    const store = getPracticeData();
+    const raw = store.drafts[id];
+    return {
+      code: raw && typeof raw.code === "string" ? raw.code : "",
+      notes: raw && typeof raw.notes === "string" ? raw.notes : ""
+    };
+  }
+
+  function setPracticeDraft(id, patch) {
+    const store = getPracticeData();
+    store.drafts[id] = Object.assign(draftOf(id), patch);
+  }
+
+  function savePracticeData() {
+    if (!practice) return;
+    try {
+      localStorage.setItem(PRACTICE_KEY, JSON.stringify(practice));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function schedulePracticeSave() {
+    clearTimeout(practiceSaveTimer);
+    practiceSaveTimer = setTimeout(() => {
+      practiceSaveTimer = null;
+      savePracticeData();
+    }, 250);
+  }
+
+  function flushPracticeSave() {
+    if (practiceSaveTimer) {
+      clearTimeout(practiceSaveTimer);
+      practiceSaveTimer = null;
+    }
+    savePracticeData();
+  }
+
+  function practiceToast(message) {
+    const el = $("#practiceSaveHint");
+    if (!el) return;
+    el.textContent = message;
+    clearTimeout(practiceToastTimer);
+    practiceToastTimer = setTimeout(() => {
+      if (el.isConnected) el.textContent = "草稿自动保存在本机";
+    }, 2600);
+  }
+
+  function updatePracticeEntryCount() {
+    const el = $("#practiceEntryCount");
+    if (el) el.textContent = getBigQuestions().length;
+  }
+
+  function cleanupPracticeEditor() {
+    if (practiceEditorObserver) {
+      practiceEditorObserver.disconnect();
+      practiceEditorObserver = null;
+    }
+  }
+
+  function practiceFiltered(store) {
+    const type = practiceUi.type || "all";
+    const kw = (practiceUi.search || "").trim().toLowerCase();
+    return getBigQuestions().filter(item => {
+      if (type !== "all" && item.key !== type) return false;
+      if (!kw) return true;
+      const q = item.q;
+      return [q.id, q.q, q.topic || "", q.requirement || "", q.code || ""]
+        .some(text => String(text).toLowerCase().includes(kw));
+    });
+  }
+
+  function renderPracticeView() {
+    const store = getPracticeData();
+    if (!store.current || !getBigQuestion(store.current)) {
+      const list = practiceFiltered(store);
+      if (list.length) {
+        store.current = list[0].id;
+        savePracticeData();
+      }
+    }
+    renderPracticeList();
+    renderPracticeWork();
+  }
+
+  function updatePracticeSelectionUi() {
+    const store = getPracticeData();
+    const count = $("#practiceSelectedCount");
+    if (count) count.textContent = store.selected.length;
+    const exportBtn = $("#practiceExportSelectedBtn");
+    if (exportBtn) exportBtn.disabled = store.selected.length === 0;
+  }
+
+  function renderPracticeList() {
+    const store = getPracticeData();
+    const list = practiceFiltered(store);
+    const listEl = $("#practiceList");
+    const totalChip = $("#practiceTotalChip");
+    if (totalChip) totalChip.textContent = `共 ${getBigQuestions().length} 题`;
+    $$("#practiceTypeTabs .filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.practiceType === (practiceUi.type || "all"));
+    });
+    if (listEl) {
+      if (!list.length) {
+        listEl.innerHTML = '<div class="empty-state">没有符合条件的题目，换个关键词或类型试试。</div>';
+      } else {
+        listEl.innerHTML = list.map(item => {
+          const q = item.q;
+          const classes = ["practice-item"];
+          if (q.id === store.current) classes.push("active");
+          if (store.selected.includes(q.id)) classes.push("picked");
+          if (store.done[q.id]) classes.push("done");
+          const draft = draftOf(q.id);
+          const hasDraft = Boolean(draft.code.trim() || draft.notes.trim());
+          return `<div class="${classes.join(" ")}">
+            <label class="practice-pick" title="加入我的题单">
+              <input type="checkbox" data-practice-pick="${q.id}" ${store.selected.includes(q.id) ? "checked" : ""}>
+            </label>
+            <button type="button" class="practice-item-btn" data-practice-open="${q.id}">
+              <span class="practice-item-top">
+                <span class="chip blue">${SECTION_MAP[item.key].short}</span>
+                <span class="practice-item-id">${q.id.toUpperCase()}</span>
+                <span class="chip diff-${q.diff}">${diffName(q.diff)}</span>
+              </span>
+              <span class="practice-item-title">${escapeHtml(q.q)}</span>
+              <span class="practice-item-meta">${escapeHtml(q.topic || "")}${store.done[q.id] ? " · 已完成" : ""}${hasDraft ? " · 有草稿" : ""}</span>
+            </button>
+          </div>`;
+        }).join("");
+      }
+    }
+    updatePracticeSelectionUi();
+  }
+
+  function practiceEditorHtml(answer, placeholder) {
+    return `<div class="code-editor practice-editor">
+      <pre id="practiceCodeHighlight" class="code-highlight" aria-hidden="true">${highlightPython(answer)}</pre>
+      <textarea id="practiceAnswerArea" class="answer-textarea code-area" spellcheck="false"
+        autocomplete="off" autocapitalize="off" autocorrect="off"
+        placeholder="${placeholder}">${escapeHtml(answer)}</textarea>
+    </div>`;
+  }
+
+  function practiceRunnerHtml(q) {
+    const store = getPracticeData();
+    const saved = store.inputs[q.id];
+    const sample = saved !== undefined ? saved : (CODE_SAMPLES[q.id] || "");
+    return `<div class="runner practice-runner" id="practiceRunner">
+      <div class="runner-head">
+        <div class="runner-title">代码运行器 <span class="chip green">浏览器内运行</span></div>
+        <div class="runner-actions">
+          <span id="practiceRunStatus" class="run-status">未运行</span>
+          <button id="practiceRunBtn" type="button" class="btn btn-primary btn-sm">运行代码</button>
+        </div>
+      </div>
+      <div class="runner-grid">
+        <div>
+          <label class="runner-label" for="practiceRunInput">测试输入（每行一个）</label>
+          <textarea id="practiceRunInput" class="runner-input" spellcheck="false"
+            placeholder="本题不需要输入可留空">${escapeHtml(sample)}</textarea>
+          <div class="runner-hint">输入会依次提供给 input()；修改后自动保存。</div>
+        </div>
+        <div>
+          <label class="runner-label">运行结果</label>
+          <pre id="practiceRunOutput" class="runner-output">点击“运行代码”查看输出和报错。</pre>
+        </div>
+      </div>
+      <div class="runner-hint" style="padding:0 13px 11px">支持基础语法、math、random、collections；常见大小写/全角符号会自动修正。</div>
+    </div>`;
+  }
+
+  function practiceRefHtml(item) {
+    const q = item.q;
+    let parts = "";
+    if (item.key === "code" && Array.isArray(q.steps) && q.steps.length) {
+      parts += `<div class="steps-block"><h4>解题步骤</h4><ol>${q.steps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol></div>`;
+    }
+    if (item.key === "fix" && Array.isArray(q.errors) && q.errors.length) {
+      parts += `<div class="trap-line" style="margin-top:0;margin-bottom:10px"><b>错误点：</b>${q.errors.map(escapeHtml).join("；")}</div>`;
+    }
+    if (item.key === "short") {
+      parts += `<div class="ref-block"><h4>参考答案</h4><div class="ref-pre">${escapeHtml(q.ref)}</div></div>`;
+    } else if (item.key === "fix") {
+      parts += `<div class="ref-block" style="margin-top:10px"><h4>修改后代码</h4>
+        <div class="code-panel light">
+          <div class="code-panel-head"><span>参考代码</span><span>Python</span></div>
+          <pre>${highlightPython(q.fixed)}</pre>
+        </div>
+      </div>`;
+    } else {
+      parts += `<div class="ref-block"><h4>参考代码</h4>
+        <div class="code-panel light">
+          <div class="code-panel-head"><span>参考实现</span><span>Python</span></div>
+          <pre>${highlightPython(q.ref)}</pre>
+        </div>
+      </div>`;
+    }
+    parts += `<div class="rubric-block"><h4>评分要点</h4>
+      <div class="practice-rubric">${(q.rubric || []).map(r => `<div class="rubric-item"><span class="rubric-text">${escapeHtml(r.text)}</span><span class="rubric-points">${r.points} 分</span></div>`).join("")}</div>
+    </div>`;
+    parts += `<div class="explain-box">
+      <h4>解析</h4>
+      <p>${escapeHtml(q.explain || "")}</p>
+      ${q.trap ? `<div class="trap-line"><b>易错提醒：</b>${escapeHtml(q.trap)}</div>` : ""}
+    </div>`;
+    return parts;
+  }
+
+  function practiceNavQueue(store) {
+    const selectedItems = store.selected.map(id => getBigQuestion(id)).filter(Boolean);
+    if (selectedItems.some(item => item.id === store.current)) {
+      return { list: selectedItems, label: "所选" };
+    }
+    return { list: practiceFiltered(store), label: "当前筛选" };
+  }
+
+  function renderPracticeWork() {
+    cleanupPracticeEditor();
+    const store = getPracticeData();
+    const work = $("#practiceWork");
+    if (!work) return;
+    const item = getBigQuestion(store.current);
+    if (!item) {
+      work.innerHTML = '<div class="empty-state">请从左侧选择一道大题开始练习。</div>';
+      return;
+    }
+    const q = item.q;
+    const key = item.key;
+    const section = SECTION_MAP[key];
+    const done = Boolean(store.done[q.id]);
+    const draft = draftOf(q.id);
+    let body = "";
+    if (key === "code") {
+      body = `<div class="practice-qbox"><div class="qtext">题目要求：</div>${textToHtml(q.requirement)}</div>
+        <div class="practice-block">
+          <div class="practice-block-head"><h3>编写代码</h3><span class="tiny muted">草稿自动保存</span></div>
+          ${practiceEditorHtml(draft.code, "在这里写完整可运行的 Python 代码……")}
+          <div class="field-hint"><span>Enter 自动缩进 · Tab 缩进 / Shift+Tab 反缩进；运行可自查。</span><span id="practiceCharCount">${draft.code.length} 字</span></div>
+        </div>
+        ${practiceRunnerHtml(q)}`;
+    } else if (key === "fix") {
+      body = `<div class="practice-block">
+          <h3>待改代码</h3>
+          <div class="code-panel">
+            <div class="code-panel-head"><span>待改代码</span><span>Python</span></div>
+            <pre>${highlightPython(q.code)}</pre>
+          </div>
+        </div>
+        <div class="practice-block">
+          <div class="practice-block-head"><h3>错因分析 / 修改说明</h3><span class="tiny muted">自动保存</span></div>
+          <textarea id="practiceNotes" class="answer-textarea practice-notes" spellcheck="false"
+            placeholder="先写出错误原因，再在下面写修改后的完整代码……">${escapeHtml(draft.notes)}</textarea>
+        </div>
+        <div class="practice-block">
+          <div class="practice-block-head"><h3>修改后的完整代码</h3><span class="tiny muted">草稿自动保存</span></div>
+          ${practiceEditorHtml(draft.code, "写出修改后的完整可运行代码……")}
+          <div class="field-hint"><span>Enter 自动缩进 · Tab 缩进 / Shift+Tab 反缩进。</span><span id="practiceCharCount">${draft.code.length} 字</span></div>
+        </div>
+        ${practiceRunnerHtml(q)}`;
+    } else {
+      body = `<div class="practice-block">
+          <div class="practice-block-head"><h3>你的作答</h3><span class="tiny muted">自动保存</span></div>
+          <textarea id="practiceAnswerArea" class="answer-textarea practice-short-area" spellcheck="false"
+            placeholder="请分点作答，先写结论再展开……">${escapeHtml(draft.code)}</textarea>
+          <div class="field-hint"><span>建议分点作答，写清关键概念、区别和示例。</span><span id="practiceCharCount">${draft.code.length} 字</span></div>
+        </div>`;
+    }
+
+    const queue = practiceNavQueue(store);
+    const idx = queue.list.findIndex(x => x.id === q.id);
+    const navText = idx >= 0
+      ? `第 ${idx + 1} / ${queue.list.length} 题 · ${queue.label}`
+      : `当前题不在${queue.label}结果中（共 ${queue.list.length} 题）`;
+
+    work.dataset.qid = q.id;
+    work.innerHTML = `<div class="practice-work-head">
+        <div>
+          <div class="q-meta">
+            <span class="chip blue">${section.short}</span>
+            <span class="chip diff-${q.diff}">${diffName(q.diff)}</span>
+            <span class="chip">${escapeHtml(q.topic)}</span>
+            <span class="q-points">${section.points} 分</span>
+            ${done ? '<span class="chip green">已完成</span>' : ""}
+          </div>
+          <h2>${textToHtml(q.q)}</h2>
+        </div>
+        <div class="practice-head-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="practiceExportBtn">导出 .py</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="practiceDoneBtn">${done ? "取消已完成" : "标记已完成"}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="practiceClearBtn">清空本题</button>
+        </div>
+      </div>
+      ${body}
+      <details class="practice-ref" id="practiceRef" ${practiceUi.refOpen ? "open" : ""}>
+        <summary>查看参考答案与解析</summary>
+        <div class="practice-ref-body">${practiceRefHtml(item)}</div>
+      </details>
+      <div class="practice-nav">
+        <button type="button" class="btn btn-ghost btn-sm" id="practicePrevBtn" ${idx <= 0 ? "disabled" : ""}>← 上一题</button>
+        <div class="practice-nav-center">${navText}</div>
+        <button type="button" class="btn btn-ghost btn-sm" id="practiceNextBtn" ${idx >= queue.list.length - 1 ? "disabled" : ""}>下一题 →</button>
+      </div>`;
+    bindPracticeWork(item);
+  }
+
+  function attachPracticeCodeEditor(area, sync) {
+    const pre = $("#practiceCodeHighlight");
+    if (!pre) return;
+    updateCodeHighlight(area, "practiceCodeHighlight");
+    area.addEventListener("scroll", () => {
+      const hl = $("#practiceCodeHighlight");
+      if (hl) {
+        hl.scrollTop = area.scrollTop;
+        hl.scrollLeft = area.scrollLeft;
+      }
+    });
+    if (window.ResizeObserver) {
+      practiceEditorObserver = new ResizeObserver(() => updateCodeHighlight(area, "practiceCodeHighlight"));
+      practiceEditorObserver.observe(area);
+    }
+    const NEWLINE = String.fromCharCode(10);
+    area.addEventListener("keydown", event => {
+      if (event.isComposing) return;
+
+      if (event.key === "Tab") {
+        event.preventDefault();
+        const start = area.selectionStart;
+        const end = area.selectionEnd;
+        const value = area.value;
+        const lineStart = value.lastIndexOf(NEWLINE, start - 1) + 1;
+        const lineEnd = value.indexOf(NEWLINE, end);
+        const blockEnd = lineEnd === -1 ? value.length : lineEnd;
+
+        if (start !== end && value.slice(start, end).includes(NEWLINE)) {
+          const selected = value.slice(lineStart, blockEnd);
+          const lines = selected.split(NEWLINE);
+          const changed = lines.map(line => event.shiftKey ? line.replace(/^ {1,4}/, "") : "    " + line);
+          area.setRangeText(changed.join(NEWLINE), lineStart, blockEnd, "select");
+          sync();
+          return;
+        }
+
+        if (event.shiftKey) {
+          const line = value.slice(lineStart, blockEnd);
+          const match = line.match(/^ {1,4}/);
+          if (match) {
+            const remove = match[0].length;
+            area.setRangeText("", lineStart, lineStart + remove, "start");
+            area.selectionStart = Math.max(lineStart, start - remove);
+            area.selectionEnd = Math.max(lineStart, end - remove);
+            sync();
+          }
+          return;
+        }
+
+        area.setRangeText("    ", start, end, "end");
+        sync();
+        return;
+      }
+
+      if (event.key === "Enter" && !event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        const start = area.selectionStart;
+        const end = area.selectionEnd;
+        const value = area.value;
+        const lineStart = value.lastIndexOf(NEWLINE, start - 1) + 1;
+        const lineEnd = value.indexOf(NEWLINE, start);
+        const fullLine = value.slice(lineStart, lineEnd === -1 ? value.length : lineEnd);
+        const beforeCursor = value.slice(lineStart, start).replace(/[ ]+$/, "");
+        const withoutComment = beforeCursor.replace(/[ ]*#.*$/, "");
+        const indent = fullLine.match(/^[ ]*/)[0];
+        const extra = withoutComment.endsWith(":") ? "    " : "";
+        const insertion = NEWLINE + indent + extra;
+        area.setRangeText(insertion, start, end, "end");
+        sync();
+        area.selectionStart = area.selectionEnd = start + insertion.length;
+      }
+    });
+  }
+
+  function bindPracticeWork(item) {
+    const q = item.q;
+    const key = item.key;
+    const notesEl = $("#practiceNotes");
+    if (notesEl) {
+      notesEl.addEventListener("input", () => {
+        setPracticeDraft(q.id, { notes: notesEl.value });
+        schedulePracticeSave();
+      });
+    }
+    const area = $("#practiceAnswerArea");
+    if (area) {
+      const isCode = key === "code" || key === "fix";
+      const sync = () => {
+        setPracticeDraft(q.id, { code: area.value });
+        schedulePracticeSave();
+        const count = $("#practiceCharCount");
+        if (count) count.textContent = `${area.value.length} 字`;
+        if (isCode) updateCodeHighlight(area, "practiceCodeHighlight");
+      };
+      area.addEventListener("input", sync);
+      if (isCode) attachPracticeCodeEditor(area, sync);
+    }
+    if (key === "code" || key === "fix") bindPracticeRunner(q);
+    const details = $("#practiceRef");
+    if (details) {
+      details.addEventListener("toggle", () => {
+        practiceUi.refOpen = details.open;
+      });
+    }
+  }
+
+  function bindPracticeRunner(q) {
+    const input = $("#practiceRunInput");
+    const button = $("#practiceRunBtn");
+    if (input) {
+      input.addEventListener("input", () => {
+        const store = getPracticeData();
+        store.inputs[q.id] = input.value;
+        schedulePracticeSave();
+      });
+    }
+    if (button) button.addEventListener("click", () => runPracticePython(q));
+  }
+
+  async function runPracticePython(q) {
+    if (codeRunning) return;
+    const area = $("#practiceAnswerArea");
+    const inputEl = $("#practiceRunInput");
+    const outputEl = $("#practiceRunOutput");
+    const statusEl = $("#practiceRunStatus");
+    const button = $("#practiceRunBtn");
+    if (!area || !outputEl || !statusEl || !button) return;
+
+    const NEWLINE = String.fromCharCode(10);
+    const originalCode = area.value;
+    if (!originalCode.trim()) {
+      outputEl.textContent = "[错误] 请先在代码编辑区写入代码。";
+      outputEl.classList.add("error");
+      statusEl.textContent = "未运行";
+      statusEl.className = "run-status err";
+      return;
+    }
+
+    const pre = preprocessPython(originalCode);
+    if (pre.fixes.length) {
+      area.value = pre.code;
+      area.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const code = pre.code;
+    const fixNotice = formatPythonFixes(pre.fixes);
+
+    codeRunning = true;
+    area.readOnly = true;
+    button.disabled = true;
+    button.textContent = "运行中…";
+    statusEl.textContent = "运行中…";
+    statusEl.className = "run-status running";
+    outputEl.classList.remove("error");
+    outputEl.textContent = "正在运行，请稍候…";
+
+    try {
+      const result = await runPythonInWorker(code, inputEl ? inputEl.value : "");
+      if (!outputEl.isConnected) return;
+      const notes = [];
+      if (result.exhausted) notes.push("[提示] input() 读取次数超过测试输入行数，后续返回空字符串。");
+      if (result.truncated) notes.push("[提示] 输出过多，已截断显示。");
+
+      if (result.ok) {
+        const output = [fixNotice, result.out.trim()].filter(Boolean).join(NEWLINE);
+        const text = [output, ...notes].filter(Boolean).join(NEWLINE);
+        outputEl.textContent = text || "(程序运行成功，没有输出)";
+        outputEl.classList.remove("error");
+        statusEl.textContent = result.out.trim() ? "运行成功" : "运行成功（无输出）";
+        statusEl.className = "run-status ok";
+      } else {
+        const message = result.err || "未知错误";
+        const lineMatch = message.match(/on line ([0-9]+)/);
+        const lineNumber = lineMatch ? Number(lineMatch[1]) : null;
+        const lineText = lineNumber ? code.split(NEWLINE)[lineNumber - 1] || "" : "";
+        const hint = getPythonErrorHint(message, lineText);
+        const parts = [];
+        if (fixNotice) parts.push(fixNotice);
+        if (result.out && result.out.trim()) parts.push(result.out.trim());
+        parts.push(`[错误] ${message}`);
+        if (lineNumber && lineText) parts.push(`第 ${lineNumber} 行：${lineText.trim()}`);
+        if (hint) parts.push(`[提示] ${hint}`);
+        parts.push(...notes);
+        outputEl.textContent = parts.join(NEWLINE);
+        outputEl.classList.add("error");
+        statusEl.textContent = lineMatch ? `运行出错（第 ${lineNumber} 行）` : "运行出错";
+        statusEl.className = "run-status err";
+      }
+    } catch (error) {
+      if (!outputEl.isConnected) return;
+      const message = error && error.toString ? error.toString() : String(error);
+      const lineMatch = message.match(/on line ([0-9]+)/);
+      const lineNumber = lineMatch ? Number(lineMatch[1]) : null;
+      const parts = [];
+      if (fixNotice) parts.push(fixNotice);
+      parts.push(`[错误] ${message}`);
+      if (lineNumber) {
+        const lineText = code.split(NEWLINE)[lineNumber - 1] || "";
+        if (lineText) parts.push(`第 ${lineNumber} 行：${lineText.trim()}`);
+        const hint = getPythonErrorHint(message, lineText);
+        if (hint) parts.push(`[提示] ${hint}`);
+      }
+      outputEl.textContent = parts.filter(Boolean).join(NEWLINE);
+      outputEl.classList.add("error");
+      statusEl.textContent = message.indexOf("TimeLimitError") >= 0 ? "运行超时" : "运行器错误";
+      statusEl.className = "run-status err";
+    } finally {
+      codeRunning = false;
+      if (area.isConnected) area.readOnly = false;
+      if (button.isConnected) {
+        button.disabled = false;
+        button.textContent = "运行代码";
+      }
+    }
+  }
+
+  function sanitizeFilename(name) {
+    return String(name || "")
+      .replace(/[\\/:*?"<>|\r\n]+/g, "_")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/[._\s]+$/, "")
+      .slice(0, 60) || "practice";
+  }
+
+  function commentLines(text) {
+    return String(text).replace(/\r?\n/g, "\n# ");
+  }
+
+  function buildPracticeExport(item) {
+    const q = item.q;
+    const draft = draftOf(q.id);
+    const lines = [
+      "# Python 期末模拟考试系统 · 大题练习导出",
+      `# 题号：${q.id.toUpperCase()}    题型：${typeName(item.key)}    考点：${q.topic || ""}    难度：${diffName(q.diff)}`,
+      `# 题目：${commentLines(q.q)}`,
+      ""
+    ];
+    if (item.key === "short") {
+      lines.push("# 作答（简答）：");
+      const text = draft.code.replace(/\s+$/, "") || "（未作答）";
+      text.split(/\r?\n/).forEach(line => lines.push(line ? `# ${line}` : "#"));
+      lines.push("");
+    } else if (item.key === "fix") {
+      if (draft.notes.trim()) {
+        lines.push("# 错因分析 / 修改说明：");
+        draft.notes.replace(/\s+$/, "").split(/\r?\n/).forEach(line => lines.push(line ? `# ${line}` : "#"));
+        lines.push("");
+      }
+      lines.push(draft.code.replace(/\s+$/, "") || "# （尚未填写修改后的代码）");
+      lines.push("");
+    } else {
+      lines.push(draft.code.replace(/\s+$/, "") || "# （尚未填写代码）");
+      lines.push("");
+    }
+    return lines.join("\n");
+  }
+
+  function downloadTextFile(filename, content) {
+    const blob = new Blob([content], { type: "text/x-python;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function exportPracticeItem(item) {
+    flushPracticeSave();
+    const firstLine = String(item.q.q || "").split(/\r?\n/)[0].trim();
+    const filename = `${item.q.id}_${sanitizeFilename(firstLine)}.py`;
+    downloadTextFile(filename, buildPracticeExport(item));
+    practiceToast(`已导出 ${filename}`);
+  }
+
+  function exportPracticeSelected() {
+    const store = getPracticeData();
+    const items = store.selected.map(id => getBigQuestion(id)).filter(Boolean);
+    if (!items.length) return;
+    flushPracticeSave();
+    const sections = items.map((item, idx) => {
+      const title = String(item.q.q).replace(/\s+/g, " ").trim().slice(0, 80);
+      return `# ==================== ${idx + 1}. ${item.q.id.toUpperCase()} ${title} ====================\n${buildPracticeExport(item)}`;
+    });
+    const content = [
+      "# Python 期末模拟考试系统 · 大题练习所选合集",
+      `# 导出题数：${items.length}`,
+      "",
+      sections.join("\n\n")
+    ].join("\n");
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const filename = `大题练习合集_${items.length}题_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.py`;
+    downloadTextFile(filename, content);
+    practiceToast(`已导出 ${filename}`);
+  }
+
+  function openBigQuestion(id) {
+    if (!getBigQuestion(id)) return;
+    const store = getPracticeData();
+    flushPracticeSave();
+    store.current = id;
+    practiceUi.refOpen = false;
+    savePracticeData();
+    renderPracticeView();
+    if (window.innerWidth < 860) {
+      const main = $(".practice-main");
+      if (main) main.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function gotoPracticeOffset(delta) {
+    const store = getPracticeData();
+    const queue = practiceNavQueue(store);
+    if (!queue.list.length) return;
+    const idx = queue.list.findIndex(item => item.id === store.current);
+    let target;
+    if (idx === -1) target = delta > 0 ? 0 : queue.list.length - 1;
+    else {
+      const next = idx + delta;
+      if (next < 0 || next >= queue.list.length) return;
+      target = next;
+    }
+    if (queue.list[target].id === store.current) return;
+    flushPracticeSave();
+    store.current = queue.list[target].id;
+    practiceUi.refOpen = false;
+    savePracticeData();
+    renderPracticeView();
+    if (window.innerWidth < 860) {
+      const workEl = $("#practiceWork");
+      if (workEl) workEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function clearPracticeCurrent() {
+    const store = getPracticeData();
+    const item = getBigQuestion(store.current);
+    if (!item) return;
+    openModal({
+      title: "清空本题作答？",
+      body: `将清空 <b>${item.q.id.toUpperCase()} ${escapeHtml(item.q.q)}</b> 的草稿、笔记和测试输入，无法恢复。`,
+      confirmText: "清空本题",
+      danger: true,
+      onConfirm: () => {
+        const currentStore = getPracticeData();
+        delete currentStore.drafts[item.q.id];
+        delete currentStore.inputs[item.q.id];
+        savePracticeData();
+        practiceUi.refOpen = false;
+        renderPracticeView();
+        practiceToast("已清空本题作答");
+      }
+    });
+  }
+
+  function bindPracticeEvents() {
+    const openBtn = $("#openPracticeBtn");
+    if (openBtn) openBtn.addEventListener("click", showPractice);
+    const homeBtn = $("#practiceHomeBtn");
+    if (homeBtn) homeBtn.addEventListener("click", showSetup);
+
+    const typeTabs = $("#practiceTypeTabs");
+    if (typeTabs) {
+      typeTabs.addEventListener("click", event => {
+        const btn = event.target.closest("[data-practice-type]");
+        if (!btn) return;
+        practiceUi.type = btn.dataset.practiceType || "all";
+        renderPracticeList();
+      });
+    }
+
+    const search = $("#practiceSearch");
+    if (search) {
+      search.addEventListener("input", () => {
+        practiceUi.search = search.value;
+        renderPracticeList();
+      });
+    }
+
+    const list = $("#practiceList");
+    if (list) {
+      list.addEventListener("change", event => {
+        const box = event.target.closest("input[data-practice-pick]");
+        if (!box) return;
+        const store = getPracticeData();
+        const id = box.dataset.practicePick;
+        if (box.checked) {
+          if (!store.selected.includes(id)) store.selected.push(id);
+        } else {
+          store.selected = store.selected.filter(x => x !== id);
+        }
+        savePracticeData();
+        updatePracticeSelectionUi();
+      });
+      list.addEventListener("click", event => {
+        const btn = event.target.closest("[data-practice-open]");
+        if (!btn) return;
+        openBigQuestion(btn.dataset.practiceOpen);
+      });
+    }
+
+    const selectFiltered = $("#practiceSelectFilteredBtn");
+    if (selectFiltered) {
+      selectFiltered.addEventListener("click", () => {
+        const store = getPracticeData();
+        practiceFiltered(store).forEach(item => {
+          if (!store.selected.includes(item.id)) store.selected.push(item.id);
+        });
+        savePracticeData();
+        renderPracticeList();
+      });
+    }
+
+    const clearSelected = $("#practiceClearSelectedBtn");
+    if (clearSelected) {
+      clearSelected.addEventListener("click", () => {
+        const store = getPracticeData();
+        store.selected = [];
+        savePracticeData();
+        renderPracticeList();
+      });
+    }
+
+    const resetAll = $("#practiceResetAllBtn");
+    if (resetAll) {
+      resetAll.addEventListener("click", () => {
+        openModal({
+          title: "清空全部大题练习？",
+          body: "将清空所有自选题单、作答草稿、笔记、测试输入和已完成标记，无法恢复。",
+          confirmText: "清空全部",
+          danger: true,
+          onConfirm: () => {
+            flushPracticeSave();
+            try { localStorage.removeItem(PRACTICE_KEY); } catch (e) { /* ignore */ }
+            practice = null;
+            practiceUi = { type: "all", search: "", refOpen: false };
+            const searchEl = $("#practiceSearch");
+            if (searchEl) searchEl.value = "";
+            renderPracticeView();
+            practiceToast("已清空全部练习记录");
+          }
+        });
+      });
+    }
+
+    const exportSelected = $("#practiceExportSelectedBtn");
+    if (exportSelected) exportSelected.addEventListener("click", exportPracticeSelected);
+
+    const work = $("#practiceWork");
+    if (work) {
+      work.addEventListener("click", event => {
+        if (event.target.closest("#practiceExportBtn")) {
+          const item = getBigQuestion(getPracticeData().current);
+          if (item) exportPracticeItem(item);
+          return;
+        }
+        if (event.target.closest("#practiceDoneBtn")) {
+          const store = getPracticeData();
+          const item = getBigQuestion(store.current);
+          if (!item) return;
+          flushPracticeSave();
+          if (store.done[item.id]) delete store.done[item.id];
+          else store.done[item.id] = true;
+          savePracticeData();
+          renderPracticeView();
+          return;
+        }
+        if (event.target.closest("#practiceClearBtn")) {
+          clearPracticeCurrent();
+          return;
+        }
+        if (event.target.closest("#practicePrevBtn")) {
+          gotoPracticeOffset(-1);
+          return;
+        }
+        if (event.target.closest("#practiceNextBtn")) {
+          gotoPracticeOffset(1);
+        }
+      });
+    }
   }
 
   /* ============================================================
@@ -10226,6 +11235,7 @@ self.onmessage = function (event) {
      ============================================================ */
   function bindStaticEvents() {
     bindGuideEvents();
+    bindPracticeEvents();
 
     const modeGrid = $("#modeGrid");
     if (modeGrid) {
@@ -10359,9 +11369,15 @@ self.onmessage = function (event) {
       }
     });
 
-    window.addEventListener("pagehide", saveState);
+    window.addEventListener("pagehide", () => {
+      saveState();
+      flushPracticeSave();
+    });
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") saveState();
+      if (document.visibilityState === "hidden") {
+        saveState();
+        flushPracticeSave();
+      }
     });
   }
 
