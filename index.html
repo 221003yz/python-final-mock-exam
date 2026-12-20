@@ -1056,7 +1056,14 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .practice-entry p b { color: var(--ink); }
 .practice-entry code { font-family: var(--mono); font-size: 12px; background: #f4f6fa; border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 4px; color: #24324a; }
 .practice-entry-chips { display: flex; gap: 7px; flex-wrap: wrap; }
-.practice-entry > .btn { flex: 0 0 auto; }
+.practice-entry-action { flex: 0 0 250px; display: flex; flex-direction: column; gap: 7px; }
+.practice-entry-label { font-size: 11px; font-weight: 750; color: var(--muted); letter-spacing: 0.02em; }
+.practice-quick-select, .practice-topic-select { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 13px; color: var(--ink); background: #fff; outline: none; }
+.practice-quick-select:focus, .practice-topic-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31,94,255,0.1); }
+.practice-entry-action .btn { width: 100%; }
+.practice-topic-row { display: flex; align-items: center; gap: 7px; }
+.practice-topic-row label { flex: 0 0 auto; font-size: 11px; font-weight: 750; color: var(--muted); white-space: nowrap; }
+.practice-topic-select { flex: 1 1 auto; min-width: 0; padding: 7px 8px; font-size: 12.5px; }
 
 /* ---------- 大题练习页 ---------- */
 .practice-header .result-header-inner { max-width: 1280px; }
@@ -1316,7 +1323,11 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <span class="chip">浏览器内运行 Python</span>
           </div>
         </div>
-        <button type="button" class="btn btn-primary btn-lg" id="openPracticeBtn">进入大题练习</button>
+        <div class="practice-entry-action">
+          <label class="practice-entry-label" for="practiceQuickSelect">选择专练内容</label>
+          <select id="practiceQuickSelect" class="practice-quick-select" aria-label="选择专练内容"></select>
+          <button type="button" class="btn btn-primary btn-lg" id="openPracticeBtn">进入专练</button>
+        </div>
       </section>
 
       <!-- 做题指导 · 思路练习 -->
@@ -1649,6 +1660,10 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <button type="button" class="filter-btn" data-practice-type="fix">改错题</button>
           <button type="button" class="filter-btn" data-practice-type="short">简答题</button>
           <button type="button" class="filter-btn" data-practice-type="extra" title="你额外发给我的截图题">额外发的题</button>
+        </div>
+        <div class="practice-topic-row">
+          <label for="practiceTopicSelect">板块专练</label>
+          <select id="practiceTopicSelect" class="practice-topic-select" aria-label="选择专练板块"></select>
         </div>
         <input type="search" id="practiceSearch" class="practice-search" placeholder="搜索题号、标题或知识点……" autocomplete="off">
         <div class="practice-select-bar">
@@ -7882,7 +7897,7 @@ self.onmessage = function (event) {
   let codeEditorObserver = null;
   let thoughtUi = { showReveal: false, showCode: false };
   let practice = null;
-  let practiceUi = { type: "all", search: "", refOpen: false };
+  let practiceUi = { type: "all", topic: "all", search: "", refOpen: false };
   let practiceSaveTimer = null;
   let practiceToastTimer = null;
   let practiceEditorObserver = null;
@@ -9045,7 +9060,7 @@ self.onmessage = function (event) {
     renderLearningPanel();
     renderGuideChecklist();
     renderThoughtPanel();
-    updatePracticeEntryCount();
+    renderPracticeEntryOptions();
   }
 
   function showExam() {
@@ -9159,9 +9174,49 @@ self.onmessage = function (event) {
     }, 2600);
   }
 
-  function updatePracticeEntryCount() {
-    const el = $("#practiceEntryCount");
-    if (el) el.textContent = getBigQuestions().length;
+  function getPracticeTopicCounts() {
+    const counts = new Map();
+    getBigQuestions().forEach(item => {
+      const topic = item.q.topic || "其他";
+      counts.set(topic, (counts.get(topic) || 0) + 1);
+    });
+    return counts;
+  }
+
+  function orderedPracticeTopics(counts) {
+    return [
+      ...PRACTICE_TOPIC_ORDER.filter(topic => counts.has(topic)),
+      ...[...counts.keys()].filter(topic => !PRACTICE_TOPIC_ORDER.includes(topic))
+    ];
+  }
+
+  function renderPracticeEntryOptions() {
+    const countEl = $("#practiceEntryCount");
+    const items = getBigQuestions();
+    if (countEl) countEl.textContent = items.length;
+    const sel = $("#practiceQuickSelect");
+    if (!sel) return;
+    const prev = sel.value || "all";
+    const topicCounts = getPracticeTopicCounts();
+    const topics = orderedPracticeTopics(topicCounts);
+    const typeCounts = { code: 0, fix: 0, short: 0 };
+    items.forEach(item => {
+      if (typeCounts[item.key] !== undefined) typeCounts[item.key] += 1;
+    });
+    const extraCount = items.filter(item => item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id)).length;
+    let html = `<option value="all">全部大题（${items.length}）</option>`;
+    html += `<option value="extra">额外补充 · 你发给我的题（${extraCount}）</option>`;
+    html += `<optgroup label="按知识板块专练">`;
+    topics.forEach(topic => {
+      html += `<option value="topic:${escapeHtml(topic)}">${escapeHtml(topic)}（${topicCounts.get(topic)}）</option>`;
+    });
+    html += `</optgroup><optgroup label="按题型专练">`;
+    html += `<option value="type:code">编程题（${typeCounts.code}）</option>`;
+    html += `<option value="type:fix">改错题（${typeCounts.fix}）</option>`;
+    html += `<option value="type:short">简答题（${typeCounts.short}）</option>`;
+    html += `</optgroup>`;
+    sel.innerHTML = html;
+    sel.value = [...sel.options].some(opt => opt.value === prev) ? prev : "all";
   }
 
   function cleanupPracticeEditor() {
@@ -9173,11 +9228,17 @@ self.onmessage = function (event) {
 
   function practiceFiltered(store) {
     const type = practiceUi.type || "all";
+    const topic = practiceUi.topic || "all";
     const kw = (practiceUi.search || "").trim().toLowerCase();
     return getBigQuestions().filter(item => {
       if (type === "extra") {
         if (!(item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id))) return false;
       } else if (type !== "all" && item.key !== type) {
+        return false;
+      }
+      if (topic === "extra") {
+        if (!(item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id))) return false;
+      } else if (topic !== "all" && (item.q.topic || "") !== topic) {
         return false;
       }
       if (!kw) return true;
@@ -9187,17 +9248,62 @@ self.onmessage = function (event) {
     });
   }
 
+  function firstPracticeItemInList(list) {
+    if (!list || !list.length) return null;
+    const extra = list.find(item => item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id));
+    return extra || list[0];
+  }
+
   function renderPracticeView() {
     const store = getPracticeData();
     if (!store.current || !getBigQuestion(store.current)) {
       const list = practiceFiltered(store);
-      if (list.length) {
-        store.current = list[0].id;
+      const first = firstPracticeItemInList(list);
+      if (first) {
+        store.current = first.id;
         savePracticeData();
       }
     }
     renderPracticeList();
     renderPracticeWork();
+  }
+
+  function applyPracticeFilterChange() {
+    const store = getPracticeData();
+    const list = practiceFiltered(store);
+    if (list.length && !list.some(item => item.id === store.current)) {
+      const first = firstPracticeItemInList(list);
+      flushPracticeSave();
+      store.current = first ? first.id : store.current;
+      practiceUi.refOpen = false;
+      savePracticeData();
+      renderPracticeView();
+    } else {
+      renderPracticeList();
+    }
+  }
+
+  function enterPracticeFromScope() {
+    const sel = $("#practiceQuickSelect");
+    const scope = sel ? sel.value : "all";
+    practiceUi.type = "all";
+    practiceUi.topic = "all";
+    practiceUi.search = "";
+    practiceUi.refOpen = false;
+    const searchEl = $("#practiceSearch");
+    if (searchEl) searchEl.value = "";
+    if (scope === "extra") practiceUi.topic = "extra";
+    else if (scope.startsWith("type:")) practiceUi.type = scope.slice(5);
+    else if (scope.startsWith("topic:")) practiceUi.topic = scope.slice(6);
+    const store = getPracticeData();
+    const list = practiceFiltered(store);
+    const first = firstPracticeItemInList(list);
+    if (first && (scope !== "all" || !getBigQuestion(store.current))) {
+      store.current = first.id;
+    }
+    flushPracticeSave();
+    savePracticeData();
+    showPractice();
   }
 
   function updatePracticeSelectionUi() {
@@ -9253,6 +9359,23 @@ self.onmessage = function (event) {
     return { extra, groups: order.map(topic => ({ topic, items: topics.get(topic) })) };
   }
 
+  function updatePracticeTopicSelect() {
+    const sel = $("#practiceTopicSelect");
+    if (!sel) return;
+    const items = getBigQuestions();
+    const topicCounts = getPracticeTopicCounts();
+    const topics = orderedPracticeTopics(topicCounts);
+    const extraCount = items.filter(item => item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id)).length;
+    const html = [
+      `<option value="all">全部板块（${items.length}）</option>`,
+      `<option value="extra">额外补充 · 你发的题（${extraCount}）</option>`,
+      ...topics.map(topic => `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}（${topicCounts.get(topic)}）</option>`)
+    ].join("");
+    const current = practiceUi.topic || "all";
+    sel.innerHTML = html;
+    sel.value = [...sel.options].some(opt => opt.value === current) ? current : "all";
+  }
+
   function renderPracticeList() {
     const store = getPracticeData();
     const list = practiceFiltered(store);
@@ -9262,6 +9385,7 @@ self.onmessage = function (event) {
     $$("#practiceTypeTabs .filter-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.practiceType === (practiceUi.type || "all"));
     });
+    updatePracticeTopicSelect();
     if (listEl) {
       if (!list.length) {
         listEl.innerHTML = '<div class="empty-state">没有符合条件的题目，换个关键词或类型试试。</div>';
@@ -9962,7 +10086,7 @@ self.onmessage = function (event) {
 
   function bindPracticeEvents() {
     const openBtn = $("#openPracticeBtn");
-    if (openBtn) openBtn.addEventListener("click", showPractice);
+    if (openBtn) openBtn.addEventListener("click", enterPracticeFromScope);
     const homeBtn = $("#practiceHomeBtn");
     if (homeBtn) homeBtn.addEventListener("click", showSetup);
 
@@ -9972,7 +10096,17 @@ self.onmessage = function (event) {
         const btn = event.target.closest("[data-practice-type]");
         if (!btn) return;
         practiceUi.type = btn.dataset.practiceType || "all";
-        renderPracticeList();
+        practiceUi.topic = "all";
+        applyPracticeFilterChange();
+      });
+    }
+
+    const topicSelect = $("#practiceTopicSelect");
+    if (topicSelect) {
+      topicSelect.addEventListener("change", () => {
+        practiceUi.topic = topicSelect.value || "all";
+        practiceUi.type = "all";
+        applyPracticeFilterChange();
       });
     }
 
@@ -10040,9 +10174,12 @@ self.onmessage = function (event) {
             flushPracticeSave();
             try { localStorage.removeItem(PRACTICE_KEY); } catch (e) { /* ignore */ }
             practice = null;
-            practiceUi = { type: "all", search: "", refOpen: false };
+            practiceUi = { type: "all", topic: "all", search: "", refOpen: false };
             const searchEl = $("#practiceSearch");
             if (searchEl) searchEl.value = "";
+            renderPracticeEntryOptions();
+            const quickSel = $("#practiceQuickSelect");
+            if (quickSel) quickSel.value = "all";
             renderPracticeView();
             practiceToast("已清空全部练习记录");
           }
