@@ -1317,7 +1317,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">82</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">90</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -1652,7 +1652,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 82 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 90 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -4898,6 +4898,166 @@ window.BANK_MCQ = [
     "explain": "无向图的边是双向的：A 的邻接表要记录 B，B 的邻接表也要记录 A；课件 add_edge 函数正是两个方向各 append 一次。",
     "point": "无向图的邻接表",
     "trap": "只加一边会变成有向边；有向图才只在起点邻接表中记录终点。"
+  },
+  {
+    "id": "m235",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef f(a, b=3, *args):\n    return a + b + len(args)\nprint(f(1, 2, 3, 4))",
+    "options": [
+      "5",
+      "10",
+      "6",
+      "报错 TypeError"
+    ],
+    "answer": 0,
+    "explain": "调用 f(1, 2, 3, 4) 时 a=1，b 被位置实参 2 覆盖（不使用默认值 3），多出的 3、4 被打包进 args=(3, 4)，len(args)=2；返回 1+2+2=5。",
+    "point": "变长参数与默认值",
+    "trap": "b 有默认值但传了位置实参时要使用实参，不能继续用 3。"
+  },
+  {
+    "id": "m236",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\nx = 10\ndef f(a=x):\n    return a\nx = 20\nprint(f())",
+    "options": [
+      "20",
+      "报错 NameError",
+      "None",
+      "10"
+    ],
+    "answer": 3,
+    "explain": "默认参数的值在函数定义时求值并保存，def 执行时 x 是 10，所以 a 的默认值是 10；之后 x=20 不会改变已经保存的默认值，输出 10。",
+    "point": "默认参数的求值时机",
+    "trap": "默认参数不是每次调用时重新计算；若写成 f(a=None) 在函数内再取 x，才会得到 20。"
+  },
+  {
+    "id": "m237",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef f():\n    pass\nprint(f() is None)",
+    "options": [
+      "False",
+      "True",
+      "报错 SyntaxError",
+      "None"
+    ],
+    "answer": 1,
+    "explain": "pass 是占位语句，不做任何操作；函数没有执行带表达式的 return，结束时会返回 None，因此 f() is None 为 True。",
+    "point": "无返回值函数",
+    "trap": "pass 不是返回 False，它只是保持函数体语法完整。"
+  },
+  {
+    "id": "m238",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef first_even(nums):\n    for x in nums:\n        if x % 2 == 0:\n            return x\n    return None\nprint(first_even([3, 5, 8, 10]))",
+    "options": [
+      "10",
+      "None",
+      "8",
+      "3"
+    ],
+    "answer": 2,
+    "explain": "循环依次检查 3、5、8：8 是第一个偶数，执行 return 8 后函数立即结束，不会继续检查后面的 10。",
+    "point": "return 提前结束函数",
+    "trap": "return 会立刻退出整个函数，不是只跳过本次循环。"
+  },
+  {
+    "id": "m239",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef f():\n    s = 0\n    for i in range(1, 5):\n        if i == 3:\n            return s\n        s += i\n    return -1\nprint(f())",
+    "options": [
+      "6",
+      "3",
+      "-1",
+      "0"
+    ],
+    "answer": 1,
+    "explain": "i=1 时 s=1，i=2 时 s=3；i=3 时满足条件，立即 return s，也就是返回 3，后面的 i=4 和循环后的 return -1 都不会执行。",
+    "point": "循环中提前 return",
+    "trap": "循环只累加了 1 和 2，不包含 3；不能把 range(1,5) 全部相加。"
+  },
+  {
+    "id": "m240",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "已知 def f(): return 1, 2, 3，执行 a, b = f() 的结果是？",
+    "options": [
+      "a=1, b=2，正常输出",
+      "a=1, b=2, c=3",
+      "a=(1, 2, 3), b=None",
+      "报错 ValueError（解包数量不匹配）"
+    ],
+    "answer": 3,
+    "explain": "return 1, 2, 3 返回一个包含 3 个元素的元组 (1, 2, 3)；左边只有两个变量 a、b 尝试序列解包，数量不一致会报 ValueError: too many values to unpack。",
+    "point": "返回元组与解包",
+    "trap": "解包左侧变量个数必须等于元组元素个数；要全部接收应写 a, b, c = f()。"
+  },
+  {
+    "id": "m241",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "Python 内置函数 help(f) 能显示函数 f 的说明，主要依据是？",
+    "options": [
+      "函数的 return 返回值",
+      "函数的文档字符串（f.__doc__）",
+      "函数的形参默认值",
+      "函数的注解类型"
+    ],
+    "answer": 1,
+    "explain": "help() 会提取函数定义时紧跟头部的文档字符串（__doc__）来生成说明；默认值和类型注解只是函数签名的一部分，不是说明文字的主要来源。",
+    "point": "文档字符串与 help()",
+    "trap": "文档字符串是字符串字面量，不是 # 注释；只有紧跟函数头部的第一个字符串才会成为 __doc__。"
+  },
+  {
+    "id": "m242",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\nprint(f(4))",
+    "options": [
+      "10",
+      "4",
+      "6",
+      "报错 RecursionError"
+    ],
+    "answer": 0,
+    "explain": "f(4)=4+f(3)=4+3+f(2)=4+3+2+f(1)=4+3+2+1+f(0)=10；n==0 时返回 0 是递归基，参数每次减 1 最终到达 0。",
+    "point": "递归求和",
+    "trap": "递归基写错或没有让 n 缩小会无限递归；n=0 时返回 0。"
+  },
+  {
+    "id": "m243",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "下列程序的输出是？\ndef modify(lst):\n    lst.append(4)\n    return lst\na = [1, 2, 3]\nb = modify(a)\nprint(a is b)",
+    "options": [
+      "False",
+      "None",
+      "True",
+      "报错 TypeError"
+    ],
+    "answer": 2,
+    "explain": "形参 lst 与实参 a 指向同一个列表对象，append(4) 原地修改它，return lst 返回的仍是这个对象；b 与 a 引用同一对象，所以 a is b 为 True。",
+    "point": "可变对象返回值与对象身份",
+    "trap": "append 修改的是原对象，函数返回原列表引用；a == b 也是 True，a is b 也为 True。"
+  },
+  {
+    "id": "m244",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "下列程序的输出是？\ndef f():\n    '计算平方'\n    return 1\nprint(f.__doc__)",
+    "options": [
+      "None",
+      "1",
+      "报错 AttributeError",
+      "计算平方"
+    ],
+    "answer": 3,
+    "explain": "函数体第一句是字符串 '计算平方'，它成为函数的文档字符串；f.__doc__ 返回该字符串，输出 计算平方。",
+    "point": "获取文档字符串",
+    "trap": "__doc__ 是双下划线属性，返回字符串；不要与函数返回值混为一谈。"
   }
 ];
 
@@ -5391,6 +5551,226 @@ window.BANK_SHORT = [
       }
     ],
     "explain": "global 的作用是声明函数内对名字的赋值指向全局变量，而不是读取全局变量的必要条件。"
+  },
+  {
+    "id": "s30",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "什么是函数注解？参数注解和返回值注解分别写在什么位置？注解会强制检查实参类型吗？",
+    "ref": "函数注解是定义函数时为形参和返回值增加的类型标注，用来提高可读性、方便 IDE 提示，不会改变函数的执行语义。\n参数注解写在形参名后面，形式为“形参: 表达式”；返回值注解写在参数列表右括号之后，形式为“-> 表达式”，最后加冒号。例如：def f(x: int) -> str:。\nPython 解释器不会强制检查实参或返回值类型，注解只是类型提示/期望，调用时传入其他类型也不会仅因注解报错；如果运算本身不支持才报错。",
+    "rubric": [
+      {
+        "text": "说明函数注解的概念与作用",
+        "points": 1
+      },
+      {
+        "text": "参数注解写在形参名后用冒号",
+        "points": 1
+      },
+      {
+        "text": "返回值注解写在右括号后用 ->",
+        "points": 1
+      },
+      {
+        "text": "说明不会强制检查类型、不改变函数语义",
+        "points": 2
+      }
+    ],
+    "explain": "函数注解只是提示性信息，不会自动转换类型；真正报错来自函数体内的运算本身。"
+  },
+  {
+    "id": "s31",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "什么是函数的文档字符串？它应写在函数的什么位置？如何获取它？",
+    "ref": "文档字符串是定义函数时紧跟函数头部的第一个字符串（通常用三引号多行字符串），用来说明函数的功能、参数和返回值等。\n它必须位于函数体的第一条语句；可通过“函数名.__doc__”获取，help() 也会显示它。若函数体第一条语句不是字符串，则函数没有文档字符串，__doc__ 为 None。",
+    "rubric": [
+      {
+        "text": "说明文档字符串的作用/含义",
+        "points": 2
+      },
+      {
+        "text": "位置为函数体第一条语句（紧跟函数头部）",
+        "points": 2
+      },
+      {
+        "text": "获取方式：函数名.__doc__ 或 help()",
+        "points": 1
+      }
+    ],
+    "explain": "文档字符串不是 # 注释，而是字符串字面量；位置不对不会被当作 __doc__。"
+  },
+  {
+    "id": "s32",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "什么是高阶函数？请结合 Python 说明“函数是对象”的表现，并写出 map、filter、sorted、reduce 各接收什么参数及作用。",
+    "ref": "高阶函数是可以接收函数作为参数，或把函数作为返回值的函数。\nPython 中函数是对象：可以赋值给变量，存入列表/字典，作为参数传给其他函数，也可以作为返回值返回。\nmap(function, iterable)：把 function 依次作用于每个元素，返回 map 迭代器；\nfilter(function, iterable)：保留 function 返回 True 的元素，返回 filter 迭代器；\nsorted(iterable, key=function, reverse=...)：按 key 指定的函数结果排序并返回新列表；\nreduce(function, iterable)：来自 functools，把二元 function 累积应用于元素并返回单个结果。",
+    "rubric": [
+      {
+        "text": "高阶函数的定义（接收函数或返回函数）",
+        "points": 1
+      },
+      {
+        "text": "函数作为对象的表现（赋值/容器/传参/返回）",
+        "points": 1
+      },
+      {
+        "text": "正确说明 map 与 filter 的作用和返回值",
+        "points": 1
+      },
+      {
+        "text": "正确说明 sorted 的 key 作用",
+        "points": 1
+      },
+      {
+        "text": "正确说明 reduce 需要 functools 且做累积",
+        "points": 1
+      }
+    ],
+    "explain": "map/filter 返回迭代器，输出前常用 list() 转换；reduce 在 functools 模块中，需要 from functools import reduce。"
+  },
+  {
+    "id": "s33",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "函数返回可变对象（如列表、字典）时要注意什么？请区分“原地修改”和“重新绑定/创建新对象”，并说明如何避免意外修改外部数据。",
+    "ref": "列表、字典等可变对象按引用传递和返回。函数内用 append、extend、d[k]=v、sort 等方式原地修改参数时，外部实参指向同一对象，也会被修改；而写成 lst = lst + [x]、d = {} 等只是让局部变量指向新对象，不会改变外部原对象，但会改变返回值。\n若不想修改外部数据，可在调用前传入副本（列表 original.copy()、original[:]、list(original)，字典 dict(original)），或在函数内先复制再修改并返回新对象。返回可变对象时，要明确调用方拿到的是原对象还是新对象，避免无意共享导致数据被改。",
+    "rubric": [
+      {
+        "text": "说明可变对象按引用传递/共享",
+        "points": 1
+      },
+      {
+        "text": "原地修改会改变外部实参对象",
+        "points": 1
+      },
+      {
+        "text": "重新绑定/创建新对象不改变外部变量",
+        "points": 1
+      },
+      {
+        "text": "传递副本或函数内复制再修改",
+        "points": 1
+      },
+      {
+        "text": "返回可变对象要注意返回的是同一对象还是新对象",
+        "points": 1
+      }
+    ],
+    "explain": "参数传递传递的是对象引用；区分“修改对象内容”和“给局部变量重新赋值”是判断结果的关键。"
+  },
+  {
+    "id": "s34",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "写出递归函数的三个要素，并说明递归与迭代各自的特点和适用注意事项。",
+    "ref": "递归三要素：\n① 递归基（基本情形/终止条件）：在什么条件下不再递归，而直接返回值或执行简单操作；\n② 递归条件：在什么条件下调用自身；\n③ 递归终止/规模递减：每次递归调用都让问题规模向递归基靠近，保证最终停止。\n递归写法简洁、可读性好，适合具有自相似结构的问题（阶乘、斐波那契、汉诺塔等），但每次调用占用栈空间，层数过深可能栈溢出、开销较大；迭代用循环实现，通常性能更好、占用内存更少，但某些问题写起来较繁琐。使用递归必须确保有终止条件且规模不断减小，避免无限递归；两者都需要正确的终止/循环条件。",
+    "rubric": [
+      {
+        "text": "递归基（基本情形）",
+        "points": 1
+      },
+      {
+        "text": "递归条件（调用自身）",
+        "points": 1
+      },
+      {
+        "text": "规模递减/保证递归终止",
+        "points": 1
+      },
+      {
+        "text": "递归的优缺点（可读性、栈空间/溢出等）",
+        "points": 1
+      },
+      {
+        "text": "迭代的特点及与递归的比较",
+        "points": 1
+      }
+    ],
+    "explain": "递归不是一定更快；它消耗调用栈，必须满足规模向递归基缩小。"
+  },
+  {
+    "id": "s35",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "说明 Python 查找变量名的作用域顺序（含嵌套函数），并说明 globals()、locals()、nonlocal 的作用。",
+    "ref": "在函数中引用变量时，Python 按“局部命名空间 → 全局命名空间 → 内置命名空间”的顺序查找；在嵌套函数中还涉及外层函数的非局部作用域（可通过 nonlocal 声明）。\nglobals() 返回全局命名空间的字典；locals() 返回当前局部命名空间的字典（命名空间可看作名称到对象的映射）。\n nonlocal 用于嵌套函数的内部函数，声明某个变量来自外层函数的局部变量，从而可以在内层修改外层局部变量的值；它不能用于声明模块级全局变量，模块级全局变量应使用 global。",
+    "rubric": [
+      {
+        "text": "查找顺序：局部 → 全局 → 内置",
+        "points": 2
+      },
+      {
+        "text": "嵌套函数的外部局部/非局部作用域",
+        "points": 1
+      },
+      {
+        "text": "globals() 返回全局命名空间字典",
+        "points": 1
+      },
+      {
+        "text": "locals() 返回当前局部命名空间字典，nonlocal 指向外层局部变量",
+        "points": 1
+      }
+    ],
+    "explain": "global 对应模块级全局变量，nonlocal 对应嵌套函数外层函数的局部变量；两者都写在函数内部。"
+  },
+  {
+    "id": "s36",
+    "topic": "函数与模块",
+    "diff": 2,
+    "q": "阅读下列程序，写出输出结果，并说明每个实参传给了哪个形参：\ndef show(a, b=2, *args, c=3, **kwargs):\n    return a, b, args, c, kwargs\nprint(show(1, 4, 5, 6, c=7, d=8))",
+    "ref": "输出：\n(1, 4, (5, 6), 7, {'d': 8})\n\n说明：\na=1（第一个位置实参）；\nb=4（第二个位置实参覆盖了默认值 2）；\nargs 收集多余的位置实参 5、6，得到元组 (5, 6)；\nc=7 是仅限关键字参数（位于 *args 之后），通过关键字传入；\nkwargs 收集其余关键字参数 d=8，得到字典 {'d': 8}。",
+    "rubric": [
+      {
+        "text": "输出结果完全正确",
+        "points": 2
+      },
+      {
+        "text": "说明 a=1、b=4 且 4 覆盖默认值 2",
+        "points": 1
+      },
+      {
+        "text": "说明 args 收集 5、6 为元组",
+        "points": 1
+      },
+      {
+        "text": "说明 c 为仅限关键字参数、kwargs 收集 d=8 为字典",
+        "points": 1
+      }
+    ],
+    "explain": "*args 后面的 c 只能按关键字传递；**kwargs 只接收未被其他形参匹配的关键字参数。"
+  },
+  {
+    "id": "s37",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "说明函数参数列表中 `/`、`*` 以及调用时实参前 `*`、`**` 的含义，并各举一个简短例子。",
+    "ref": "函数定义中：\n“/” 前面的形参是仅限位置参数，只能按位置传递，不能用关键字传递；\n单独的“*” 表示其后的形参是仅限关键字参数，必须用“参数名=值”的方式传递。\n函数调用中：\n实参前的“*” 用于把列表/元组解包成多个位置参数；\n实参前的“**” 用于把字典解包成多个关键字参数（字典的键要与形参名对应）。\n例如：def f(a, /, *, b=2): return a + b；调用 f(1, b=3) 正确，f(a=1, b=3) 报错；\nargs = [1, 2] 时 f2(*args) 等价于 f2(1, 2)；kw = {'b': 3} 时 f(1, **kw) 等价于 f(1, b=3)。",
+    "rubric": [
+      {
+        "text": "正确说明 / 仅限位置参数的作用",
+        "points": 1
+      },
+      {
+        "text": "正确说明单独的 * 仅限关键字参数的作用",
+        "points": 1
+      },
+      {
+        "text": "正确说明调用时 * 解包列表/元组为位置实参",
+        "points": 1
+      },
+      {
+        "text": "正确说明调用时 ** 解包字典为关键字实参",
+        "points": 1
+      },
+      {
+        "text": "例子正确",
+        "points": 1
+      }
+    ],
+    "explain": "定义处的 /、* 是参数种类声明；调用处的 *、** 是实参解包，两者位置和含义都不同。"
   }
 ];
 
