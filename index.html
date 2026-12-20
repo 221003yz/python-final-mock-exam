@@ -1305,7 +1305,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">81</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">82</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -1497,12 +1497,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="tiny muted">先别写代码：说出输入输出和关键步骤，再把打乱的步骤排成正确顺序。进度和笔记自动保存在本机。</p>
             </div>
             <div class="thought-progress">
-              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">40</b></span>
+              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">41</b></span>
               <button type="button" class="btn btn-ghost btn-sm" id="thoughtResetBtn">清空练习记录</button>
             </div>
           </div>
           <div class="thought-filters" id="thoughtFilters">
-            <button type="button" class="filter-btn active" data-thought-filter="new">新增 14 题</button>
+            <button type="button" class="filter-btn active" data-thought-filter="new">新增 15 题</button>
             <button type="button" class="filter-btn" data-thought-filter="all">全部编程题</button>
             <button type="button" class="filter-btn" data-thought-filter="func">函数与模块</button>
             <button type="button" class="filter-btn" data-thought-filter="data">组合数据类型</button>
@@ -1636,7 +1636,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 81 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 82 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -7378,6 +7378,51 @@ window.BANK_CODE = [
     ],
     "explain": "每名新兵只会淘汰当前队伍中能力值严格小于他的人，而且队伍里能力值从底到顶保持非递增，所以只需从栈顶不断弹出，直到栈顶能力值不小于新兵，再压入新兵。最后栈中的编号天然按从小到大排列（编号按入栈顺序递增，弹出只发生在栈顶）。",
     "trap": "条件写成 <= 会把能力值相等的士兵也淘汰；用 if 只弹一次可能仍有更弱的士兵留在队伍里，应该用 while；不要按能力值排序输出，题目要求按编号从小到大。"
+  },
+  {
+    "id": "p47",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "选课成绩记录统计",
+    "requirement": "某高校教务系统导出了若干条学生选课成绩记录，每条记录占一行，格式为：学号,课程名,成绩（字段之间用英文逗号分隔）。请编写程序完成以下任务：\n1. 定义函数 parse_record(line)，接收一行字符串，去除首尾空白后按逗号拆分为三个部分，将成绩转换为浮点数，返回包含（学号，课程名，成绩）的元组。\n2. 使用循环不断调用 input() 读取记录，直到用户输入空行（去除首尾空白后长度为 0）为止。\n3. 利用字典分别累计每门课程的总成绩和选课人数。\n4. 利用集合或字典键获取所有不重复的课程名，并按字母升序排列。\n5. 对排序后的每门课程，计算平均分（总成绩除以人数），保留两位小数，按格式输出：课程名:选课人数X人,平均分Y.YY。\n6. 若未输入任何有效记录，则输出 No records.\n注意：不得导入除 math 和 random 以外的任何模块；不得使用文件读写操作。",
+    "ref": "def parse_record(line):\n    student_id, course, score = line.strip().split(\",\")\n    return student_id, course, float(score)\n\ntotals = {}\ncounts = {}\n\nwhile True:\n    try:\n        line = input().strip()\n    except EOFError:\n        break\n    if len(line) == 0:\n        break\n    student_id, course, score = parse_record(line)\n    totals[course] = totals.get(course, 0.0) + score\n    counts[course] = counts.get(course, 0) + 1\n\nif not counts:\n    print(\"No records.\")\nelse:\n    for course in sorted(counts):\n        average = totals[course] / counts[course]\n        print(f\"{course}:选课人数{counts[course]}人,平均分{average:.2f}\")",
+    "steps": [
+      "定义函数 parse_record(line)：用 line.strip() 去掉首尾空白，按逗号 split(\",\") 拆成学号、课程名、成绩三部分，成绩用 float() 转成浮点数，返回 (学号, 课程名, 成绩) 元组。",
+      "创建两个空字典：totals 用来累计每门课程的总成绩，counts 用来累计每门课程的选课人数。",
+      "用 while True 循环读取 input().strip()；若去除首尾空白后长度为 0（空行）就 break（也可捕获 EOFError 结束）。",
+      "对每条有效记录调用 parse_record(line) 并解包，累加 total[course] = totals.get(course, 0.0) + score，counts[course] = counts.get(course, 0) + 1。",
+      "循环结束后判断 counts 是否为空：为空就输出 No records.",
+      "否则用 sorted(counts) 取得按字母升序排列的课程名，逐门计算平均分 total/count，并用 f-string 保留两位小数，按“课程名:选课人数X人,平均分Y.YY”输出。"
+    ],
+    "rubric": [
+      {
+        "text": "parse_record 正确去空白、拆分、转换 float 并返回元组",
+        "points": 3
+      },
+      {
+        "text": "循环读取记录并在空行/EOF 时结束",
+        "points": 2
+      },
+      {
+        "text": "用字典分别累计每门课程总成绩和人数",
+        "points": 2
+      },
+      {
+        "text": "利用集合或字典键按字母升序排列课程名",
+        "points": 1
+      },
+      {
+        "text": "平均分保留两位小数且输出格式正确",
+        "points": 1
+      },
+      {
+        "text": "无记录时输出 No records.",
+        "points": 1
+      }
+    ],
+    "explain": "用 totals 和 counts 两个字典分别保存每门课的总分与人数；dict.get(course, 0) 可以处理课程第一次出现的情况。sorted(counts) 遍历字典的键（课程名）并按字母升序排序；平均分用 .2f 保留两位小数。空行判断一定要在 strip() 之后做，避免只含空格的行被当成记录。",
+    "trap": "不得导入 math/random 以外的模块，也不能读写文件；空行判断要写成 len(line) == 0 或 not line；无记录要输出带句点的 No records.；别忘了把成绩转成 float。"
   }
 ];
 
@@ -7737,7 +7782,7 @@ self.onmessage = function (event) {
   const THOUGHT_KEY = "py_mock_thought_v1";
   const GUIDE_CHECK_KEY = "py_mock_guide_v1";
   const PRACTICE_KEY = "py_mock_practice_v1";
-  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46"];
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47"];
 
   const SECTIONS = [
     { key: "mcq", name: "单项选择题", short: "单选", roman: "一", points: 2, count: 15, total: 30, mode: "自动判分" },
@@ -7803,7 +7848,8 @@ self.onmessage = function (event) {
     p43: "25 C",
     p44: ["阿丽娅·买买提阿布拉", "18", "武汉"].join(String.fromCharCode(10)),
     p45: ["3.05", "2.0", "4.6"].join(String.fromCharCode(10)),
-    p46: ["4", "114514", "1919", "5655", "1551"].join(String.fromCharCode(10))
+    p46: ["4", "114514", "1919", "5655", "1551"].join(String.fromCharCode(10)),
+    p47: ["S001,Math,85.5", "S002,English,90.0", "S003,Math,78.0", "S004,Physics,88.0", "S005,English,82.5"].join(String.fromCharCode(10))
   };
 
   const bankMap = {
