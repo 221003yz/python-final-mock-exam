@@ -1153,6 +1153,78 @@ h1, h2, h3, h4, p { margin-top: 0; }
   .practice-editor .code-highlight, .practice-editor .answer-textarea.code-area { min-height: 220px; }
 }
 
+/* ---------- 选择题专练 ---------- */
+.quiz-entry { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.quiz-entry-copy { min-width: 0; }
+.quiz-entry h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.quiz-entry p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 760px; }
+.quiz-entry p b { color: var(--ink); }
+.quiz-entry-action { flex: 0 0 280px; display: grid; gap: 8px; }
+.quiz-entry-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quiz-entry-field { display: grid; gap: 4px; min-width: 0; }
+.quiz-entry-field label { font-size: 11px; font-weight: 750; color: var(--muted); letter-spacing: 0.02em; }
+.quiz-entry-action .btn { width: 100%; }
+.quiz-header .result-header-inner { max-width: 1000px; }
+#quizSaveHint { color: #b9c5df; max-width: 240px; }
+.quiz-main { max-width: 1000px; margin: 0 auto; padding: 18px 24px 70px; display: grid; gap: 14px; }
+.quiz-toolbar { padding: 14px 16px; }
+.quiz-toolbar-row { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.quiz-toolbar-field { display: grid; gap: 4px; min-width: 130px; }
+.quiz-toolbar-field label { font-size: 11px; font-weight: 750; color: var(--muted); }
+.quiz-toolbar-field .practice-quick-select { min-width: 150px; }
+.quiz-toolbar-row .btn { margin-left: auto; }
+.quiz-toolbar-stats { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+.quiz-toolbar-stats b { color: var(--primary-dark); font-size: 14px; }
+.quiz-card { padding: 18px 20px; }
+.quiz-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.quiz-counter { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.quiz-counter b { color: var(--primary-dark); font-size: 16px; }
+.quiz-progress-line { height: 5px; border-radius: 99px; background: #e7ebf2; overflow: hidden; margin: 11px 0 14px; }
+.quiz-progress-line i { display: block; height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.2s ease; }
+.quiz-question { font-size: 15px; line-height: 1.8; font-weight: 650; color: var(--ink); margin-bottom: 14px; word-break: break-word; white-space: pre-wrap; }
+.quiz-options { gap: 8px; }
+.quiz-option.answered { cursor: default; }
+.quiz-option.correct { border-color: #9fd7c4; background: var(--green-soft); box-shadow: none; }
+.quiz-option.correct:hover { border-color: #9fd7c4; background: var(--green-soft); }
+.quiz-option.correct .option-letter { background: var(--green); color: #fff; }
+.quiz-option.wrong { border-color: #eab7af; background: var(--red-soft); box-shadow: none; }
+.quiz-option.wrong:hover { border-color: #eab7af; background: var(--red-soft); }
+.quiz-option.wrong .option-letter { background: var(--red); color: #fff; }
+.quiz-option .option-text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+.quiz-feedback { margin-top: 14px; padding: 10px 13px; border-radius: 9px; font-size: 13px; line-height: 1.65; }
+.quiz-feedback.good { background: var(--green-soft); border: 1px solid #b9e2d4; color: #0b5f49; }
+.quiz-feedback.bad { background: var(--red-soft); border: 1px solid #f0c9c3; color: var(--red); }
+.quiz-feedback b { font-size: 14px; margin-right: 6px; }
+.quiz-explain { margin-top: 11px; }
+.quiz-summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-top: 14px; padding: 11px 13px; border: 1px solid #b9e2d4; background: var(--green-soft); border-radius: 10px; }
+.quiz-summary b { color: #0b5f49; font-size: 13.5px; }
+.quiz-sheet { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; padding-top: 13px; border-top: 1px dashed var(--line); }
+.quiz-sheet-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 12px; font-weight: 700; padding: 0; font-variant-numeric: tabular-nums; }
+.quiz-sheet-btn:hover { border-color: #b9c8f2; }
+.quiz-sheet-btn.current { border-color: var(--primary); color: var(--primary-dark); box-shadow: 0 0 0 2px rgba(31,94,255,0.12); }
+.quiz-sheet-btn.correct { background: var(--green-soft); border-color: #b9e2d4; color: var(--green); }
+.quiz-sheet-btn.wrong { background: var(--red-soft); border-color: #f0c9c3; color: var(--red); }
+.quiz-sheet-btn.correct.current { box-shadow: 0 0 0 2px rgba(15,123,95,0.18); }
+.quiz-sheet-btn.wrong.current { box-shadow: 0 0 0 2px rgba(180,35,24,0.15); }
+.quiz-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.quiz-nav-spacer { flex: 1; }
+.quiz-card > .empty-state { padding: 42px 20px; }
+@media (max-width: 860px) {
+  .quiz-entry { flex-direction: column; align-items: flex-start; }
+  .quiz-entry-action { width: 100%; flex: none; }
+  .quiz-main { padding: 14px 16px 55px; }
+  .quiz-header .result-header-inner { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .quiz-toolbar-row .btn { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .quiz-card { padding: 14px; }
+  .quiz-question { font-size: 14px; }
+  .quiz-toolbar-field { flex: 1 1 130px; }
+  .quiz-toolbar-field .practice-quick-select { min-width: 0; }
+  .quiz-toolbar-row .btn { width: 100%; }
+  .quiz-nav .btn { flex: 1 1 auto; }
+}
+
 </style>
 </head>
 <body>
@@ -1308,6 +1380,48 @@ h1, h2, h3, h4, p { margin-top: 0; }
         </div>
         <div class="recent-history" id="recentHistory"><span class="tiny muted">只记录已交卷的考试。</span></div>
         <div class="tiny muted" style="margin-top:6px">记录保存在当前浏览器；换文件、换浏览器或清除网站数据后不会合并。</div>
+      </section>
+
+      <!-- 选择题专练入口 -->
+      <section class="panel panel-pad quiz-entry" id="quizEntry">
+        <div class="quiz-entry-copy">
+          <div class="eyebrow">MCQ DRILL · INSTANT EXPLANATION</div>
+          <h2>选择题专练 · 按板块刷题</h2>
+          <p>从 <b id="quizEntryCount">210</b> 道单选题中按<b>知识板块</b>、<b>难度</b>和<b>题量</b>抽题；每选一题立即判断对错并显示解析、考点与易错提醒，进度自动保存，做错自动归集到错题本。</p>
+          <div class="practice-entry-chips">
+            <span class="chip blue"><b id="quizEntryChipCount">210</b> 道单选</span>
+            <span class="chip green">即时解析</span>
+            <span class="chip amber">错题自动收藏</span>
+            <span class="chip">进度自动保存</span>
+          </div>
+        </div>
+        <div class="quiz-entry-action">
+          <div class="quiz-entry-field">
+            <label for="quizTopicSelect">知识板块</label>
+            <select id="quizTopicSelect" class="practice-quick-select"></select>
+          </div>
+          <div class="quiz-entry-row">
+            <div class="quiz-entry-field">
+              <label for="quizDiffSelect">难度</label>
+              <select id="quizDiffSelect" class="practice-quick-select">
+                <option value="all">全部难度</option>
+                <option value="1">基础</option>
+                <option value="2">进阶</option>
+                <option value="3">挑战</option>
+              </select>
+            </div>
+            <div class="quiz-entry-field">
+              <label for="quizCountSelect">题量</label>
+              <select id="quizCountSelect" class="practice-quick-select">
+                <option value="10">10 题</option>
+                <option value="20">20 题</option>
+                <option value="30">30 题</option>
+                <option value="50">50 题</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" id="openQuizBtn">开始 / 继续选择题专练</button>
+        </div>
       </section>
 
       <!-- 大题练习入口 -->
@@ -1681,6 +1795,56 @@ h1, h2, h3, h4, p { margin-top: 0; }
         <p class="practice-safety-note">导出仅在本机生成 UTF-8 的 .py 文本：不上传、不自动执行；文件名和注释会过滤非法/控制字符，代码含 os、subprocess、eval 等会先弹窗确认。</p>
       </aside>
       <section class="panel practice-work" id="practiceWork"></section>
+    </main>
+  </section>
+
+  <!-- ================= 选择题专练页 ================= -->
+  <section id="quizView" class="quiz-view hidden">
+    <header class="result-header quiz-header">
+      <div class="result-header-inner">
+        <div class="brand">
+          <div class="brand-mark">Py</div>
+          <div>
+            <div class="brand-title">选择题专练</div>
+            <div class="brand-sub">按板块刷题 · 即时解析 · 自动保存</div>
+          </div>
+        </div>
+        <div class="practice-header-actions">
+          <span class="tiny muted" id="quizSaveHint">进度自动保存在本机</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="quizHomeBtn">返回首页</button>
+        </div>
+      </div>
+    </header>
+    <main class="quiz-main">
+      <section class="panel quiz-toolbar">
+        <div class="quiz-toolbar-row">
+          <div class="quiz-toolbar-field">
+            <label for="quizViewTopic">知识板块</label>
+            <select id="quizViewTopic" class="practice-quick-select"></select>
+          </div>
+          <div class="quiz-toolbar-field">
+            <label for="quizViewDiff">难度</label>
+            <select id="quizViewDiff" class="practice-quick-select">
+              <option value="all">全部难度</option>
+              <option value="1">基础</option>
+              <option value="2">进阶</option>
+              <option value="3">挑战</option>
+            </select>
+          </div>
+          <div class="quiz-toolbar-field">
+            <label for="quizViewCount">题量</label>
+            <select id="quizViewCount" class="practice-quick-select">
+              <option value="10">10 题</option>
+              <option value="20">20 题</option>
+              <option value="30">30 题</option>
+              <option value="50">50 题</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="quizStartBtn">重新抽题</button>
+        </div>
+        <div class="quiz-toolbar-stats" id="quizToolbarStats"></div>
+      </section>
+      <section class="panel quiz-card" id="quizCard"></section>
     </main>
   </section>
 </div>
@@ -8183,6 +8347,7 @@ self.onmessage = function (event) {
   const THOUGHT_KEY = "py_mock_thought_v1";
   const GUIDE_CHECK_KEY = "py_mock_guide_v1";
   const PRACTICE_KEY = "py_mock_practice_v1";
+  const QUIZ_KEY = "py_mock_mcq_quiz_v1";
   const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47"];
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
   const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
@@ -8281,6 +8446,7 @@ self.onmessage = function (event) {
   let practiceSaveTimer = null;
   let practiceToastTimer = null;
   let practiceEditorObserver = null;
+  let mcqQuiz = null;
 
   /* ============================================================
      工具函数
@@ -9424,7 +9590,7 @@ self.onmessage = function (event) {
      页面切换
      ============================================================ */
   function showView(name) {
-    ["setup", "exam", "result", "practice"].forEach(key => {
+    ["setup", "exam", "result", "practice", "quiz"].forEach(key => {
       const el = document.getElementById(`${key}View`);
       if (el) el.classList.toggle("hidden", key !== name);
     });
@@ -9441,6 +9607,7 @@ self.onmessage = function (event) {
     renderGuideChecklist();
     renderThoughtPanel();
     renderPracticeEntryOptions();
+    renderQuizEntryOptions();
   }
 
   function showExam() {
@@ -10600,6 +10767,371 @@ self.onmessage = function (event) {
         if (event.target.closest("#practiceNextBtn")) {
           gotoPracticeOffset(1);
         }
+      });
+    }
+  }
+
+  /* ============================================================
+     选择题专练
+     ============================================================ */
+  function populateQuizTopicSelect(sel, value) {
+    if (!sel) return;
+    const items = window.BANK_MCQ || [];
+    const counts = new Map();
+    items.forEach(q => {
+      const topic = q.topic || "其他";
+      counts.set(topic, (counts.get(topic) || 0) + 1);
+    });
+    const topics = [
+      ...PRACTICE_TOPIC_ORDER.filter(topic => counts.has(topic)),
+      ...[...counts.keys()].filter(topic => !PRACTICE_TOPIC_ORDER.includes(topic))
+    ];
+    const html = [
+      `<option value="all">全部板块（${items.length}）</option>`,
+      ...topics.map(topic => `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}（${counts.get(topic)}）</option>`)
+    ].join("");
+    sel.innerHTML = html;
+    const current = value || "all";
+    sel.value = [...sel.options].some(option => option.value === current) ? current : "all";
+  }
+
+  function renderQuizEntryOptions() {
+    const bank = window.BANK_MCQ || [];
+    const countSpan = $("#quizEntryCount");
+    const chipCount = $("#quizEntryChipCount");
+    if (countSpan) countSpan.textContent = bank.length;
+    if (chipCount) chipCount.textContent = bank.length;
+    const saved = getMcqQuiz();
+    const entrySel = $("#quizTopicSelect");
+    const prev = entrySel && entrySel.value ? entrySel.value : (saved.topic || "all");
+    populateQuizTopicSelect(entrySel, prev);
+    populateQuizTopicSelect($("#quizViewTopic"), saved.topic || "all");
+    const diffVal = String(saved.diff === undefined ? "all" : saved.diff);
+    const countVal = String(saved.count || 10);
+    ["#quizDiffSelect", "#quizViewDiff"].forEach(sel => {
+      const el = $(sel);
+      if (el) el.value = [...el.options].some(opt => opt.value === diffVal) ? diffVal : "all";
+    });
+    ["#quizCountSelect", "#quizViewCount"].forEach(sel => {
+      const el = $(sel);
+      if (el) el.value = [...el.options].some(opt => opt.value === countVal) ? countVal : "10";
+    });
+  }
+
+  function getMcqQuiz() {
+    if (mcqQuiz) return mcqQuiz;
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(QUIZ_KEY) || "null") || {};
+    } catch (e) {
+      saved = {};
+    }
+    const valid = new Set((window.BANK_MCQ || []).map(q => q.id));
+    const ids = Array.isArray(saved.questionIds) ? saved.questionIds.filter(id => valid.has(id)) : [];
+    let current = Number.isInteger(saved.current) ? saved.current : 0;
+    if (current < 0 || current >= Math.max(1, ids.length)) current = 0;
+    mcqQuiz = {
+      topic: typeof saved.topic === "string" ? saved.topic : "all",
+      diff: saved.diff === undefined ? "all" : String(saved.diff),
+      count: Number(saved.count) > 0 ? Number(saved.count) : 10,
+      questionIds: ids,
+      answers: saved.answers && typeof saved.answers === "object" && !Array.isArray(saved.answers) ? saved.answers : {},
+      current
+    };
+    return mcqQuiz;
+  }
+
+  function saveMcqQuiz() {
+    if (!mcqQuiz) return;
+    try {
+      localStorage.setItem(QUIZ_KEY, JSON.stringify(mcqQuiz));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function quizQuestion(id) {
+    return (window.BANK_MCQ || []).find(q => q.id === id) || null;
+  }
+
+  function syncQuizSelectors(quiz) {
+    populateQuizTopicSelect($("#quizTopicSelect"), quiz.topic || "all");
+    populateQuizTopicSelect($("#quizViewTopic"), quiz.topic || "all");
+    const diffVal = String(quiz.diff === undefined ? "all" : quiz.diff);
+    ["#quizDiffSelect", "#quizViewDiff"].forEach(sel => {
+      const el = $(sel);
+      if (el) el.value = [...el.options].some(opt => opt.value === diffVal) ? diffVal : "all";
+    });
+    const countVal = String(quiz.count || 10);
+    ["#quizCountSelect", "#quizViewCount"].forEach(sel => {
+      const el = $(sel);
+      if (el) el.value = [...el.options].some(opt => opt.value === countVal) ? countVal : "10";
+    });
+  }
+
+  function readQuizScope(topicId, diffId, countId) {
+    const topicEl = document.getElementById(topicId);
+    const diffEl = document.getElementById(diffId);
+    const countEl = document.getElementById(countId);
+    return {
+      topic: topicEl ? (topicEl.value || "all") : "all",
+      diff: diffEl ? (diffEl.value || "all") : "all",
+      count: countEl ? (Number(countEl.value) || 10) : 10
+    };
+  }
+
+  function startMcqQuiz(scope) {
+    const topic = scope.topic || "all";
+    const diff = String(scope.diff || "all");
+    const count = Math.max(1, Number(scope.count) || 10);
+    const pool = (window.BANK_MCQ || []).filter(q =>
+      (topic === "all" || q.topic === topic) &&
+      (diff === "all" || String(q.diff) === diff)
+    );
+    if (!pool.length) {
+      openModal({
+        title: "没有符合条件的题目",
+        body: "当前知识板块和难度组合下暂无单选题，请调整筛选后再试。",
+        confirmText: "知道了",
+        hideCancel: true,
+        onConfirm: null
+      });
+      return;
+    }
+    const picked = shuffle(pool).slice(0, Math.min(count, pool.length));
+    mcqQuiz = {
+      topic,
+      diff,
+      count,
+      questionIds: picked.map(q => q.id),
+      answers: {},
+      current: 0
+    };
+    saveMcqQuiz();
+    syncQuizSelectors(mcqQuiz);
+    showQuizView();
+  }
+
+  function openQuizFromEntry() {
+    const scope = readQuizScope("quizTopicSelect", "quizDiffSelect", "quizCountSelect");
+    const saved = getMcqQuiz();
+    if (saved.questionIds.length &&
+      saved.topic === scope.topic &&
+      String(saved.diff) === String(scope.diff) &&
+      Number(saved.count) === Number(scope.count)) {
+      showQuizView();
+      return;
+    }
+    startMcqQuiz(scope);
+  }
+
+  function quizStats(quiz) {
+    let answered = 0;
+    let correct = 0;
+    quiz.questionIds.forEach(id => {
+      const q = quizQuestion(id);
+      if (!q) return;
+      const ans = quiz.answers[id];
+      if (ans === undefined) return;
+      answered += 1;
+      if (ans === q.answer) correct += 1;
+    });
+    return {
+      total: quiz.questionIds.length,
+      answered,
+      correct,
+      wrong: answered - correct,
+      accuracy: answered ? Math.round((correct / answered) * 100) : null,
+      completed: quiz.questionIds.length > 0 && answered === quiz.questionIds.length
+    };
+  }
+
+  function quizOptionHtml(q, index, answered, selected) {
+    const classes = ["option", "quiz-option"];
+    if (answered) classes.push("answered");
+    if (answered && index === q.answer) classes.push("correct");
+    if (answered && index === selected && index !== q.answer) classes.push("wrong");
+    if (answered && index === selected) classes.push("selected");
+    const tags = [];
+    if (answered && index === selected) {
+      tags.push(index === q.answer
+        ? '<span class="chip green" style="margin-left:6px">你的选择 · 正确</span>'
+        : '<span class="chip blue" style="margin-left:6px">你的选择</span>');
+    }
+    if (answered && index === q.answer && index !== selected) {
+      tags.push('<span class="chip green" style="margin-left:6px">正确答案</span>');
+    }
+    return `<div class="${classes.join(" ")}" data-quiz-option="${index}" ${answered ? "" : 'role="button" tabindex="0"'}>
+      <span class="option-letter">${letter(index)}</span>
+      <span class="option-text">${escapeHtml(q.options[index])}${tags.join("")}</span>
+    </div>`;
+  }
+
+  function renderQuizView() {
+    const quiz = getMcqQuiz();
+    const statsEl = $("#quizToolbarStats");
+    const card = $("#quizCard");
+    if (!card) return;
+    if (!quiz.questionIds.length) {
+      if (statsEl) statsEl.innerHTML = '<span class="quiz-stat">还没有开始专练</span>';
+      card.innerHTML = '<div class="empty-state">还没有进行中的选择题专练。请选择知识板块、难度和题量后点击“重新抽题”开始。</div>';
+      return;
+    }
+    const total = quiz.questionIds.length;
+    if (quiz.current < 0 || quiz.current >= total) quiz.current = 0;
+    const q = quizQuestion(quiz.questionIds[quiz.current]);
+    if (!q) {
+      card.innerHTML = '<div class="empty-state">题目数据缺失，请点击“重新抽题”。</div>';
+      return;
+    }
+    const stats = quizStats(quiz);
+    if (statsEl) {
+      statsEl.innerHTML = `<span class="quiz-stat">已答 <b>${stats.answered}</b> / ${stats.total}</span>
+        <span class="quiz-stat">答对 <b>${stats.correct}</b></span>
+        <span class="quiz-stat">正确率 <b>${stats.accuracy === null ? "--" : stats.accuracy + "%"}</b></span>
+        ${stats.completed ? '<span class="chip green">本轮已完成</span>' : '<span class="tiny muted">作答后立即显示解析</span>'}`;
+    }
+    const answered = Object.prototype.hasOwnProperty.call(quiz.answers, q.id);
+    const selected = answered ? Number(quiz.answers[q.id]) : -1;
+    const optionsHtml = q.options.map((option, index) => quizOptionHtml(q, index, answered, selected)).join("");
+    let feedback;
+    if (answered) {
+      const isCorrect = selected === q.answer;
+      feedback = `<div class="quiz-feedback ${isCorrect ? "good" : "bad"}">
+          <b>${isCorrect ? "回答正确！" : "回答错误"}</b>${isCorrect ? "" : `正确答案：${letter(q.answer)}. ${escapeHtml(q.options[q.answer])}`}
+        </div>
+        <div class="explain-box quiz-explain">
+          <h4>解析</h4>
+          <p>${escapeHtml(q.explain || "")}</p>
+          <div class="explain-meta">
+            <span><b>考点</b> ${escapeHtml(q.point || q.topic)}</span>
+            <span><b>难度</b> ${diffName(q.diff)}</span>
+            ${q.trap ? `<span><b>易错</b> ${escapeHtml(q.trap)}</span>` : ""}
+          </div>
+        </div>`;
+    } else {
+      feedback = '<div class="field-hint"><span>选择最符合题意的一项；作答后立即显示解析</span><span>快捷键：A–D / 1–4</span></div>';
+    }
+    const sheet = quiz.questionIds.map((id, index) => {
+      const item = quizQuestion(id);
+      const ans = quiz.answers[id];
+      const classes = ["quiz-sheet-btn"];
+      if (index === quiz.current) classes.push("current");
+      if (ans !== undefined && item) classes.push(ans === item.answer ? "correct" : "wrong");
+      return `<button type="button" class="${classes.join(" ")}" data-quiz-go="${index}" title="第 ${index + 1} 题">${index + 1}</button>`;
+    }).join("");
+    const summary = stats.completed
+      ? `<div class="quiz-summary">
+          <b>本轮完成：答对 ${stats.correct} / ${stats.total} 题，正确率 ${stats.accuracy}%</b>
+          <span class="tiny muted">错题已自动归集到错题本；可点“重新抽题”再练一组。</span>
+        </div>`
+      : "";
+    card.innerHTML = `<div class="quiz-card-head">
+        <div class="q-meta">
+          <span class="chip blue">单选</span>
+          <span class="chip diff-${q.diff}">${diffName(q.diff)}</span>
+          <span class="chip">${escapeHtml(q.topic)}</span>
+          <span class="q-points">2 分</span>
+        </div>
+        <div class="quiz-counter">第 <b>${quiz.current + 1}</b> / ${total} 题</div>
+      </div>
+      <div class="quiz-progress-line"><i style="width:${Math.round((((quiz.current + 1) / total)) * 100)}%"></i></div>
+      <div class="quiz-question">${textToHtml(q.q)}</div>
+      <div class="options quiz-options">${optionsHtml}</div>
+      ${feedback}
+      ${summary}
+      <div class="quiz-sheet">${sheet}</div>
+      <div class="quiz-nav">
+        <button type="button" class="btn btn-ghost btn-sm" id="quizPrevBtn" ${quiz.current <= 0 ? "disabled" : ""}>← 上一题</button>
+        <div class="quiz-nav-spacer"></div>
+        <button type="button" class="btn btn-primary btn-sm" id="quizNextBtn" ${quiz.current >= total - 1 ? "disabled" : ""}>下一题 →</button>
+      </div>`;
+  }
+
+  function answerQuizOption(index) {
+    const quiz = getMcqQuiz();
+    const q = quizQuestion(quiz.questionIds[quiz.current]);
+    if (!q || Object.prototype.hasOwnProperty.call(quiz.answers, q.id)) return;
+    if (!Number.isInteger(index) || index < 0 || index >= q.options.length) return;
+    quiz.answers[q.id] = index;
+    if (index !== q.answer) {
+      const wrong = getWrongBank();
+      const record = wrong[q.id] || { id: q.id, topic: q.topic, wrongCount: 0, lastWrongAt: 0, lastAnswer: null };
+      record.wrongCount += 1;
+      record.lastWrongAt = Date.now();
+      record.lastAnswer = index;
+      wrong[q.id] = record;
+      saveWrongBank(wrong);
+      renderLearningPanel();
+    }
+    saveMcqQuiz();
+    renderQuizView();
+  }
+
+  function quizMove(delta) {
+    const quiz = getMcqQuiz();
+    if (!quiz.questionIds.length) return;
+    const next = quiz.current + delta;
+    if (next < 0 || next >= quiz.questionIds.length) return;
+    quiz.current = next;
+    saveMcqQuiz();
+    renderQuizView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function quizGo(index) {
+    const quiz = getMcqQuiz();
+    if (!Number.isInteger(index) || index < 0 || index >= quiz.questionIds.length) return;
+    quiz.current = index;
+    saveMcqQuiz();
+    renderQuizView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showQuizView() {
+    stopTimer();
+    cleanupPracticeEditor();
+    showView("quiz");
+    syncQuizSelectors(getMcqQuiz());
+    renderQuizView();
+  }
+
+  function bindQuizEvents() {
+    const openBtn = $("#openQuizBtn");
+    if (openBtn) openBtn.addEventListener("click", openQuizFromEntry);
+    const homeBtn = $("#quizHomeBtn");
+    if (homeBtn) homeBtn.addEventListener("click", showSetup);
+    const startBtn = $("#quizStartBtn");
+    if (startBtn) {
+      startBtn.addEventListener("click", () => {
+        startMcqQuiz(readQuizScope("quizViewTopic", "quizViewDiff", "quizViewCount"));
+      });
+    }
+    const card = $("#quizCard");
+    if (card) {
+      card.addEventListener("click", event => {
+        const option = event.target.closest("[data-quiz-option]");
+        if (option) {
+          answerQuizOption(Number(option.dataset.quizOption));
+          return;
+        }
+        const go = event.target.closest("[data-quiz-go]");
+        if (go) {
+          quizGo(Number(go.dataset.quizGo));
+          return;
+        }
+        if (event.target.closest("#quizPrevBtn")) {
+          quizMove(-1);
+          return;
+        }
+        if (event.target.closest("#quizNextBtn")) quizMove(1);
+      });
+      card.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        const option = event.target.closest("[data-quiz-option]");
+        if (!option) return;
+        event.preventDefault();
+        answerQuizOption(Number(option.dataset.quizOption));
       });
     }
   }
@@ -11993,6 +12525,7 @@ self.onmessage = function (event) {
   function bindStaticEvents() {
     bindGuideEvents();
     bindPracticeEvents();
+    bindQuizEvents();
 
     const modeGrid = $("#modeGrid");
     if (modeGrid) {
@@ -12096,6 +12629,37 @@ self.onmessage = function (event) {
         if (event.key === "Escape") closeModal();
         return;
       }
+      if (!$("#quizView").classList.contains("hidden")) {
+        if (event.target.closest("input, textarea, select")) return;
+        const quiz = getMcqQuiz();
+        if (!quiz.questionIds.length) return;
+        const q = quizQuestion(quiz.questionIds[quiz.current]);
+        if (!q) return;
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          quizMove(-1);
+          return;
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          quizMove(1);
+          return;
+        }
+        if (!Object.prototype.hasOwnProperty.call(quiz.answers, q.id)) {
+          const digit = "1234".indexOf(event.key);
+          if (digit >= 0) {
+            event.preventDefault();
+            answerQuizOption(digit);
+            return;
+          }
+          const alpha = "abcd".indexOf(event.key.toLowerCase());
+          if (alpha >= 0) {
+            event.preventDefault();
+            answerQuizOption(alpha);
+          }
+        }
+        return;
+      }
       if (!state || state.submitted || $("#examView").classList.contains("hidden")) return;
       if (event.target.closest("input, textarea, select")) return;
 
@@ -12129,11 +12693,13 @@ self.onmessage = function (event) {
     window.addEventListener("pagehide", () => {
       saveState();
       flushPracticeSave();
+      saveMcqQuiz();
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") {
         saveState();
         flushPracticeSave();
+        saveMcqQuiz();
       }
     });
   }
