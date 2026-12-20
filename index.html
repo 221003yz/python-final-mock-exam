@@ -1074,6 +1074,11 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .practice-select-actions { display: flex; gap: 5px; flex-wrap: wrap; }
 .practice-select-actions .btn { padding: 5px 8px; font-size: 11.5px; }
 .practice-list { display: grid; gap: 6px; overflow-y: auto; flex: 1 1 auto; min-height: 120px; padding-right: 3px; align-content: start; }
+.practice-group-title { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding: 4px 3px 5px; border-bottom: 1px dashed var(--line); font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--muted); }
+.practice-group-title:first-child { margin-top: 0; }
+.practice-group-title b { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; background: #f2f4f7; color: var(--faint); font-size: 10.5px; font-weight: 750; }
+.practice-group-title.extra { color: var(--amber); border-bottom-color: #f3d9ae; }
+.practice-group-title.extra b { background: var(--amber-soft); color: var(--amber); }
 .practice-item { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: 0.15s ease; min-width: 0; }
 .practice-item:hover { border-color: #b9c8f2; background: #fbfcff; }
 .practice-item.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(31,94,255,0.07); }
@@ -1643,6 +1648,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <button type="button" class="filter-btn" data-practice-type="code">编程题</button>
           <button type="button" class="filter-btn" data-practice-type="fix">改错题</button>
           <button type="button" class="filter-btn" data-practice-type="short">简答题</button>
+          <button type="button" class="filter-btn" data-practice-type="extra" title="你额外发给我的截图题">额外发的题</button>
         </div>
         <input type="search" id="practiceSearch" class="practice-search" placeholder="搜索题号、标题或知识点……" autocomplete="off">
         <div class="practice-select-bar">
@@ -7783,6 +7789,8 @@ self.onmessage = function (event) {
   const GUIDE_CHECK_KEY = "py_mock_guide_v1";
   const PRACTICE_KEY = "py_mock_practice_v1";
   const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47"];
+  const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
+  const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
 
   const SECTIONS = [
     { key: "mcq", name: "单项选择题", short: "单选", roman: "一", points: 2, count: 15, total: 30, mode: "自动判分" },
@@ -9167,7 +9175,11 @@ self.onmessage = function (event) {
     const type = practiceUi.type || "all";
     const kw = (practiceUi.search || "").trim().toLowerCase();
     return getBigQuestions().filter(item => {
-      if (type !== "all" && item.key !== type) return false;
+      if (type === "extra") {
+        if (!(item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id))) return false;
+      } else if (type !== "all" && item.key !== type) {
+        return false;
+      }
       if (!kw) return true;
       const q = item.q;
       return [q.id, q.q, q.topic || "", q.requirement || "", q.code || ""]
@@ -9196,6 +9208,51 @@ self.onmessage = function (event) {
     if (exportBtn) exportBtn.disabled = store.selected.length === 0;
   }
 
+  function practiceItemHtml(item, store) {
+    const q = item.q;
+    const classes = ["practice-item"];
+    if (q.id === store.current) classes.push("active");
+    if (store.selected.includes(q.id)) classes.push("picked");
+    if (store.done[q.id]) classes.push("done");
+    const draft = draftOf(q.id);
+    const hasDraft = Boolean(draft.code.trim() || draft.notes.trim());
+    const isExtra = item.key === "code" && EXTRA_USER_CODE_IDS.has(q.id);
+    return `<div class="${classes.join(" ")}">
+      <label class="practice-pick" title="加入我的题单">
+        <input type="checkbox" data-practice-pick="${q.id}" ${store.selected.includes(q.id) ? "checked" : ""}>
+      </label>
+      <button type="button" class="practice-item-btn" data-practice-open="${q.id}">
+        <span class="practice-item-top">
+          <span class="chip blue">${SECTION_MAP[item.key].short}</span>
+          <span class="practice-item-id">${q.id.toUpperCase()}</span>
+          <span class="chip diff-${q.diff}">${diffName(q.diff)}</span>
+          ${isExtra ? '<span class="chip amber">你发的</span>' : ""}
+        </span>
+        <span class="practice-item-title">${escapeHtml(q.q)}</span>
+        <span class="practice-item-meta">${escapeHtml(q.topic || "")}${store.done[q.id] ? " · 已完成" : ""}${hasDraft ? " · 有草稿" : ""}</span>
+      </button>
+    </div>`;
+  }
+
+  function groupPracticeItems(list) {
+    const extra = [];
+    const topics = new Map();
+    list.forEach(item => {
+      if (item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id)) {
+        extra.push(item);
+      } else {
+        const topic = item.q.topic || "其他";
+        if (!topics.has(topic)) topics.set(topic, []);
+        topics.get(topic).push(item);
+      }
+    });
+    const order = [
+      ...PRACTICE_TOPIC_ORDER.filter(topic => topics.has(topic)),
+      ...[...topics.keys()].filter(topic => !PRACTICE_TOPIC_ORDER.includes(topic))
+    ];
+    return { extra, groups: order.map(topic => ({ topic, items: topics.get(topic) })) };
+  }
+
   function renderPracticeList() {
     const store = getPracticeData();
     const list = practiceFiltered(store);
@@ -9209,29 +9266,17 @@ self.onmessage = function (event) {
       if (!list.length) {
         listEl.innerHTML = '<div class="empty-state">没有符合条件的题目，换个关键词或类型试试。</div>';
       } else {
-        listEl.innerHTML = list.map(item => {
-          const q = item.q;
-          const classes = ["practice-item"];
-          if (q.id === store.current) classes.push("active");
-          if (store.selected.includes(q.id)) classes.push("picked");
-          if (store.done[q.id]) classes.push("done");
-          const draft = draftOf(q.id);
-          const hasDraft = Boolean(draft.code.trim() || draft.notes.trim());
-          return `<div class="${classes.join(" ")}">
-            <label class="practice-pick" title="加入我的题单">
-              <input type="checkbox" data-practice-pick="${q.id}" ${store.selected.includes(q.id) ? "checked" : ""}>
-            </label>
-            <button type="button" class="practice-item-btn" data-practice-open="${q.id}">
-              <span class="practice-item-top">
-                <span class="chip blue">${SECTION_MAP[item.key].short}</span>
-                <span class="practice-item-id">${q.id.toUpperCase()}</span>
-                <span class="chip diff-${q.diff}">${diffName(q.diff)}</span>
-              </span>
-              <span class="practice-item-title">${escapeHtml(q.q)}</span>
-              <span class="practice-item-meta">${escapeHtml(q.topic || "")}${store.done[q.id] ? " · 已完成" : ""}${hasDraft ? " · 有草稿" : ""}</span>
-            </button>
-          </div>`;
-        }).join("");
+        const grouped = groupPracticeItems(list);
+        const html = [];
+        if (grouped.extra.length) {
+          html.push(`<div class="practice-group-title extra"><span>额外补充 · 你发给我的题</span><b>${grouped.extra.length}</b></div>`);
+          html.push(...grouped.extra.map(item => practiceItemHtml(item, store)));
+        }
+        grouped.groups.forEach(group => {
+          html.push(`<div class="practice-group-title"><span>${escapeHtml(group.topic)}</span><b>${group.items.length}</b></div>`);
+          html.push(...group.items.map(item => practiceItemHtml(item, store)));
+        });
+        listEl.innerHTML = html.join("");
       }
     }
     updatePracticeSelectionUi();
