@@ -916,6 +916,36 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .answer-textarea.code-area::selection {
   background: rgba(31, 94, 255, 0.22);
 }
+.code-editor.has-lines .code-highlight,
+.code-editor.has-lines .answer-textarea.code-area {
+  padding-left: 60px;
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.code-editor.has-lines .answer-textarea.code-area {
+  overflow: auto;
+}
+.code-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  padding: 13px 7px 13px 4px;
+  box-sizing: border-box;
+  border-right: 1px solid var(--line-soft);
+  border-radius: 10px 0 0 10px;
+  background: #f8fafc;
+  color: var(--faint);
+  font: 13.5px/1.7 var(--mono);
+  text-align: right;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
 @media (max-width: 860px) {
   .answer-textarea.code-area { min-height: 240px; }
 }
@@ -8572,11 +8602,46 @@ self.onmessage = function (event) {
     return out;
   }
 
-  function updateCodeHighlight(area, preId = "codeHighlight") {
+  function lineNumbersText(value) {
+    const count = Math.max(1, String(value == null ? "" : value).split("\n").length);
+    const out = [];
+    for (let i = 1; i <= count; i++) out.push(i);
+    return out.join("\n");
+  }
+
+  function syncCodeScroll(area, preId = "codeHighlight", linesId = "codeLines") {
+    const pre = document.getElementById(preId);
+    if (pre) {
+      pre.scrollTop = area.scrollTop;
+      pre.scrollLeft = area.scrollLeft;
+    }
+    const lines = document.getElementById(linesId);
+    if (lines) lines.scrollTop = area.scrollTop;
+  }
+
+  function updateCodeHighlight(area, preId = "codeHighlight", linesId = "codeLines", autoGrow = true) {
     const pre = document.getElementById(preId);
     if (!pre || !area) return;
+    const source = area.value;
+    const lines = document.getElementById(linesId);
+    if (lines) {
+      lines.textContent = lineNumbersText(source);
+      lines.scrollTop = area.scrollTop;
+    }
+    if (autoGrow) {
+      const previousScrollTop = area.scrollTop;
+      const previousScrollLeft = area.scrollLeft;
+      area.style.height = "auto";
+      const computed = window.getComputedStyle(area);
+      const minHeight = parseFloat(computed.minHeight) || 0;
+      const maxHeight = Math.max(minHeight, Math.round(window.innerHeight * 0.72));
+      const nextHeight = Math.max(minHeight, Math.min(area.scrollHeight, maxHeight));
+      area.style.height = nextHeight + "px";
+      area.scrollTop = previousScrollTop;
+      area.scrollLeft = previousScrollLeft;
+    }
     const ZWSP = String.fromCharCode(8203);
-    pre.innerHTML = highlightPython(area.value) + ZWSP;
+    pre.innerHTML = highlightPython(source) + ZWSP;
     pre.style.width = area.clientWidth + "px";
     pre.style.height = area.clientHeight + "px";
     pre.scrollTop = area.scrollTop;
@@ -10008,7 +10073,8 @@ self.onmessage = function (event) {
   }
 
   function practiceEditorHtml(answer, placeholder) {
-    return `<div class="code-editor practice-editor">
+    return `<div class="code-editor practice-editor has-lines">
+      <div id="practiceLines" class="code-lines" aria-hidden="true">${lineNumbersText(answer)}</div>
       <pre id="practiceCodeHighlight" class="code-highlight" aria-hidden="true">${highlightPython(answer)}</pre>
       <textarea id="practiceAnswerArea" class="answer-textarea code-area" spellcheck="false"
         autocomplete="off" autocapitalize="off" autocorrect="off"
@@ -10181,16 +10247,10 @@ self.onmessage = function (event) {
   function attachPracticeCodeEditor(area, sync) {
     const pre = $("#practiceCodeHighlight");
     if (!pre) return;
-    updateCodeHighlight(area, "practiceCodeHighlight");
-    area.addEventListener("scroll", () => {
-      const hl = $("#practiceCodeHighlight");
-      if (hl) {
-        hl.scrollTop = area.scrollTop;
-        hl.scrollLeft = area.scrollLeft;
-      }
-    });
+    updateCodeHighlight(area, "practiceCodeHighlight", "practiceLines");
+    area.addEventListener("scroll", () => syncCodeScroll(area, "practiceCodeHighlight", "practiceLines"));
     if (window.ResizeObserver) {
-      practiceEditorObserver = new ResizeObserver(() => updateCodeHighlight(area, "practiceCodeHighlight"));
+      practiceEditorObserver = new ResizeObserver(() => updateCodeHighlight(area, "practiceCodeHighlight", "practiceLines", false));
       practiceEditorObserver.observe(area);
     }
     const NEWLINE = String.fromCharCode(10);
@@ -10271,7 +10331,7 @@ self.onmessage = function (event) {
         schedulePracticeSave();
         const count = $("#practiceCharCount");
         if (count) count.textContent = `${area.value.length} 字`;
-        if (isCode) updateCodeHighlight(area, "practiceCodeHighlight");
+        if (isCode) updateCodeHighlight(area, "practiceCodeHighlight", "practiceLines");
       };
       area.addEventListener("input", sync);
       if (isCode) attachPracticeCodeEditor(area, sync);
@@ -11347,7 +11407,8 @@ self.onmessage = function (event) {
   }
 
   function codeEditorHtml(answer, placeholder) {
-    return `<div class="code-editor">
+    return `<div class="code-editor has-lines">
+      <div id="codeLines" class="code-lines" aria-hidden="true">${lineNumbersText(answer)}</div>
       <pre id="codeHighlight" class="code-highlight" aria-hidden="true">${highlightPython(answer)}</pre>
       <textarea id="answerArea" class="answer-textarea code-area" spellcheck="false"
         autocomplete="off" autocapitalize="off" autocorrect="off"
@@ -11463,7 +11524,7 @@ self.onmessage = function (event) {
       updateProgress();
       const count = $("#charCount");
       if (count) count.textContent = `${area.value.length} 字`;
-      updateCodeHighlight(area);
+      updateCodeHighlight(area, "codeHighlight", "codeLines");
     };
 
     area.addEventListener("input", syncArea);
@@ -11526,16 +11587,10 @@ self.onmessage = function (event) {
       }
     });
     if (document.getElementById("codeHighlight")) {
-      updateCodeHighlight(area);
-      area.addEventListener("scroll", () => {
-        const pre = document.getElementById("codeHighlight");
-        if (pre) {
-          pre.scrollTop = area.scrollTop;
-          pre.scrollLeft = area.scrollLeft;
-        }
-      });
+      updateCodeHighlight(area, "codeHighlight", "codeLines");
+      area.addEventListener("scroll", () => syncCodeScroll(area, "codeHighlight", "codeLines"));
       if (window.ResizeObserver) {
-        codeEditorObserver = new ResizeObserver(() => updateCodeHighlight(area));
+        codeEditorObserver = new ResizeObserver(() => updateCodeHighlight(area, "codeHighlight", "codeLines", false));
         codeEditorObserver.observe(area);
       }
     }
