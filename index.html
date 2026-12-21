@@ -1360,7 +1360,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
       <section class="panel panel-pad learning-panel" id="learningPanel">
         <div class="panel-head">
           <h2>学习数据</h2>
-          <span>基于已交卷的单选答题统计</span>
+          <span>基于单选（考试 + 选择题专练）统计</span>
         </div>
         <div class="learning-grid">
           <div class="learning-stat">
@@ -8348,6 +8348,7 @@ self.onmessage = function (event) {
   const GUIDE_CHECK_KEY = "py_mock_guide_v1";
   const PRACTICE_KEY = "py_mock_practice_v1";
   const QUIZ_KEY = "py_mock_mcq_quiz_v1";
+  const QUIZ_ATTEMPTS_KEY = "py_mock_mcq_attempts_v1";
   const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47"];
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
   const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
@@ -8916,21 +8917,63 @@ self.onmessage = function (event) {
     }
   }
 
+  function getQuizAttempts() {
+    try {
+      const raw = localStorage.getItem(QUIZ_ATTEMPTS_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list)
+        ? list.filter(item => item && typeof item.id === "string" && typeof item.correct === "boolean")
+        : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveQuizAttempts(list) {
+    try {
+      localStorage.setItem(QUIZ_ATTEMPTS_KEY, JSON.stringify(list.slice(-1000)));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function recordQuizAttempt(q, index) {
+    const list = getQuizAttempts();
+    list.push({
+      id: q.id,
+      topic: q.topic || "未分类",
+      correct: index === q.answer,
+      at: Date.now(),
+      source: "quiz"
+    });
+    saveQuizAttempts(list);
+  }
+
   function getLearningStats() {
     const history = getHistory();
     let attempts = 0;
     let correct = 0;
+    let quizTotal = 0;
+    let quizCorrect = 0;
     const byTopic = {};
+    const addAttempt = (topic, isCorrect) => {
+      attempts += 1;
+      if (isCorrect) correct += 1;
+      const key = topic || "未分类";
+      if (!byTopic[key]) byTopic[key] = { attempts: 0, correct: 0 };
+      byTopic[key].attempts += 1;
+      if (isCorrect) byTopic[key].correct += 1;
+    };
     history.forEach(entry => {
       (entry.rows || []).forEach(row => {
         if (!row || !row.answered) return;
-        attempts += 1;
-        if (row.correct) correct += 1;
-        const topic = row.topic || "未分类";
-        if (!byTopic[topic]) byTopic[topic] = { attempts: 0, correct: 0 };
-        byTopic[topic].attempts += 1;
-        if (row.correct) byTopic[topic].correct += 1;
+        addAttempt(row.topic, Boolean(row.correct));
       });
+    });
+    getQuizAttempts().forEach(attempt => {
+      quizTotal += 1;
+      if (attempt.correct) quizCorrect += 1;
+      addAttempt(attempt.topic, attempt.correct);
     });
     const topics = Object.entries(byTopic).map(([topic, stat]) => ({
       topic,
@@ -8942,6 +8985,8 @@ self.onmessage = function (event) {
       exams: history.length,
       attempts,
       correct,
+      quizTotal,
+      quizCorrect,
       accuracy: attempts ? correct / attempts : 0,
       byTopic,
       topics,
@@ -8986,6 +9031,7 @@ self.onmessage = function (event) {
         record.wrongCount += 1;
         record.lastWrongAt = Date.now();
         record.lastAnswer = row.ans;
+        record.lastSource = "exam";
         wrong[row.q.id] = record;
       });
       saveWrongBank(wrong);
@@ -9008,30 +9054,33 @@ self.onmessage = function (event) {
     if (badge) badge.textContent = stats.wrongCount;
     if (adaptiveNote) {
       if (stats.attempts) {
-        adaptiveNote.textContent = `当前正确率 ${Math.round(stats.accuracy * 100)}%，智能卷会优先补薄弱点。`;
+        adaptiveNote.textContent = `当前正确率 ${Math.round(stats.accuracy * 100)}%（含选择题专练），智能卷会优先补薄弱点。`;
       } else if (stats.exams) {
         adaptiveNote.textContent = `已记录 ${stats.exams} 套，但还没有单选答题数据；智能卷先按进阶难度组卷。`;
       } else {
-        adaptiveNote.textContent = "完成一套卷子后，智能卷会开始按薄弱点调整。";
+        adaptiveNote.textContent = "完成一套卷子或做几道选择题专练后，智能卷会开始按薄弱点调整。";
       }
     }
 
     if (recentEl) {
       const history = getHistory();
-      if (!history.length) {
-        recentEl.innerHTML = '<span class="tiny muted">还没有交卷记录。只有点击“交卷”后才会计入。</span>';
-      } else {
-        const chips = history.slice(0, 4).map(entry => {
-          const modeName = (MODES[entry.mode] || {}).name || "模拟卷";
-          const rows = entry.rows || [];
-          const answered = rows.filter(row => row.answered).length;
-          const correct = rows.filter(row => row.correct).length;
-          const mcqText = answered ? `单选 ${correct}/${answered}` : "单选未答";
-          const autoText = `${entry.autoScore || 0}/${entry.maxAuto || 30}`;
-          return `<span class="history-chip">${formatDate(entry.at)} · ${modeName} · 客观 ${autoText} · ${mcqText}</span>`;
-        }).join("");
-        recentEl.innerHTML = chips + (history.length > 4 ? `<span class="history-chip">共 ${history.length} 套</span>` : "");
+      const chips = [];
+      if (stats.quizTotal) {
+        chips.push(`<span class="history-chip">选择题专练 · 单选 ${stats.quizCorrect}/${stats.quizTotal}</span>`);
       }
+      history.slice(0, 4).forEach(entry => {
+        const modeName = (MODES[entry.mode] || {}).name || "模拟卷";
+        const rows = entry.rows || [];
+        const answered = rows.filter(row => row.answered).length;
+        const correct = rows.filter(row => row.correct).length;
+        const mcqText = answered ? `单选 ${correct}/${answered}` : "单选未答";
+        const autoText = `${entry.autoScore || 0}/${entry.maxAuto || 30}`;
+        chips.push(`<span class="history-chip">${formatDate(entry.at)} · ${modeName} · 客观 ${autoText} · ${mcqText}</span>`);
+      });
+      if (history.length > 4) chips.push(`<span class="history-chip">共 ${history.length} 套</span>`);
+      recentEl.innerHTML = chips.length
+        ? chips.join("")
+        : '<span class="tiny muted">还没有交卷记录。只有点击“交卷”后才会计入。</span>';
     }
 
     if (!stats.attempts) {
@@ -9039,18 +9088,21 @@ self.onmessage = function (event) {
       if (detail) {
         detail.textContent = stats.exams
           ? `${stats.exams} 套 · 暂无单选答题`
-          : "还没有做题记录，先完成一套卷子。";
+          : "还没有做题记录，先完成一套卷子或做几道选择题专练。";
       }
       if (weakEl) {
         weakEl.innerHTML = stats.exams
           ? '<span class="muted tiny">暂无单选答题数据</span>'
-          : '<span class="muted tiny">完成一套卷子后显示</span>';
+          : '<span class="muted tiny">完成一套卷子或专练后显示</span>';
       }
       return;
     }
 
     if (accuracy) accuracy.textContent = `${Math.round(stats.accuracy * 100)}%`;
-    if (detail) detail.textContent = `${stats.exams} 套 · ${stats.attempts} 道单选 · 答对 ${stats.correct} 道`;
+    if (detail) {
+      const quizPart = stats.quizTotal ? ` + 专练 ${stats.quizTotal} 题` : "";
+      detail.textContent = `${stats.exams} 套${quizPart} · ${stats.attempts} 道单选 · 答对 ${stats.correct} 道`;
+    }
     if (weakEl) {
       const weak = stats.weak.slice(0, 3);
       if (!weak.length) {
@@ -9079,14 +9131,16 @@ self.onmessage = function (event) {
     if (!items.length) {
       body = '<div class="empty-state">错题本还是空的。做错的单选题会自动归集到这里。</div>';
     } else {
-      body = '<p class="tiny muted" style="margin-bottom:10px">自动归集单选题；答对后仍会保留，可点“已掌握，移出”手动清理。</p>';
+      body = '<p class="tiny muted" style="margin-bottom:10px">自动归集考试与选择题专练中的单选题错题；答对后仍会保留，可点“已掌握，移出”手动清理。</p>';
       body += '<div class="wrong-list">' + items.map(({ record, q }) => {
         const last = (typeof record.lastAnswer === "number" && q.options[record.lastAnswer])
           ? `${letter(record.lastAnswer)}. ${escapeHtml(q.options[record.lastAnswer])}`
           : "未作答";
+        const sourceTag = record.lastSource === "quiz" ? '<span class="chip amber">选择题专练</span>' : "";
         return `<div class="wrong-item">
           <div class="wrong-head">
             <span class="chip red">${escapeHtml(q.topic)}</span>
+            ${sourceTag}
             <span class="wrong-meta">错 ${record.wrongCount} 次 · ${formatDate(record.lastWrongAt || Date.now())}</span>
             <button type="button" class="btn btn-ghost btn-sm" data-remove-wrong="${q.id}">已掌握，移出</button>
           </div>
@@ -10786,8 +10840,11 @@ self.onmessage = function (event) {
       ...PRACTICE_TOPIC_ORDER.filter(topic => counts.has(topic)),
       ...[...counts.keys()].filter(topic => !PRACTICE_TOPIC_ORDER.includes(topic))
     ];
+    const wrongBank = getWrongBank();
+    const wrongCount = items.filter(q => Object.prototype.hasOwnProperty.call(wrongBank, q.id)).length;
     const html = [
       `<option value="all">全部板块（${items.length}）</option>`,
+      `<option value="wrong">错题专练（${wrongCount}）</option>`,
       ...topics.map(topic => `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}（${counts.get(topic)}）</option>`)
     ].join("");
     sel.innerHTML = html;
@@ -10884,14 +10941,24 @@ self.onmessage = function (event) {
     const topic = scope.topic || "all";
     const diff = String(scope.diff || "all");
     const count = Math.max(1, Number(scope.count) || 10);
-    const pool = (window.BANK_MCQ || []).filter(q =>
-      (topic === "all" || q.topic === topic) &&
-      (diff === "all" || String(q.diff) === diff)
-    );
+    const allMcq = window.BANK_MCQ || [];
+    let basePool;
+    if (topic === "wrong") {
+      const wrongBank = getWrongBank();
+      basePool = allMcq.filter(q => Object.prototype.hasOwnProperty.call(wrongBank, q.id));
+    } else {
+      basePool = allMcq.filter(q => topic === "all" || q.topic === topic);
+    }
+    const pool = basePool.filter(q => diff === "all" || String(q.diff) === diff);
     if (!pool.length) {
+      const isWrong = topic === "wrong";
       openModal({
-        title: "没有符合条件的题目",
-        body: "当前知识板块和难度组合下暂无单选题，请调整筛选后再试。",
+        title: isWrong ? "错题本里没有可练的题" : "没有符合条件的题目",
+        body: isWrong
+          ? (diff !== "all"
+            ? "错题本中当前难度下没有题目，请调整难度后再试。"
+            : "错题本还是空的。先在考试或选择题专练里做错几道题，系统会自动归集到错题本。")
+          : "当前知识板块和难度组合下暂无单选题，请调整筛选后再试。",
         confirmText: "知道了",
         hideCancel: true,
         onConfirm: null
@@ -11054,17 +11121,19 @@ self.onmessage = function (event) {
     if (!q || Object.prototype.hasOwnProperty.call(quiz.answers, q.id)) return;
     if (!Number.isInteger(index) || index < 0 || index >= q.options.length) return;
     quiz.answers[q.id] = index;
+    recordQuizAttempt(q, index);
     if (index !== q.answer) {
       const wrong = getWrongBank();
       const record = wrong[q.id] || { id: q.id, topic: q.topic, wrongCount: 0, lastWrongAt: 0, lastAnswer: null };
       record.wrongCount += 1;
       record.lastWrongAt = Date.now();
       record.lastAnswer = index;
+      record.lastSource = "quiz";
       wrong[q.id] = record;
       saveWrongBank(wrong);
-      renderLearningPanel();
     }
     saveMcqQuiz();
+    renderLearningPanel();
     renderQuizView();
   }
 
