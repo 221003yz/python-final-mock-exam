@@ -1255,6 +1255,38 @@ h1, h2, h3, h4, p { margin-top: 0; }
   .quiz-nav .btn { flex: 1 1 auto; }
 }
 
+/* ---------- 方法总结 ---------- */
+.summary-intro { margin-bottom: 4px; padding: 12px 14px; border-radius: 10px; background: var(--primary-soft); border: 1px solid #d6e2ff; color: #24324a; font-size: 13px; line-height: 1.65; }
+.summary-intro b { color: var(--primary-dark); }
+.summary-skeleton { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: #f4f6fa; border: 1px dashed #d5dceb; font: 12.5px/1.65 var(--mono); color: #24324a; white-space: pre-wrap; word-break: break-word; }
+.summary-note { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.summary-note code { font-family: var(--mono); font-size: 11.5px; background: #f4f6fa; border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 4px; color: #24324a; }
+.guide-type-card .summary-note { margin-bottom: 0; }
+.guide-step code, .summary-tips code { font-family: var(--mono); font-size: 11.5px; background: #f4f6fa; border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 4px; color: #24324a; }
+.summary-compare { display: grid; gap: 8px; }
+.summary-compare-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px; }
+.summary-long, .summary-short { border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.65; }
+.summary-long { background: #f8fafc; border: 1px solid var(--line-soft); color: var(--muted); }
+.summary-short { background: var(--green-soft); border: 1px solid #b9e2d4; color: #0b5f49; }
+.summary-long b, .summary-short b { display: block; font-size: 10.5px; letter-spacing: 0.04em; margin-bottom: 3px; }
+.summary-long p, .summary-short p { margin: 0; }
+.summary-short code { font: 12px/1.65 var(--mono); color: #0b5f49; word-break: break-word; }
+.summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.summary-card { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; background: #fbfcfe; }
+.summary-card h4 { margin: 0 0 6px; font-size: 13px; }
+.summary-card .summary-skeleton { margin: 0; padding: 7px 9px; font-size: 12px; }
+.summary-tips { margin-top: 16px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; background: #fbfcfe; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+.summary-tips b { color: var(--ink); }
+#guideSummary .guide-type-card,
+#guideSummary .summary-card,
+#guideSummary .summary-compare-row > div { min-width: 0; }
+#guideSummary code { white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
+#guideSummary .summary-skeleton { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 860px) {
+  .summary-compare-row { grid-template-columns: 1fr; }
+  .summary-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -1478,12 +1510,13 @@ h1, h2, h3, h4, p { margin-top: 0; }
       <section class="panel panel-pad guide-panel" id="guidePanel">
         <div class="panel-head guide-head">
           <div>
-            <h2>做题指导 · 回顾与思路练习</h2>
+            <h2>做题指导 · 思路练习与方法总结</h2>
             <p class="guide-sub">先看方法再练思路：不写代码，也能把解题步骤说清楚</p>
           </div>
           <div class="guide-tabs" id="guideTabs" role="tablist">
             <button type="button" class="guide-tab active" data-tab="review" role="tab">做题指导</button>
             <button type="button" class="guide-tab" data-tab="practice" role="tab">思路练习 <b class="badge" id="thoughtBadge">0</b></button>
+            <button type="button" class="guide-tab" data-tab="summary" role="tab">方法总结</button>
           </div>
         </div>
 
@@ -1673,6 +1706,100 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <div class="thought-layout">
             <aside class="thought-list" id="thoughtList"></aside>
             <div class="thought-work" id="thoughtWork"></div>
+          </div>
+        </div>
+
+        <!-- 方法总结 -->
+        <div class="guide-pane hidden" id="guideSummary">
+          <div class="summary-intro">
+            <b>一句话原则：</b>大题步骤只写“<b>动词 + 对象 + 关键条件</b>”，不写长句；阅卷按关键词给分，步骤短反而更清楚。
+          </div>
+
+          <div class="guide-section-title">
+            <h3>三大题型精简公式</h3>
+            <span>先套骨架，再补细节</span>
+          </div>
+          <div class="guide-type-grid">
+            <article class="guide-type-card">
+              <div class="guide-type-head"><span class="chip blue">简答</span><b>结论 + 要点 + 例子</b></div>
+              <p class="summary-skeleton">结论（1 句）→ 要点 ①②③ → 一句例子</p>
+              <p class="summary-note">例：列表 vs 元组 → <code>列表可变、能增删改；元组不可变、可作字典键；频繁修改用列表，固定数据用元组</code>。</p>
+            </article>
+            <article class="guide-type-card">
+              <div class="guide-type-head"><span class="chip blue">改错</span><b>错因 1 句 + 改法 1 句 + 完整代码</b></div>
+              <p class="summary-skeleton">哪行错 → 为什么（1 句）→ 怎么改 → 贴修改后代码</p>
+              <p class="summary-note">例：<code>x 被当作局部变量（函数内赋值）→ 函数开头加 global x</code>。</p>
+            </article>
+            <article class="guide-type-card">
+              <div class="guide-type-head"><span class="chip blue">编程</span><b>输入 → 处理 → 输出</b></div>
+              <p class="summary-skeleton">读入 → 建容器 → 遍历 → 判断/累计 → 排序/格式化输出</p>
+              <p class="summary-note">先写主干再补格式：<code>读入 → 转换 int → 循环 → if 条件 → print</code>。</p>
+            </article>
+            <article class="guide-type-card">
+              <div class="guide-type-head"><span class="chip amber">通用检查</span><b>边界 + 格式</b></div>
+              <p class="summary-skeleton">空 / 0 或 1 / 重复 / 并列 / 无解 → 输出标点、小数位、空行</p>
+              <p class="summary-note">步骤最后加一项“检查边界与格式”，比长篇解释更容易拿分。</p>
+            </article>
+          </div>
+
+          <div class="guide-section-title">
+            <h3>步骤压缩三招</h3>
+            <span>把长句改成词组</span>
+          </div>
+          <div class="guide-steps">
+            <div class="guide-step"><b>01 动词 + 对象</b><p>删掉“然后、接着、我们需要、定义一个名为……”。例：<code>读入 n → 建空字典 → 遍历记录 → 累计人数/总分 → 排序输出</code></p></div>
+            <div class="guide-step"><b>02 公式/代码代替描述</b><p>直接写 <code>BMI = w / h**2</code>、<code>a, b = b, a + b</code>、<code>d[k] = d.get(k, 0) + 1</code>、<code>p*p &lt;= n</code>，不写长公式名称。</p></div>
+            <div class="guide-step"><b>03 同类合并 + 只写关键条件</b><p>重复操作写成“遍历 x → 判断条件 → 动作”；边界单独列 1 条，如 <code>空输入 → No records.</code>。</p></div>
+            <div class="guide-step"><b>04 一个步骤只做一件事</b><p>用“→”连接 3–6 个短语即可；不要在一行里同时塞进读入、循环、输出三件事。</p></div>
+          </div>
+
+          <div class="guide-section-title">
+            <h3>长步骤 → 短步骤示例</h3>
+            <span>左边是详细写法，右边是答题卡写法</span>
+          </div>
+          <div class="summary-compare">
+            <div class="summary-compare-row">
+              <div class="summary-long"><b>原步骤</b><p>定义一个函数 parse_record(line)：用 line.strip() 去掉首尾空白，按逗号 split 拆成三部分，将成绩用 float() 转换为浮点数，返回（学号, 课程名, 成绩）元组。</p></div>
+              <div class="summary-short"><b>精简后</b><p><code>parse_record：strip → split(',') → float(score) → 返回元组</code></p></div>
+            </div>
+            <div class="summary-compare-row">
+              <div class="summary-long"><b>原步骤</b><p>读取一行空格分隔的若干整数成绩，转换为列表，用 max、min、sum/len 分别求最高分、最低分和平均分，平均分保留两位小数并输出。</p></div>
+              <div class="summary-short"><b>精简后</b><p><code>读入 → split → int 列表 → max/min/sum → 平均分 .2f 输出</code></p></div>
+            </div>
+            <div class="summary-compare-row">
+              <div class="summary-long"><b>原步骤</b><p>用列表模拟栈保存士兵编号和能力值；新兵到来时用 while 不断弹出栈顶能力值小于新兵的士兵，再把新兵压入栈；最后输出人数和编号。</p></div>
+              <div class="summary-short"><b>精简后</b><p><code>栈存 (编号, 能力值) → while 栈顶 &lt; a: pop → append → 输出人数+编号</code></p></div>
+            </div>
+            <div class="summary-compare-row">
+              <div class="summary-long"><b>原步骤</b><p>按中文逗号拆分选票姓名，用字典统计每人的票数，输出按姓名升序的候选人列表，再按票数从高到低排序输出前 3 名。</p></div>
+              <div class="summary-short"><b>精简后</b><p><code>split('，') → 字典计数 → sorted(姓名) → 按票数降序 [:3] → 输出</code></p></div>
+            </div>
+          </div>
+
+          <div class="guide-section-title">
+            <h3>高频大题步骤速记表</h3>
+            <span>你额外发来的题 + 常考题型</span>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card"><h4>BMI 健康指数</h4><p class="summary-skeleton">函数签名 → 判 unit 选公式 → BMI 分段 → f-string 返回 → 主程序 4 次调用</p></article>
+            <article class="summary-card"><h4>更新学生成绩字典</h4><p class="summary-skeleton">eval 读两行 → 先输出原字典 → 遍历 (姓名, 成绩) → 已有 append / 新键 [成绩] → 再输出</p></article>
+            <article class="summary-card"><h4>lambda 高阶函数</h4><p class="summary-skeleton">map(len) → filter(len&gt;=4) → sorted(key=len, reverse=True) → reduce(取较长)</p></article>
+            <article class="summary-card"><h4>递归质因数分解</h4><p class="summary-skeleton">factors(n, fac) → 先判因子 2 → 奇数试除 p*p&lt;=n → 加因子递归 n//p → 加 n 本身 → 乘号连接</p></article>
+            <article class="summary-card"><h4>编程语言年份字典</h4><p class="summary-skeleton">读 n 行 → 存 int 年份 → 修改 d[name]=year → del 删除 → in 查询 → items 遍历</p></article>
+            <article class="summary-card"><h4>两班名单集合运算</h4><p class="summary-skeleton">set 两行 → &amp; 交集 / | 并集 / - 差集 / ^ 对称差 → sorted → 输出人数/列表</p></article>
+            <article class="summary-card"><h4>投票统计</h4><p class="summary-skeleton">split('，') → 字典计数 → sorted(姓名) → 按票数降序 [:3] → 输出</p></article>
+            <article class="summary-card"><h4>斐波那契前 20 项</h4><p class="summary-skeleton">a,b=0,1 → 循环 20 次 → 存 a → a,b=b,a+b → join 空格输出</p></article>
+            <article class="summary-card"><h4>辗转相除求最大公约数</h4><p class="summary-skeleton">替换中文逗号 → split(',') → while b: a,b=b,a%b → 输出 a</p></article>
+            <article class="summary-card"><h4>2 到 n 之间的质数</h4><p class="summary-skeleton">遍历 2..n → d*d&lt;=x 试除 → 加入列表 → 空格输出 + 空行 + 个数</p></article>
+            <article class="summary-card"><h4>温度转换</h4><p class="summary-skeleton">split 数值/单位 → 统一换算成 C → 判 -273.15 → 输出 C/F/K（.2f）</p></article>
+            <article class="summary-card"><h4>通用投篮模拟</h4><p class="summary-skeleton">dh=H-h0 → θ=0.5·atan2(d,-dh) → 最小速度公式 → 求 A 与判别式 → atan 两角</p></article>
+            <article class="summary-card"><h4>严厉的教官</h4><p class="summary-skeleton">栈存 (编号, 能力值) → while 栈顶&lt;a: pop → append → 输出人数+编号</p></article>
+            <article class="summary-card"><h4>选课成绩记录统计</h4><p class="summary-skeleton">parse_record → 读到空行停 → totals/counts 累计 → sorted 课程 → 平均分 .2f</p></article>
+            <article class="summary-card"><h4>个人信息格式化</h4><p class="summary-skeleton">f"{name:.8}" → "{:&lt;3}".format(age) / "{:&lt;8}".format(city) → 输出</p></article>
+          </div>
+
+          <div class="summary-tips">
+            <b>答题卡书写提醒：</b>步骤短 ≠ 漏关键点；函数名、参数名、循环/分支条件、输出格式这四类词不能省；不确定时补一句“边界检查”。
           </div>
         </div>
       </section>
@@ -9531,8 +9658,10 @@ self.onmessage = function (event) {
   function setGuideTab(name) {
     const review = $("#guideReview");
     const practice = $("#guidePractice");
+    const summary = $("#guideSummary");
     if (review) review.classList.toggle("hidden", name !== "review");
     if (practice) practice.classList.toggle("hidden", name !== "practice");
+    if (summary) summary.classList.toggle("hidden", name !== "summary");
     $$("#guideTabs .guide-tab").forEach(button => {
       button.classList.toggle("active", button.dataset.tab === name);
     });
