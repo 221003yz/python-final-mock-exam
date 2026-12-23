@@ -1495,7 +1495,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">108</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">118</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -1692,13 +1692,13 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="tiny muted">先别写代码：说出输入输出和关键步骤，再把打乱的步骤排成正确顺序。进度和笔记自动保存在本机。</p>
             </div>
             <div class="thought-progress">
-              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">59</b></span>
+              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">69</b></span>
               <button type="button" class="btn btn-ghost btn-sm" id="thoughtResetBtn">清空练习记录</button>
             </div>
           </div>
           <div class="thought-filters" id="thoughtFilters">
-            <button type="button" class="filter-btn" data-thought-filter="homework">课后作业 28 题</button>
-            <button type="button" class="filter-btn active" data-thought-filter="new">新增 33 题</button>
+            <button type="button" class="filter-btn" data-thought-filter="homework">课后作业 38 题</button>
+            <button type="button" class="filter-btn active" data-thought-filter="new">新增 43 题</button>
             <button type="button" class="filter-btn" data-thought-filter="all">全部编程题</button>
             <button type="button" class="filter-btn" data-thought-filter="func">函数与模块</button>
             <button type="button" class="filter-btn" data-thought-filter="data">组合数据类型</button>
@@ -1926,7 +1926,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 108 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 118 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -8895,6 +8895,411 @@ window.BANK_CODE = [
     ],
     "explain": "按字符从左到右扫描，用一个字符串 result 记录已经保留的字符；如果当前字符还没有出现过，就追加到 result 末尾。这样既去除了重复字符，又保持了每个字符第一次出现的相对顺序。",
     "trap": "不要用 set 后直接转字符串（会打乱顺序且带花括号）；要判断 ch 是否在已保留的结果中，而不是在剩余字符串中；直接 print(set(s)) 输出格式也不符合要求。"
+  },
+  {
+    "id": "p66",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "C 语言数组定义语句解析",
+    "requirement": "从标准输入读取一条符合 C 语言语法的整数数组定义语句，编程求得并输出该数组在定义完毕后的所有初始化数据。要求：\n1. 读入的数组定义语句符合标准 C 语言语法规则，并且数组是一维整数数组，不考虑其他情况。\n2. 数组定义语句中可能含有初始化数据。如果有初始化数据，则这些数据肯定有大括号包含；如果没有初始化数据，则没有大括号，并且输出时用大写字母 N 表示不确定的数据。\n3. 输出初始化数据时，按照下标由小到大的顺序输出。\n输入示例1：\nint a[10] = { 2, 5239, 89 };\n输出示例1：\n2 5239 89 0 0 0 0 0 0 0\n输入示例2：\nint len[5];\n输出示例2：\nN N N N N",
+    "ref": "s = input().strip()\nleft = s.index(\"[\")\nright = s.index(\"]\", left)\nlength_text = s[left + 1:right].strip()\n\nvalues = None\nif \"{\" in s:\n    start = s.index(\"{\") + 1\n    end = s.index(\"}\", start)\n    content = s[start:end].strip()\n    values = []\n    if content:\n        for part in content.split(\",\"):\n            part = part.strip()\n            if part:\n                values.append(int(part))\n\nif length_text:\n    length = int(length_text)\nelse:\n    length = len(values) if values is not None else 0\n\nif values is None:\n    result = [\"N\"] * length\nelse:\n    result = []\n    for value in values:\n        result.append(str(value))\n    while len(result) < length:\n        result.append(\"0\")\n    if len(result) > length:\n        result = result[:length]\n\nprint(\" \".join(result))",
+    "steps": [
+      "读入整行数组定义语句 s，并去掉首尾空白。",
+      "找到方括号 [ 和 ] 的位置，取出其中的长度文本 length_text。",
+      "如果语句中含有大括号，取出 { } 之间的初始化内容，按逗号拆分并转为 int 得到 values；若大括号为空则 values 为空列表。",
+      "如果方括号中没有写长度（如 int a[]），则数组长度取 values 的个数；否则长度取 length_text 转换的整数。",
+      "若没有大括号（values 为 None），说明没有初始化数据，输出 length 个 N。",
+      "若有初始化数据，按顺序输出 values，并用 0 补齐到 length 个元素（若初始化值多于长度则截断），元素之间用一个空格分隔。"
+    ],
+    "rubric": [
+      {
+        "text": "读入语句并正确解析方括号中的数组长度",
+        "points": 2
+      },
+      {
+        "text": "没有初始化数据时输出对应个数的 N",
+        "points": 2
+      },
+      {
+        "text": "有大括号时正确拆分并转换初始化整数",
+        "points": 2
+      },
+      {
+        "text": "未给出长度的数组能按初始化数据个数确定长度",
+        "points": 1
+      },
+      {
+        "text": "按 C 语言规则用 0 补齐剩余元素",
+        "points": 2
+      },
+      {
+        "text": "按下标从小到大用空格分隔输出",
+        "points": 1
+      }
+    ],
+    "explain": "C 语言中，数组部分初始化时，剩余元素自动初始化为 0；完全没有初始化数据时，元素值是不确定的，用 N 表示。解析时先找 [ ] 得到声明长度，再看有没有 { }：有就提出逗号分隔的整数并补 0，没有就输出 N。若数组声明为 int a[] = {...}，长度由初始化列表元素个数决定。",
+    "trap": "不要忘记把初始化数值用 int() 转成整数；大括号内可能有空格和负数；没有大括号时不要输出 0 而要输出 N；有初始化数据但个数少于长度时，剩余部分补 0。"
+  },
+  {
+    "id": "p67",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "动物重量排序（单位换算）",
+    "requirement": "输入一系列动物名及其重量，重量单位可能是 kg，也可能是 t，动物名与重量之间用空格分隔，重量数值与单位之间无分隔。\n请按重量由小到大排序，并以二维列表形式输出。\n输入格式：每次输入一个动物名及其重量（如“海豚 228kg”），输入 -1 时结束。\n输出格式：以二维列表形式输出，按重量由小到大升序排序（比较时统一换算为 kg，1t = 1000kg）。\n输入示例：\n海豚 228kg\n北极熊 0.75t\n企鹅 35kg\n海豹 0.35t\n白鲸 1.35t\n-1\n输出示例：\n[['企鹅', '35kg'], ['海豚', '228kg'], ['海豹', '0.35t'], ['北极熊', '0.75t'], ['白鲸', '1.35t']]",
+    "ref": "animals = []\nwhile True:\n    line = input().strip()\n    if line == \"-1\":\n        break\n    name, weight = line.split()\n    if weight.endswith(\"t\"):\n        kg = float(weight[:-1]) * 1000\n    else:\n        kg = float(weight[:-2])\n    animals.append((kg, [name, weight]))\n\nanimals.sort(key=lambda item: item[0])\nprint([item[1] for item in animals])",
+    "steps": [
+      "创建空列表 animals 保存“换算后的重量”和原始二维项 [动物名, 重量字符串]。",
+      "用 while True 循环读入每一行，遇到 \"-1\" 时 break 结束输入。",
+      "用 split() 拆出动物名 name 和重量字符串 weight。",
+      "判断单位：若 weight 以 \"t\" 结尾，数值部分为 weight[:-1]，换算成 kg 要乘 1000；否则以 \"kg\" 结尾，数值部分为 weight[:-2]。",
+      "把 (kg, [name, weight]) 加入 animals，保留原始重量字符串用于输出。",
+      "用 sort(key=lambda item: item[0]) 按 kg 重量升序排序，最后输出 [item[1] for item in animals] 得到二维列表。"
+    ],
+    "rubric": [
+      {
+        "text": "循环读入并用 -1 结束输入",
+        "points": 2
+      },
+      {
+        "text": "正确拆分动物名和重量字符串",
+        "points": 2
+      },
+      {
+        "text": "区分 kg 与 t 并正确换算为 kg",
+        "points": 3
+      },
+      {
+        "text": "按换算后的重量升序排序",
+        "points": 2
+      },
+      {
+        "text": "以二维列表形式输出且保留原重量字符串",
+        "points": 1
+      }
+    ],
+    "explain": "排序要比较统一单位，所以先把重量都换算为 kg：t 乘 1000，kg 不变；但输出时仍需保留原来的重量文本（如 0.35t），因此用 (kg, [name, weight]) 把排序键和展示数据放在一起。列表的 sort 是稳定排序，重量相同时会保持输入顺序。",
+    "trap": "不能直接按重量字符串排序（\"0.75t\" 与 \"228kg\" 无法按数值比较）；\"t\" 要乘 1000；\"kg\" 去掉末尾 2 个字符、\"t\" 去掉末尾 1 个字符；输出时不要输出换算后的 kg，要输出原来的 [动物名, 重量]。"
+  },
+  {
+    "id": "p68",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "单词频率计数（列表实现）",
+    "requirement": "给定一个长字符串，其中包含大量的单词，使用空格分隔。请编写一个 Python 程序，仅使用列表，来找出每个单词出现的频率。输出频率最高的前三个单词及其出现的次数。\n输入形式：一长串字符串，其中包含由空格分隔的单词。单词只包含小写字母。\n输出形式：三行输出（不同单词不足三个时输出实际数量）。每行包含一个单词和该单词的频率，两者之间用空格分隔。输出按频率降序排序，频率相同的按字典序（字母升序）排序。\n输入示例：\napple banana orange apple mango banana apple\n输出示例：\napple 3\nbanana 2\nmango 1\n提示：考虑使用 Python 内置的 set()、count() 和 sorted() 方法。",
+    "ref": "words = input().split()\nunique_words = list(set(words))\npairs = []\nfor word in unique_words:\n    pairs.append((word, words.count(word)))\n\npairs.sort(key=lambda item: (-item[1], item[0]))\nfor word, count in pairs[:3]:\n    print(word, count)",
+    "steps": [
+      "用 input().split() 读入字符串并按空格拆分成单词列表 words。",
+      "用 set(words) 去重，再转成列表 unique_words 得到所有不同单词。",
+      "创建 pairs 列表，对每个不同单词用 words.count(word) 统计出现次数，保存为 (word, count)。",
+      "用 pairs.sort(key=lambda item: (-item[1], item[0])) 排序：频率取负号实现降序，频率相同再按单词字典序升序。",
+      "遍历 pairs[:3]，每行输出单词和频率，中间用空格分隔。"
+    ],
+    "rubric": [
+      {
+        "text": "读入字符串并正确拆分成单词列表",
+        "points": 1
+      },
+      {
+        "text": "用 set() 去重并用 count() 统计每个单词频率",
+        "points": 3
+      },
+      {
+        "text": "按频率降序排序",
+        "points": 2
+      },
+      {
+        "text": "频率相同时按字典序升序排序",
+        "points": 2
+      },
+      {
+        "text": "正确输出前三个单词及次数",
+        "points": 2
+      }
+    ],
+    "explain": "题目要求只用列表，可以借助 set(words) 得到不重复单词列表，再用 words.count(word) 统计次数并存成 (单词, 次数) 对。排序时把次数取负号，就能让 sort 默认升序变成按次数降序；次数相同时用单词本身作第二排序关键字实现字典序。",
+    "trap": "不要用字典或 Counter（题目要求仅使用列表）；排序 key 写成 -item[1] 才能降序；相同频率不要随机输出，要按字母序；输出是单词和频率用空格分隔，不要输出括号或逗号。"
+  },
+  {
+    "id": "p69",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "词汇量统计（最高频单词）",
+    "requirement": "小 f 听说莎士比亚的总词汇量在 15000 个至 21000 个之间，在佩服之余，她也想要知道自己的词汇量如何。小 f 认为，对常用词汇的掌握相对来说更为重要，因此她想请你帮她统计一下，她平时最常使用的词汇是哪些。\n输入形式：\n第一行一个正整数 n，表示输入的行数。\n接下来 n 行，每行一个字符串，只包含空格和大小写字母，一行内多个单词之间用空格分割。\n输出形式：\n第一行一个正整数，表示出现最多次单词的次数。对于一个单词，不论其中字母的大小写如何变化，都视为同一个单词。如 python、PYTHON、PyTHOn 只算作一个单词。\n接下来若干行字符串，表示出现最多次的单词。如果出现最多次的单词不止一个，则需要根据输入时第一次出现的先后顺序逐行输出。请注意，输出的单词必须全为小写字母（即使输入中为大写）。\n输入示例：\n3\nuse THAT two two\nand THAT we should\nhear and we speak\n输出示例：\n2\nthat\ntwo\nand\nwe",
+    "ref": "n = int(input())\ncounts = {}\norder = []\n\nfor _ in range(n):\n    for word in input().lower().split():\n        if word not in counts:\n            counts[word] = 0\n            order.append(word)\n        counts[word] += 1\n\nmax_count = max(counts.values())\nprint(max_count)\nfor word in order:\n    if counts[word] == max_count:\n        print(word)",
+    "steps": [
+      "读入行数 n，创建计数字典 counts 和记录首次出现顺序的列表 order。",
+      "循环 n 次读取每行，用 input().lower().split() 把该行转为小写并拆成单词。",
+      "对每个单词：若不在 counts 中，先初始化 counts[word] = 0 并加入 order；然后 counts[word] += 1。",
+      "用 max(counts.values()) 得到出现次数的最大值 max_count 并输出。",
+      "按 order 中首次出现的顺序遍历单词，若 counts[word] == max_count 就输出该单词（已经是小写）。"
+    ],
+    "rubric": [
+      {
+        "text": "读入行数 n 并逐行拆分单词",
+        "points": 2
+      },
+      {
+        "text": "统一转为小写并保留首次出现顺序",
+        "points": 3
+      },
+      {
+        "text": "正确统计每个单词出现次数",
+        "points": 2
+      },
+      {
+        "text": "找出并输出最大出现次数",
+        "points": 1
+      },
+      {
+        "text": "按首次出现顺序逐行输出全部最高频单词",
+        "points": 2
+      }
+    ],
+    "explain": "先用 lower() 把每行统一成小写，避免大小写不同被当成不同单词；split() 会自动处理多个空格。用字典统计次数，同时用列表 order 记录每个单词第一次出现的顺序（字典本身不一定需要依赖顺序）；最后遍历 order 输出所有次数等于最大值的单词，保证并列时按首次出现顺序输出。",
+    "trap": "大小写不统一会导致同一个单词被拆成多个计数；输出必须全为小写；并列最高频的单词要全部输出并按首次出现顺序，不能只输出一个；不要把行数 n 也当成一个单词。"
+  },
+  {
+    "id": "p70",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "交通管制队列（SQueue）",
+    "requirement": "俾斯麦是个好交警，他每次都能出色地完成交通管制的任务。\n道路内已有 n 辆车排队，等待进入道路的还有 m 辆车。命令字符串由 A、B 组成：\n- A：将道路最前面的车开出去（出队）；\n- B：将等待队列最前面的车放进来（加入道路末尾）。\n请输出执行完所有命令后道路内的车辆序列（每行一辆车）。若执行过程中出现异常（道路为空时执行 A、等待队列为空时执行 B，或出现非法命令字符），输出一行 No 后立即结束程序，不再输出车辆序列。\n输入示例：\n3\na\nb\nc\n4\nd\ne\nf\ng\nAABBBAB\n输出示例：\nd\ne\nf\ng",
+    "ref": "n = int(input())\nroad = []\nfor _ in range(n):\n    road.append(input().strip())\n\nm = int(input())\nwaiting = []\nfor _ in range(m):\n    waiting.append(input().strip())\n\ncommands = input().strip()\nok = True\n\nfor cmd in commands:\n    if cmd == \"A\":\n        if not road:\n            ok = False\n            break\n        road.pop(0)\n    elif cmd == \"B\":\n        if not waiting:\n            ok = False\n            break\n        road.append(waiting.pop(0))\n    else:\n        ok = False\n        break\n\nif not ok:\n    print(\"No\")\nelse:\n    for car in road:\n        print(car)",
+    "steps": [
+      "读入 n 及 n 行初始车辆，按顺序存入列表 road（列表第 0 个元素是道路最前面的车）。",
+      "读入 m 及 m 行等待车辆，存入列表 waiting。",
+      "读入命令字符串 commands，设置标志 ok = True。",
+      "遍历每个命令：若为 A，先判断 road 是否为空，空则 ok=False 并 break，否则 road.pop(0) 删除最前面的车。",
+      "若为 B，先判断 waiting 是否为空，空则 ok=False 并 break，否则 waiting.pop(0) 取出等待的第一辆车并 append 到 road 末尾。",
+      "若遇到 A、B 以外的字符也令 ok=False 并 break；循环结束后 ok 为 False 输出 No，否则逐行输出 road 中的车辆。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入初始车辆和等待车辆队列",
+        "points": 2
+      },
+      {
+        "text": "A 命令正确从道路队首删除车辆",
+        "points": 2
+      },
+      {
+        "text": "B 命令正确从等待队首取车加入道路队尾",
+        "points": 2
+      },
+      {
+        "text": "检测空队列/非法命令异常并输出 No 后立即停止",
+        "points": 2
+      },
+      {
+        "text": "正常结束时按顺序每行输出一辆车",
+        "points": 2
+      }
+    ],
+    "explain": "道路和等待区都是队列：A 是道路队首出队（pop(0)），B 是等待队首出队并接到道路队尾（append）。执行命令前先检查对应队列是否为空；遇到异常输出 No 并直接结束，不输出道路序列。由于样例数据量小，直接用列表 pop(0) 即可。",
+    "trap": "A 应从道路最前面删除（pop(0)），不是 pop() 从末尾删除；B 应从等待队列最前面取车（pop(0)）再加入道路末尾；异常时要立即 break 并只输出 No；命令字符区分大小写，非法字符也要按异常处理。"
+  },
+  {
+    "id": "p71",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 3,
+    "q": "五子棋危险判断",
+    "requirement": "已知两人分别执白棋和黑棋在一个围棋棋盘上下五子棋，若同一颜色的棋子在同一条横行、纵列或斜线上连成 5 个棋子，则执该颜色棋子的人获胜。编写程序读入某一时刻下棋的状态，并判断是否有人即将获胜，即：同一颜色的棋子在同一条横行、纵列或斜线上连成 4 个棋子，且该 4 个棋子的两端至少有一端为空位置。\n输入的棋盘大小是 19×19，用数字 0 表示空位置，用数字 1 表示该位置下了一枚白色棋子，用数字 2 表示该位置下了一枚黑色棋子。假设同一颜色的棋子在同一条横行、纵列或斜线上连成的棋子个数不会超过 4 个，并且最多有一人连成线的棋子个数为 4。\n输入形式：从控制台输入 19 行，每行 19 个用空格分隔的数字 0、1 或 2。\n输出形式：\n若有人即将获胜，先输出即将获胜人的棋子颜色（1 表示白色棋子，2 表示黑色棋子），接着输出英文冒号，再输出连成 4 个棋子连线的起始位置“行,列”（行、列之间用英文逗号分隔）。棋盘横行自上往下、纵列自左往右从 1 开始计数；横行最小的棋子作为起始位置，若在同一行上，则取纵列数最小的棋子位置。\n若没有人获胜，则输出英文字符串 No。\n输入示例：\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 2 2 2 2 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n输出示例：\n2:5,3",
+    "ref": "board = []\nfor _ in range(19):\n    board.append(list(map(int, input().split())))\n\ndirections = [(0, 1), (1, 0), (1, 1), (1, -1)]\n\nfound = None\nfor r in range(19):\n    if found is not None:\n        break\n    for c in range(19):\n        color = board[r][c]\n        if color == 0:\n            continue\n        for dr, dc in directions:\n            r3 = r + 3 * dr\n            c3 = c + 3 * dc\n            if r3 < 0 or r3 >= 19 or c3 < 0 or c3 >= 19:\n                continue\n            same = True\n            for k in range(4):\n                if board[r + k * dr][c + k * dc] != color:\n                    same = False\n                    break\n            if not same:\n                continue\n            br = r - dr\n            bc = c - dc\n            ar = r + 4 * dr\n            ac = c + 4 * dc\n            before_empty = 0 <= br < 19 and 0 <= bc < 19 and board[br][bc] == 0\n            after_empty = 0 <= ar < 19 and 0 <= ac < 19 and board[ar][ac] == 0\n            if before_empty or after_empty:\n                found = (color, r + 1, c + 1)\n                break\n        if found is not None:\n            break\n\nif found is None:\n    print(\"No\")\nelse:\n    print(str(found[0]) + \":\" + str(found[1]) + \",\" + str(found[2]))",
+    "steps": [
+      "用 19 行输入构建 19×19 的二维列表 board。",
+      "定义四个方向 (0,1) 横行、(1,0) 纵列、(1,1) 主对角线、(1,-1) 副对角线。",
+      "按行从上到下、列从左到右、再按方向顺序扫描每个非空棋子，作为 4 连线的起点 (r,c)。",
+      "检查从 (r,c) 沿当前方向连续 4 个格子是否都在棋盘内且都等于同一颜色 color。",
+      "若连续 4 个同色，再检查起点前一个格子 (r-dr,c-dc) 和终点后一个格子 (r+4dr,c+4dc)：只要有一个在棋盘内且值为 0，就说明两端至少一端为空，记录 (color, r+1, c+1)。",
+      "扫描结束找到则输出“颜色:行,列”，否则输出 No。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入 19×19 棋盘",
+        "points": 2
+      },
+      {
+        "text": "检查横行、纵列、两条斜线四个方向",
+        "points": 3
+      },
+      {
+        "text": "正确判断连续 4 个同色棋子",
+        "points": 2
+      },
+      {
+        "text": "检查 4 个棋子两端至少一端为空位置",
+        "points": 2
+      },
+      {
+        "text": "起始位置规则与输出格式（颜色:行,列 / No）正确",
+        "points": 1
+      }
+    ],
+    "explain": "先枚举可能的起点和四个方向，检查连续 4 格是否同色（且非 0）；再检查这 4 格前后相邻的两格，只要有一个在棋盘内且为 0，就满足“即将获胜”。按行优先、列优先扫描，起点自然满足横行最小、同行纵列最小的规则；把行列转成 1 开始输出即可。",
+    "trap": "斜线方向有两条 (1,1) 和 (1,-1) 都要检查；端点只有一端为空也满足条件；棋盘边缘外的位置不能算空位（必须检查坐标在 0～18 内）；颜色 0 是空位不能参与连线；输出分隔符是英文冒号和英文逗号。"
+  },
+  {
+    "id": "p72",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "凯撒密码穷举解密",
+    "requirement": "凯撒密码按照字母表排列顺序，将明文中每个字母替换成其后第 k 个字母（k=1～25，称为密钥）。字母 z 之后接续 a，字母 Z 之后接续 A；只加密英文字母，区分大写和小写字母，其他字符保持不变。\n现截获了一段密文，请编写程序，输入加密后的字符串，穷举所有密钥并输出全部解密字符串。\n解密规则：对密钥 k（1～25），把密文中的英文字母向前移动 k 位得到明文，非字母字符原样保留。\n输入形式：一行密文。\n输出形式：按 k=1 到 25 的顺序输出 25 行，每行格式为“k:解密后的原文字符串”（k 与明文之间用英文冒号分隔）。\n输入示例：\nTgetafy SL 19:00 Lgfayzl\n输出示例（其中 k=18 时）：\n18:Bombing AT 19:00 Tonight",
+    "ref": "s = input()\nfor k in range(1, 26):\n    result = \"\"\n    for ch in s:\n        if \"a\" <= ch <= \"z\":\n            result += chr((ord(ch) - ord(\"a\") - k) % 26 + ord(\"a\"))\n        elif \"A\" <= ch <= \"Z\":\n            result += chr((ord(ch) - ord(\"A\") - k) % 26 + ord(\"A\"))\n        else:\n            result += ch\n    print(str(k) + \":\" + result)",
+    "steps": [
+      "用 input() 读入密文字符串 s（保留空格和标点）。",
+      "用 for k in range(1, 26) 枚举 25 个密钥。",
+      "对每个密钥 k，创建空字符串 result，遍历密文中的每个字符 ch。",
+      "若是小写字母，用 (ord(ch) - ord('a') - k) % 26 + ord('a') 计算向前移动 k 位后的字母并 chr() 转回字符。",
+      "若是大写字母，同理用 ord('A') 为基准计算；其他字符直接原样加入 result。",
+      "输出 str(k) + ':' + result，共 25 行。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入包含空格和标点的密文字符串",
+        "points": 1
+      },
+      {
+        "text": "枚举 k=1～25 共 25 个密钥",
+        "points": 2
+      },
+      {
+        "text": "小写字母向前移动 k 位并正确循环",
+        "points": 3
+      },
+      {
+        "text": "大写字母向前移动 k 位并保持大写",
+        "points": 2
+      },
+      {
+        "text": "非字母字符保持不变",
+        "points": 1
+      },
+      {
+        "text": "按“k:明文”格式输出 25 行",
+        "points": 1
+      }
+    ],
+    "explain": "加密是向后移动 k 位，所以解密要向前移动 k 位；字母在 0～25 之间循环，用 (序号 - k) % 26 处理越过 a/A 的情况。大写和小写分别以 'A'（65）和 'a'（97）为基准转换，非字母直接保留。穷举 k=1～25 即可得到全部候选明文。",
+    "trap": "解密方向别弄反（是减 k 不是加 k）；大写和小写要分别处理，不能统一转小写；空格、数字、冒号等非字母不能改动；Python 的 % 对负数会得到非负余数，适合循环移位；输出格式别漏掉 k 和冒号。"
+  },
+  {
+    "id": "p73",
+    "topic": "函数与模块",
+    "group": "func",
+    "diff": 2,
+    "q": "嵌套列表元素求和（递归）",
+    "requirement": "定义一个函数 total(xs: list) -> int，对诸如 [1, 2, [3, 4], 5] 这样嵌套结构列表中的所有元素求和。已知列表中只包含整数和嵌套列表，没有其他类型。\n部分主程序代码如下：\nls = eval(input())\nprint(total(ls))\n输入示例：\n[1,2,[3,4],5]\n输出示例：\n15",
+    "ref": "def total(xs: list) -> int:\n    result = 0\n    for x in xs:\n        if isinstance(x, list):\n            result += total(x)\n        else:\n            result += x\n    return result\n\nls = eval(input())\nprint(total(ls))",
+    "steps": [
+      "定义函数 total(xs: list) -> int，初始化累加和 result = 0。",
+      "遍历列表 xs 中的每个元素 x。",
+      "用 isinstance(x, list) 判断 x 是否为列表：如果是，就递归调用 total(x) 并把返回值累加到 result。",
+      "否则 x 是整数，直接 result += x。",
+      "遍历结束后 return result。",
+      "主程序用 eval(input()) 把输入的嵌套列表字符串转成 Python 列表，再调用 total(ls) 并打印结果。"
+    ],
+    "rubric": [
+      {
+        "text": "正确定义 total(xs) 函数并返回整数",
+        "points": 2
+      },
+      {
+        "text": "遍历列表元素并区分整数与子列表",
+        "points": 3
+      },
+      {
+        "text": "遇到嵌套列表时递归调用 total 求和",
+        "points": 3
+      },
+      {
+        "text": "能把各层结果和当前层整数正确累加",
+        "points": 1
+      },
+      {
+        "text": "主程序用 eval 读取嵌套列表并输出",
+        "points": 1
+      }
+    ],
+    "explain": "嵌套列表可以看成一棵树：当前层遇到整数就直接加，遇到子列表就交给同一个函数递归处理，再把返回值加进来。递归终止于没有子列表的普通列表。eval(input()) 能把输入的 [1,2,[3,4],5] 直接转成嵌套列表（运行器已支持）。",
+    "trap": "不要用 sum(xs) 直接求和（遇到子列表会报错）；要判断 x 是 list 而不是用 type(x)==int 漏掉子列表；递归调用后别忘了累加返回值；空列表应返回 0。"
+  },
+  {
+    "id": "p74",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 1,
+    "q": "电话号码格式检查",
+    "requirement": "假设电话号码的模式为：3 个数字，一个短横线，4 个数字，一个短横线，4 个数字，例如 186-7123-4567。编写程序，检查输入的字符串是否匹配电话号码模式，若匹配输出 True，否则输出 False。\n输入示例：\n186-7123-4567\n输出示例：\nTrue\n输入示例2：\n186--123-4567\n输出示例2：\nFalse",
+    "ref": "s = input().strip()\nparts = s.split(\"-\")\nok = False\nif len(parts) == 3:\n    a, b, c = parts\n    if len(a) == 3 and len(b) == 4 and len(c) == 4 and a.isdigit() and b.isdigit() and c.isdigit():\n        ok = True\nprint(ok)",
+    "steps": [
+      "用 input().strip() 读入字符串并去掉首尾空白。",
+      "用 split(\"-\") 按短横线拆分，得到 parts 列表。",
+      "只有当 parts 的长度恰好为 3 时，才继续检查三段长度分别为 3、4、4。",
+      "用 isdigit() 检查每一段是否全部是数字字符；所有条件都满足时 ok = True，否则为 False。",
+      "输出 True 或 False。"
+    ],
+    "rubric": [
+      {
+        "text": "读入字符串并按短横线拆分",
+        "points": 2
+      },
+      {
+        "text": "检查恰好有 3 段且长度为 3/4/4",
+        "points": 4
+      },
+      {
+        "text": "检查每段全部为数字字符",
+        "points": 2
+      },
+      {
+        "text": "正确输出 True 或 False",
+        "points": 2
+      }
+    ],
+    "explain": "最简单的方法是按 '-' 拆分，检查段数和每段长度，再用 isdigit() 确认每段都是数字。注意 186--123-4567 会拆出 4 段（中间有空字符串），因此不匹配；任何多横线、少横线、非数字字符都会被排除。",
+    "trap": "split(\"-\") 后得到 4 段说明格式错误；长度不足/超过都不是“恰好”；不要用 isalpha() 或只判断长度；输出是 Python 布尔值 True/False（首字母大写）。"
+  },
+  {
+    "id": "p75",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 1,
+    "q": "生成平方列表",
+    "requirement": "输入一个正整数 n，产生一个列表，列表内的元素为 1 至 n 的平方。\n输入示例：\n3\n输出示例：\n[1,4,9]\n（输出格式与样例一致：方括号内元素用英文逗号分隔，逗号后不加空格。）",
+    "ref": "n = int(input())\nsquares = [i * i for i in range(1, n + 1)]\nprint(\"[\" + \",\".join(map(str, squares)) + \"]\")",
+    "steps": [
+      "用 int(input()) 读入正整数 n。",
+      "使用列表推导式 [i * i for i in range(1, n + 1)] 生成 1 到 n 的平方列表。",
+      "用 map(str, squares) 把每个平方数转成字符串，再用 \",\".join(...) 用英文逗号拼接。",
+      "在两端加上方括号并输出，得到与样例一致的 [1,4,9]。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入正整数 n",
+        "points": 1
+      },
+      {
+        "text": "生成 1 到 n 的平方列表（包含 n）",
+        "points": 4
+      },
+      {
+        "text": "列表元素类型和顺序正确",
+        "points": 2
+      },
+      {
+        "text": "按样例格式输出方括号和逗号分隔",
+        "points": 3
+      }
+    ],
+    "explain": "利用列表推导式 [i * i for i in range(1, n + 1)] 可以简洁地生成平方列表；注意 range 的终点写 n + 1 才能包含 n。直接 print(squares) 会在逗号后加空格（输出 [1, 4, 9]），与样例 [1,4,9] 不一致，因此用 join 手动拼接。",
+    "trap": "range(1, n) 会漏掉 n；直接打印列表会多出空格；输出必须有方括号且逗号后不能有空格；n=1 时应输出 [1]。"
   }
 ];
 
@@ -9267,9 +9672,9 @@ self.onmessage = function (event) {
   const PRACTICE_KEY = "py_mock_practice_v1";
   const QUIZ_KEY = "py_mock_mcq_quiz_v1";
   const QUIZ_ATTEMPTS_KEY = "py_mock_mcq_attempts_v1";
-  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65"];
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75"];
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
-  const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65"];
+  const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75"];
   const HOMEWORK_CODE_ID_SET = new Set(HOMEWORK_CODE_IDS);
   const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
 
@@ -9296,6 +9701,12 @@ self.onmessage = function (event) {
     fix: ["c01", "c15"],
     code: ["p25", "p26", "p27", "p01", "p04"]
   };
+
+  const GOBANG_SAMPLE = Array.from({ length: 19 }, (_, r) => {
+    const row = Array(19).fill(0);
+    if (r === 4) { row[2] = 2; row[3] = 2; row[4] = 2; row[5] = 2; }
+    return row.join(" ");
+  }).join(String.fromCharCode(10));
 
   const CODE_SAMPLES = {
     p01: "85 90 78 60",
@@ -9356,7 +9767,17 @@ self.onmessage = function (event) {
     p62: "3,4,5",
     p63: "2100,2",
     p64: ["3", "1 -2 7", "2 8 -5", "3 6 9", "+", "3 5 7", "-1 2 6", "3 7 10", "-", "1 -2 7", "2 8 -5", "3 6 9", "#"].join(String.fromCharCode(10)),
-    p65: "abcbcd"
+    p65: "abcbcd",
+    p66: "int a[10] = { 2, 5239, 89 };",
+    p67: ["海豚 228kg", "北极熊 0.75t", "企鹅 35kg", "海豹 0.35t", "白鲸 1.35t", "-1"].join(String.fromCharCode(10)),
+    p68: "apple banana orange apple mango banana apple",
+    p69: ["3", "use THAT two two", "and THAT we should", "hear and we speak"].join(String.fromCharCode(10)),
+    p70: ["3", "a", "b", "c", "4", "d", "e", "f", "g", "AABBBAB"].join(String.fromCharCode(10)),
+    p71: GOBANG_SAMPLE,
+    p72: "Tgetafy SL 19:00 Lgfayzl",
+    p73: "[1,2,[3,4],5]",
+    p74: "186-7123-4567",
+    p75: "3"
   };
 
   const bankMap = {
