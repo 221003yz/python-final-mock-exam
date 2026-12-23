@@ -1495,7 +1495,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">98</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">108</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -1692,13 +1692,13 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="tiny muted">先别写代码：说出输入输出和关键步骤，再把打乱的步骤排成正确顺序。进度和笔记自动保存在本机。</p>
             </div>
             <div class="thought-progress">
-              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">49</b></span>
+              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">59</b></span>
               <button type="button" class="btn btn-ghost btn-sm" id="thoughtResetBtn">清空练习记录</button>
             </div>
           </div>
           <div class="thought-filters" id="thoughtFilters">
-            <button type="button" class="filter-btn" data-thought-filter="homework">课后作业 18 题</button>
-            <button type="button" class="filter-btn active" data-thought-filter="new">新增 23 题</button>
+            <button type="button" class="filter-btn" data-thought-filter="homework">课后作业 28 题</button>
+            <button type="button" class="filter-btn active" data-thought-filter="new">新增 33 题</button>
             <button type="button" class="filter-btn" data-thought-filter="all">全部编程题</button>
             <button type="button" class="filter-btn" data-thought-filter="func">函数与模块</button>
             <button type="button" class="filter-btn" data-thought-filter="data">组合数据类型</button>
@@ -1926,7 +1926,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 98 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 108 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -8487,6 +8487,414 @@ window.BANK_CODE = [
     ],
     "explain": "莱布尼茨公式是 π/4 = 1 - 1/3 + 1/5 - 1/7 + …，每项符号交替、分母每次加 2。题目要求“直到最后一项的绝对值小于 10⁻⁶ 为止”，即遇到绝对值小于 10⁻⁶ 的项就停止，不把这一项加入总和；累加和最后乘 4 得到 π。",
     "trap": "分母每次要加 2 不是加 1；符号要交替取反；判断条件是先判断再累加，若先累加再判断会得到 3.141595 而不是样例的 3.141591；最后别忘乘 4；输出保留 6 位小数。"
+  },
+  {
+    "id": "p56",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 1,
+    "q": "计算税后工资",
+    "requirement": "假设税前工资和税率如下（s 代表税前工资，t 代表税率）：\ns < 1000          t = 0%\n1000 <= s < 2000  t = 10%\n2000 <= s < 3000  t = 15%\n3000 <= s < 4000  t = 20%\n4000 <= s         t = 25%\n编写程序，要求用户输入税前工资额 s（可以是浮点数），然后用 if-elif-else 计算并输出税后工资额，保留小数点后两位。\n输入示例：\n3000\n输出示例：\n2400.00",
+    "ref": "s = float(input())\nif s < 1000:\n    t = 0\nelif s < 2000:\n    t = 0.10\nelif s < 3000:\n    t = 0.15\nelif s < 4000:\n    t = 0.20\nelse:\n    t = 0.25\nprint(f\"{s * (1 - t):.2f}\")",
+    "steps": [
+      "用 float(input()) 读入税前工资 s。",
+      "用 if-elif-else 按区间确定税率：s<1000 为 0；1000≤s<2000 为 10%；2000≤s<3000 为 15%；3000≤s<4000 为 20%；4000 及以上为 25%。",
+      "按“税后工资 = s × (1 - 税率)”计算。",
+      "用 f-string 的 {:.2f} 保留两位小数并输出。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入税前工资并转为 float",
+        "points": 1
+      },
+      {
+        "text": "if-elif-else 分支和区间边界正确",
+        "points": 4
+      },
+      {
+        "text": "各档税率设置正确",
+        "points": 2
+      },
+      {
+        "text": "税后工资计算公式正确",
+        "points": 2
+      },
+      {
+        "text": "输出保留两位小数",
+        "points": 1
+      }
+    ],
+    "explain": "边界值要归入后一个区间：1000 按 10%、2000 按 15%、3000 按 20%、4000 按 25%，所以判断时依次写 s < 1000、s < 2000、s < 3000、s < 4000，前面的条件不满足才继续往下判断。税后工资 = 税前工资 × (1 - 税率)。",
+    "trap": "把边界写成 <= 会算错（如 3000 应属于 20% 档）；税率 10% 要写成 0.10，不要写成 10；最后别忘了保留两位小数。"
+  },
+  {
+    "id": "p57",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "停车费计算",
+    "requirement": "进入停车场开始计费。停车时间小于 0.5 小时不收费；每小时收费 5 元；不足 1 小时按 1 小时收费；最多收费 50 元，也就是 10 小时及以上都是 50 元。\n输入停车时间（单位：小时，可以为小数），输出停车费（整数元）。\n输入示例：\n4.1\n输出示例：\n25\n说明：4.1 小时按 5 小时收费，5×5=25 元；0.5 小时按 1 小时收费，10 小时及以上按 50 元封顶。",
+    "ref": "parking_time = float(input())\nif parking_time < 0.5:\n    fee = 0\nelse:\n    hours = int(parking_time)\n    if parking_time > hours:\n        hours += 1\n    fee = hours * 5\n    if fee > 50:\n        fee = 50\nprint(fee)",
+    "steps": [
+      "用 float(input()) 读入停车时间 parking_time。",
+      "若 parking_time < 0.5，直接令 fee = 0（不收费）。",
+      "否则计算计费小时数：先取整数部分 hours = int(parking_time)，若时间还有小数部分（parking_time > hours）则 hours 加 1，实现“不足 1 小时按 1 小时”。",
+      "按每小时 5 元计算 fee = hours * 5。",
+      "若 fee > 50，则封顶为 50。",
+      "输出整数 fee。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入停车时间并转为 float",
+        "points": 1
+      },
+      {
+        "text": "小于 0.5 小时不收费判断正确",
+        "points": 2
+      },
+      {
+        "text": "不足 1 小时按 1 小时向上取整正确",
+        "points": 3
+      },
+      {
+        "text": "每小时 5 元计算正确",
+        "points": 2
+      },
+      {
+        "text": "超过 50 元封顶处理正确",
+        "points": 1
+      },
+      {
+        "text": "输出整数格式正确",
+        "points": 1
+      }
+    ],
+    "explain": "先排除小于 0.5 小时的情况；否则需要把实际停车时间向上取整为计费小时数：整数部分加 1（当有小数部分时）。例如 4.1→5 小时、0.5→1 小时、4.0→4 小时。最后用 min(fee, 50) 或 if 判断封顶。",
+    "trap": "不要直接用 int() 截断，否则 4.1 会只算 4 小时；0.5 小时按题意要收费（只有小于 0.5 才免费）；10 小时及以上要封顶 50 元；输出不要带小数位。"
+  },
+  {
+    "id": "p58",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 1,
+    "q": "判断三位水仙花数",
+    "requirement": "输入一个三位正整数 abc，如果满足 a³ + b³ + c³ = abc，则该数是水仙花数。例如 123 不等于 1+8+27，所以 123 不是水仙花数。\n编写程序，输入一个整数并判断：\n（1）当输入不是三位数（小于 100 或大于 999）时，输出 error；\n（2）否则输出 true 或 false（全部小写）。\n输入示例：\n123\n输出示例：\nfalse",
+    "ref": "n = int(input())\nif n < 100 or n > 999:\n    print(\"error\")\nelse:\n    a = n // 100\n    b = (n // 10) % 10\n    c = n % 10\n    if a ** 3 + b ** 3 + c ** 3 == n:\n        print(\"true\")\n    else:\n        print(\"false\")",
+    "steps": [
+      "用 int(input()) 读入整数 n。",
+      "先做范围检测：若 n < 100 或 n > 999，输出 error 并结束判断。",
+      "拆分各位数字：百位 a = n // 100，十位 b = (n // 10) % 10，个位 c = n % 10。",
+      "用 ** 计算立方和 a**3 + b**3 + c**3，与 n 比较。",
+      "相等输出 true，否则输出 false。"
+    ],
+    "rubric": [
+      {
+        "text": "读入整数并做三位数范围检测输出 error",
+        "points": 2
+      },
+      {
+        "text": "正确拆分百位、十位、个位",
+        "points": 3
+      },
+      {
+        "text": "使用 ** 计算各位立方并求和",
+        "points": 3
+      },
+      {
+        "text": "正确比较并输出小写 true/false",
+        "points": 2
+      }
+    ],
+    "explain": "三位数范围是 100 到 999；水仙花数满足各位数字立方和等于本身（如 153=1+125+27）。用 // 和 % 拆位：百位 n//100，十位 (n//10)%10，个位 n%10。Python 中乘方用 **，不是 ^（^ 是按位异或）。",
+    "trap": "范围检测要在拆位前完成，否则 99 之类的数也会被误判；乘方写成 ^ 会得到错误结果；输出要求小写 true/false/error，不要写成 True/False。"
+  },
+  {
+    "id": "p59",
+    "topic": "函数与模块",
+    "group": "func",
+    "diff": 2,
+    "q": "奇数之和（自定义函数）",
+    "requirement": "将 1～p 之间奇数顺序累加存入 n 中，直到其和首次等于或大于 q 为止，或 1～p 之间所有奇数参与累加为止。\n程序输入 p、q 的值，输出 n 的值、参与累加的奇数个数，以及参与运算的最大的那个奇数（分别占一行）。\n要求：用两个 input() 函数输入 p 和 q 的值作为实参，调用自定义函数 oddNumSum() 实现上述功能。\n输入示例：\n1000\n4000\n输出示例：\n4096\n64\n127",
+    "ref": "def oddNumSum(p, q):\n    total = 0\n    count = 0\n    largest = 0\n    for x in range(1, p + 1, 2):\n        total += x\n        count += 1\n        largest = x\n        if total >= q:\n            break\n    return total, count, largest\n\np = int(input())\nq = int(input())\nn, count, largest = oddNumSum(p, q)\nprint(n)\nprint(count)\nprint(largest)",
+    "steps": [
+      "定义函数 oddNumSum(p, q)：初始化累加和 total=0、计数器 count=0、最大奇数 largest=0。",
+      "用 for x in range(1, p + 1, 2) 依次枚举 1～p 之间的奇数（步长为 2）。",
+      "每加入一个奇数 x，就执行 total += x、count += 1、largest = x。",
+      "如果累加和 total 首次大于或等于 q，用 break 提前结束循环；若循环自然结束，说明 1～p 的奇数已全部累加。",
+      "函数返回 (total, count, largest) 三个值。",
+      "主程序用两个 input() 读取 p、q，调用 oddNumSum(p, q)，将返回值分别打印在三行。"
+    ],
+    "rubric": [
+      {
+        "text": "定义函数 oddNumSum(p, q)",
+        "points": 2
+      },
+      {
+        "text": "主程序用两个 input() 读取并作为实参调用",
+        "points": 2
+      },
+      {
+        "text": "正确遍历 1～p 之间的奇数并累加",
+        "points": 2
+      },
+      {
+        "text": "首次达到或超过 q 时停止",
+        "points": 2
+      },
+      {
+        "text": "正确返回累加和、个数、最大奇数",
+        "points": 1
+      },
+      {
+        "text": "分三行输出结果",
+        "points": 1
+      }
+    ],
+    "explain": "range(1, p + 1, 2) 生成 1、3、5、…、不超过 p 的奇数。因为累加和是递增的，第一次满足 total >= q 时就能确定停止位置。注意题目说的是“首次等于或大于 q 为止”，累加后判断并用 break 即可。",
+    "trap": "range 写成 range(1, p, 2) 会漏掉 p 本身（当 p 为奇数时）；判断条件写 total > q 会漏掉恰好等于 q 的情况；函数要把三个结果都返回，主程序分别输出三行。"
+  },
+  {
+    "id": "p60",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "ISBN 校验码判断与修正",
+    "requirement": "每一本正式出版的图书都有一个 ISBN 号码与之对应。自 2007 年开始，ISBN 码包括 13 位数字和 4 位分隔符，其中符号“-”就是分隔符（键盘上的减号），13 位书号的最后一位数字为稽核号，数值范围由 0 至 9，其计算方法如下：\n（1）用 1 分别乘书号的前 12 位数字中的奇数位，用 3 乘偶数位（去掉分隔符“-”后的位数，第一个数字是第 1 位，从奇数位开始）；\n（2）将各乘积相加，求出总和；\n（3）将总和除以 10，得出余数；\n（4）将 10 减去余数后即为稽核号；如相减后的数值为 10，稽核号则为 0。\n输入一行字符串，代表一本书的 ISBN 号码。假如输入的 ISBN 号码的识别码正确，那么输出 Right；否则，按照规定的格式输出正确的 ISBN 号码（包括分隔符“-”）。\n输入示例：\n978-7-121-28484-3\n输出示例：\n978-7-121-28484-7",
+    "ref": "isbn = input().strip()\ndigits = isbn.replace(\"-\", \"\")\ntotal = 0\nfor i in range(12):\n    digit = int(digits[i])\n    if i % 2 == 0:\n        total += digit\n    else:\n        total += digit * 3\n\ncheck = (10 - total % 10) % 10\nif check == int(digits[12]):\n    print(\"Right\")\nelse:\n    print(isbn[:-1] + str(check))",
+    "steps": [
+      "读入 ISBN 字符串并去掉首尾空白，用 replace(\"-\", \"\") 去掉分隔符得到 13 位数字字符串 digits。",
+      "遍历前 12 位（下标 0～11）：下标 0 对应第 1 位（奇数位），因此偶数下标乘 1，奇数下标乘 3。",
+      "把每个数字乘对应权重后累加到 total。",
+      "计算余数 total % 10，稽核号 check = (10 - total % 10) % 10（这样余数为 0 时结果为 0）。",
+      "比较 check 与 digits[12]：相等输出 Right。",
+      "否则把原字符串最后一位替换成 check，输出修正后的 ISBN（保留原来的“-”分隔符）。"
+    ],
+    "rubric": [
+      {
+        "text": "读入并去掉“-”得到 13 位数字",
+        "points": 2
+      },
+      {
+        "text": "前 12 位奇数位乘 1、偶数位乘 3",
+        "points": 3
+      },
+      {
+        "text": "求和取余并正确计算稽核号（含 10→0）",
+        "points": 3
+      },
+      {
+        "text": "校验正确时输出 Right",
+        "points": 1
+      },
+      {
+        "text": "错误时输出修正后的 ISBN 且保留分隔符",
+        "points": 1
+      }
+    ],
+    "explain": "去掉“-”后，第 1 位对应下标 0（奇数位，权重 1），第 2 位对应下标 1（偶数位，权重 3）；用 i % 2 == 0 判断下标奇偶。稽核号公式 (10 - total % 10) % 10 同时处理了余数为 0 时稽核号应为 0 的情况。修正时直接改原字符串最后一位，就能保留分隔符位置。",
+    "trap": "去掉“-”后不要再用原字符串的位数判断奇偶；13 位中最后一位是稽核号，只对前 12 位加权；余数为 0 时直接写 10 - 0 = 10 会出错，应取 % 10 得 0；错误时不要只输出一个数字，要输出完整 ISBN。"
+  },
+  {
+    "id": "p61",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 1,
+    "q": "判断整数能否被 11 整除",
+    "requirement": "有如下结论：如果一个整数的奇数位上的数字之和与偶数位上的数字之和的差能被 11 整除，那么这个数能被 11 整除。（注：每个整数从个位开始计算位数；以 123456 为例，奇数位之和为 6+4+2=12，偶数位之和为 5+3+1=9。）\n请利用上述结论，任意给出一个 n 位正整数，输出其奇数位上的数字之和、偶数位上的数字之和，并判断其能否被 11 整除。\n输入示例：\n654321\n输出示例：\n9\n12\nFALSE\n（输出 FALSE 或 TRUE。）",
+    "ref": "s = input().strip()\nodd_sum = 0\neven_sum = 0\nfor i in range(len(s)):\n    digit = int(s[len(s) - 1 - i])\n    if i % 2 == 0:\n        odd_sum += digit\n    else:\n        even_sum += digit\n\nprint(odd_sum)\nprint(even_sum)\nif abs(odd_sum - even_sum) % 11 == 0:\n    print(\"TRUE\")\nelse:\n    print(\"FALSE\")",
+    "steps": [
+      "读入正整数字符串 s（用字符串处理方便逐位取数字）。",
+      "初始化奇数位之和 odd_sum 与偶数位之和 even_sum 为 0。",
+      "用 for i in range(len(s)) 从个位开始取数：s[len(s)-1-i] 的 i=0 对应个位（第 1 位，奇数位）。",
+      "根据 i % 2 判断：i 为偶数时加到 odd_sum，i 为奇数时加到 even_sum。",
+      "先分别输出 odd_sum 和 even_sum。",
+      "计算 abs(odd_sum - even_sum) % 11；余数为 0 输出 TRUE，否则输出 FALSE。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入整数并按从个位开始分奇偶位",
+        "points": 4
+      },
+      {
+        "text": "正确累加奇数位和与偶数位和",
+        "points": 3
+      },
+      {
+        "text": "用差能被 11 整除进行判断",
+        "points": 2
+      },
+      {
+        "text": "按三行输出且 TRUE/FALSE 大写正确",
+        "points": 1
+      }
+    ],
+    "explain": "从个位开始编号：个位是第 1 位（奇数位），十位是第 2 位（偶数位），因此从右向左遍历时下标 0、2、4… 加到奇数位和，1、3、5… 加到偶数位和。判断差是否能被 11 整除时用 abs 取绝对值，避免出现负数取余的困惑；差为 0 也属于能被 11 整除。",
+    "trap": "不要从左往右直接按下标 0 当奇数位（会依赖数字总位数奇偶）；输出顺序是奇数位和、偶数位和、布尔结果，分三行；题目要求大写 TRUE/FALSE。"
+  },
+  {
+    "id": "p62",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 1,
+    "q": "三角形判断与分类",
+    "requirement": "输入三个数，判断它们能否构成一个三角形。若能，则输出三角形是等边三角形、直角三角形，还是普通三角形；若不能，则输出 false。\n输出规则（全部小写英文）：\n- 不能构成三角形：false\n- 等边三角形：equilateral triangle\n- 直角三角形：right triangle\n- 普通三角形：ordinary triangle\n输入示例：\n3,4,5\n输出示例：\nright triangle\n提示：可用 eval() 和 input() 函数一次性输入 3 个值，输入数字时用逗号分隔。",
+    "ref": "a, b, c = eval(input())\nif a <= 0 or b <= 0 or c <= 0:\n    print(\"false\")\nelse:\n    sides = sorted([a, b, c])\n    x, y, z = sides[0], sides[1], sides[2]\n    if x + y <= z:\n        print(\"false\")\n    elif a == b and b == c:\n        print(\"equilateral triangle\")\n    elif x * x + y * y == z * z:\n        print(\"right triangle\")\n    else:\n        print(\"ordinary triangle\")",
+    "steps": [
+      "用 a, b, c = eval(input()) 读入三个逗号分隔的数。",
+      "先检查边长是否为正数；再用 sorted([a, b, c]) 得到从小到大排列的 x、y、z。",
+      "判断三角形不等式：若 x + y <= z（或存在非正边长），说明不能构成三角形，输出 false。",
+      "能构成三角形时，先判断 a == b and b == c，若成立输出 equilateral triangle。",
+      "否则判断 x*x + y*y == z*z，若成立输出 right triangle。",
+      "其余情况输出 ordinary triangle。"
+    ],
+    "rubric": [
+      {
+        "text": "用 eval(input()) 正确读入三边",
+        "points": 2
+      },
+      {
+        "text": "正确判断能否构成三角形并输出 false",
+        "points": 3
+      },
+      {
+        "text": "等边三角形判断正确",
+        "points": 1
+      },
+      {
+        "text": "直角三角形判断正确（排序后判断两短边平方和）",
+        "points": 2
+      },
+      {
+        "text": "普通三角形判断正确",
+        "points": 1
+      },
+      {
+        "text": "输出英文格式小写正确",
+        "points": 1
+      }
+    ],
+    "explain": "三角形任意两边之和大于第三边，排序后只需判断最短两边之和是否大于最长边：x + y > z。等边看三边相等；直角看两短边平方和是否等于最长边平方。先判等边再判直角，最后普通，避免分类顺序混乱。",
+    "trap": "不要用 a+b>c 单独判断（若不排序可能漏判）；等边三角形也满足两边相等但不应输出 right；不能构成三角形时输出 false 而不是中文；边长含 0 或负数也不能构成三角形。"
+  },
+  {
+    "id": "p63",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 1,
+    "q": "通过年份和月份求该月天数",
+    "requirement": "输入日期的年份和月份，求该月有多少天。提示：对于月份为 1、3、5、7、8、10、12 的月份天数为 31，月份为 4、6、9、11 的月份天数为 30，月份为 2 时要结合年份考虑闰年的情况。\n输入示例：\n2100,2\n输出示例：\n28\n说明：能被 4 整除但不能被 100 整除的为闰年，或者能被 400 整除的为闰年。可用 eval() 和 input() 一次性输入年份和月份，用逗号分隔。",
+    "ref": "year, month = eval(input())\nif month in (1, 3, 5, 7, 8, 10, 12):\n    days = 31\nelif month in (4, 6, 9, 11):\n    days = 30\nelif month == 2:\n    if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:\n        days = 29\n    else:\n        days = 28\nelse:\n    days = 0\nprint(days)",
+    "steps": [
+      "用 year, month = eval(input()) 读入逗号分隔的年份和月份。",
+      "大月（1、3、5、7、8、10、12）直接令 days = 31。",
+      "小月（4、6、9、11）令 days = 30。",
+      "月份为 2 时判断闰年：能被 4 整除且不能被 100 整除，或者能被 400 整除，则 days = 29，否则 days = 28。",
+      "输出 days。"
+    ],
+    "rubric": [
+      {
+        "text": "用 eval(input()) 正确读入年份和月份",
+        "points": 2
+      },
+      {
+        "text": "31 天和 30 天的月份判断正确",
+        "points": 3
+      },
+      {
+        "text": "闰年条件正确",
+        "points": 3
+      },
+      {
+        "text": "2 月闰年 29 天、平年 28 天判断正确",
+        "points": 1
+      },
+      {
+        "text": "输出整数天数",
+        "points": 1
+      }
+    ],
+    "explain": "先按月份分三类：31 天的月份、30 天的月份、2 月。闰年条件是 (year % 4 == 0 and year % 100 != 0) or year % 400 == 0；2100 能被 100 整除但不能被 400 整除，所以不是闰年，2 月有 28 天。",
+    "trap": "闰年条件容易漏掉“不能被 100 整除”或“能被 400 整除”；2 月不能直接写 28；eval(input()) 需要输入带逗号的两个数，如 2100,2。"
+  },
+  {
+    "id": "p64",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "矩阵加、减运算",
+    "requirement": "对于多个 N 阶矩阵，依次进行加、减运算。\n输入格式：\n第一行只有一个整数 N（1≤N≤10），代表矩阵的阶数。\n接下来是一个矩阵，是 N 行，每行有 N 个整数（可能是正、负整数），是矩阵的所有元素。\n然后一行只含一个字符“+”或“-”，代表加、减操作。\n然后用同样的方式输入另一个矩阵。\n后续仍然是运算符和矩阵。直至运算符为“#”时停止计算，将结果输出。\n输出格式：\n输出矩阵的运算结果。输出 N 行，每行对应矩阵在该行上的所有元素。每个元素占 5 个字符宽度（包括负号），向右对齐，不足部分补空格。\n输入示例：\n3\n1 -2 7\n2 8 -5\n3 6 9\n+\n3 5 7\n-1 2 6\n3 7 10\n-\n1 -2 7\n2 8 -5\n3 6 9\n#\n输出示例：\n    3    5    7\n   -1    2    6\n    3    7   10",
+    "ref": "n = int(input())\nresult = []\nfor _ in range(n):\n    result.append(list(map(int, input().split())))\n\nwhile True:\n    op = input().strip()\n    if op == \"#\":\n        break\n    matrix = []\n    for _ in range(n):\n        matrix.append(list(map(int, input().split())))\n    for i in range(n):\n        for j in range(n):\n            if op == \"+\":\n                result[i][j] += matrix[i][j]\n            else:\n                result[i][j] -= matrix[i][j]\n\nfor row in result:\n    line = \"\"\n    for value in row:\n        line += str(value).rjust(5)\n    print(line)",
+    "steps": [
+      "读入阶数 n，创建空列表 result，循环 n 次读取每行整数并保存为二维列表（初始矩阵）。",
+      "用 while True 循环读入一行运算符 op；若 op 为 \"#\" 则用 break 结束输入。",
+      "读取下一个 n 行矩阵 matrix。",
+      "用两层循环遍历 i、j：若 op 为 \"+\" 则 result[i][j] += matrix[i][j]，否则（\"-\"）result[i][j] -= matrix[i][j]。",
+      "回到循环开头继续读下一个运算符，直到遇到 \"#\"。",
+      "输出 result：对每行每个元素用 str(value).rjust(5) 右对齐到 5 个字符宽度，依次拼接后打印整行。"
+    ],
+    "rubric": [
+      {
+        "text": "读入 N 和初始矩阵并保存为二维列表",
+        "points": 2
+      },
+      {
+        "text": "循环读取运算符和矩阵直到 # 停止",
+        "points": 2
+      },
+      {
+        "text": "正确执行矩阵加、减并更新累计结果",
+        "points": 3
+      },
+      {
+        "text": "每个元素占 5 字符宽并右对齐",
+        "points": 2
+      },
+      {
+        "text": "按 N 行输出结果",
+        "points": 1
+      }
+    ],
+    "explain": "矩阵加、减是两个矩阵对应位置元素相加或相减。用二维列表 result 保存当前累计结果，每读入一个新矩阵就原地更新；遇到 \"#\" 停止读入。输出时每个元素用 rjust(5) 补足到 5 个字符宽度，负数也包含在宽度内（如 -1 变成 \"   -1\"）。",
+    "trap": "输入格式中加法矩阵只出现一次，后续可能连续多个运算符和矩阵，必须用 while 循环读到 #；不要每次新建 result 丢掉前面的累计结果；输出宽度是 5 且右对齐，元素之间不要再额外加空格。"
+  },
+  {
+    "id": "p65",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 1,
+    "q": "删除重复字符",
+    "requirement": "输入一个字符串（全为字母字符），删除字符串中的重复字符，保留每个字符第一次出现的位置，按原顺序输出。\n输入示例：\nabcbcd\n输出示例：\nabcd\n说明：删除第二个和第三个“b”以及重复出现的“c”，保留第一个遇到的不同字符。",
+    "ref": "s = input().strip()\nresult = \"\"\nfor ch in s:\n    if ch not in result:\n        result += ch\nprint(result)",
+    "steps": [
+      "用 input().strip() 读入原字符串 s，创建空字符串 result 保存结果。",
+      "用 for ch in s 按原顺序遍历每个字符。",
+      "判断字符 ch 是否已经在 result 中出现：若不在，就用 result += ch 追加到末尾。",
+      "遍历结束后输出 result。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入字符串",
+        "points": 1
+      },
+      {
+        "text": "按原字符串顺序遍历字符",
+        "points": 2
+      },
+      {
+        "text": "判断字符是否已经出现过",
+        "points": 3
+      },
+      {
+        "text": "仅保留第一次出现的字符并保持顺序",
+        "points": 3
+      },
+      {
+        "text": "输出结果字符串",
+        "points": 1
+      }
+    ],
+    "explain": "按字符从左到右扫描，用一个字符串 result 记录已经保留的字符；如果当前字符还没有出现过，就追加到 result 末尾。这样既去除了重复字符，又保持了每个字符第一次出现的相对顺序。",
+    "trap": "不要用 set 后直接转字符串（会打乱顺序且带花括号）；要判断 ch 是否在已保留的结果中，而不是在剩余字符串中；直接 print(set(s)) 输出格式也不符合要求。"
   }
 ];
 
@@ -8699,6 +9107,17 @@ const BANK = {
 
       var result = parseValue();
       skip();
+      if (text[pos] === ",") {
+        var items = [result];
+        while (text[pos] === ",") {
+          pos += 1;
+          skip();
+          if (pos >= text.length) break;
+          items.push(parseValue());
+          skip();
+        }
+        result = { t: "tuple", items: items };
+      }
       if (pos < text.length) error("unexpected trailing characters");
       return result;
     }
@@ -8848,9 +9267,9 @@ self.onmessage = function (event) {
   const PRACTICE_KEY = "py_mock_practice_v1";
   const QUIZ_KEY = "py_mock_mcq_quiz_v1";
   const QUIZ_ATTEMPTS_KEY = "py_mock_mcq_attempts_v1";
-  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55"];
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65"];
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
-  const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21"];
+  const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65"];
   const HOMEWORK_CODE_ID_SET = new Set(HOMEWORK_CODE_IDS);
   const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
 
@@ -8927,7 +9346,17 @@ self.onmessage = function (event) {
     p52: "10",
     p53: "",
     p54: "10",
-    p55: ""
+    p55: "",
+    p56: "3000",
+    p57: "4.1",
+    p58: "123",
+    p59: ["1000", "4000"].join(String.fromCharCode(10)),
+    p60: "978-7-121-28484-3",
+    p61: "654321",
+    p62: "3,4,5",
+    p63: "2100,2",
+    p64: ["3", "1 -2 7", "2 8 -5", "3 6 9", "+", "3 5 7", "-1 2 6", "3 7 10", "-", "1 -2 7", "2 8 -5", "3 6 9", "#"].join(String.fromCharCode(10)),
+    p65: "abcbcd"
   };
 
   const bankMap = {
