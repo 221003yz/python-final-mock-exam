@@ -1116,6 +1116,8 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .practice-group-title b { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; background: #f2f4f7; color: var(--faint); font-size: 10.5px; font-weight: 750; }
 .practice-group-title.extra { color: var(--amber); border-bottom-color: #f3d9ae; }
 .practice-group-title.extra b { background: var(--amber-soft); color: var(--amber); }
+.practice-group-title.homework { color: var(--primary-dark); border-bottom-color: #b9c8f2; }
+.practice-group-title.homework b { background: var(--primary-soft); color: var(--primary-dark); }
 .practice-item { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: 0.15s ease; min-width: 0; }
 .practice-item:hover { border-color: #b9c8f2; background: #fbfcff; }
 .practice-item.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(31,94,255,0.07); }
@@ -1493,7 +1495,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">90</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">98</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -1690,12 +1692,13 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="tiny muted">先别写代码：说出输入输出和关键步骤，再把打乱的步骤排成正确顺序。进度和笔记自动保存在本机。</p>
             </div>
             <div class="thought-progress">
-              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">41</b></span>
+              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">49</b></span>
               <button type="button" class="btn btn-ghost btn-sm" id="thoughtResetBtn">清空练习记录</button>
             </div>
           </div>
           <div class="thought-filters" id="thoughtFilters">
-            <button type="button" class="filter-btn active" data-thought-filter="new">新增 15 题</button>
+            <button type="button" class="filter-btn" data-thought-filter="homework">课后作业 18 题</button>
+            <button type="button" class="filter-btn active" data-thought-filter="new">新增 23 题</button>
             <button type="button" class="filter-btn" data-thought-filter="all">全部编程题</button>
             <button type="button" class="filter-btn" data-thought-filter="func">函数与模块</button>
             <button type="button" class="filter-btn" data-thought-filter="data">组合数据类型</button>
@@ -1923,10 +1926,11 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 90 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 98 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
+          <button type="button" class="filter-btn" data-practice-type="homework" title="今天发的课后作业">课后作业</button>
           <button type="button" class="filter-btn" data-practice-type="code">编程题</button>
           <button type="button" class="filter-btn" data-practice-type="fix">改错题</button>
           <button type="button" class="filter-btn" data-practice-type="short">简答题</button>
@@ -7087,33 +7091,38 @@ window.BANK_CODE = [
     "group": "module",
     "diff": 1,
     "q": "圆的面积与周长",
-    "requirement": "输入半径 r，使用 math 模块计算并输出圆的面积和周长，保留 2 位小数。",
-    "ref": "import math\n\nr = float(input())\nprint(\"面积：{:.2f}\".format(math.pi * r ** 2))\nprint(\"周长：{:.2f}\".format(2 * math.pi * r))",
+    "requirement": "编写程序，接收用户输入的圆半径 r，使用 math 模块计算并输出圆的周长和面积。\n输入示例：\n5\n输出示例：\n圆的周长： 31.41592653589793\n圆的面积： 78.53981633974483",
+    "ref": "import math\n\nr = float(input())\nprint(\"圆的周长：\", 2 * math.pi * r)\nprint(\"圆的面积：\", math.pi * r * r)",
     "steps": [
-      "导入 math。",
-      "读取半径并转换为 float。",
-      "用 πr² 和 2πr 计算。",
-      "格式化输出。"
+      "导入 math 模块，使用 math.pi 表示圆周率 π。",
+      "用 float(input()) 读入圆半径 r。",
+      "按公式 2πr 计算圆的周长，按公式 πr² 计算圆的面积。",
+      "先输出“圆的周长：”，再输出“圆的面积：”，直接输出浮点数结果。"
     ],
     "rubric": [
       {
-        "text": "导入 math",
+        "text": "导入 math 并使用 math.pi",
         "points": 2
       },
       {
-        "text": "面积和周长的公式正确",
-        "points": 4
-      },
-      {
-        "text": "输出格式正确",
+        "text": "正确读入半径并转换为 float",
         "points": 2
       },
       {
-        "text": "代码完整",
+        "text": "周长公式 2πr 正确",
+        "points": 3
+      },
+      {
+        "text": "面积公式 πr² 正确",
         "points": 2
+      },
+      {
+        "text": "输出顺序和格式正确",
+        "points": 1
       }
     ],
-    "explain": "面积 πr²，周长 2πr；math.pi 提供 π。"
+    "explain": "圆周长 C = 2πr，圆面积 S = πr²；math.pi 提供高精度 π 值。print 用逗号分隔多个对象时会在中间自动加一个空格，因此输出为“圆的周长： 31.4159…”。",
+    "trap": "不要写死 3.14（会丢失精度且与样例不符）；半径是用户输入，必须 float(input())；输出顺序要先周长后面积，不能颠倒。"
   },
   {
     "id": "p22",
@@ -8315,6 +8324,169 @@ window.BANK_CODE = [
     ],
     "explain": "杨辉三角的第 i 行有 i+1 个数，首尾固定为 1；中间第 j 个数等于上一行第 j-1 个数与第 j 个数之和。用二维列表 rows 保存之前算出的行，计算当前行时直接引用 rows[i-1]；第 0 行和第 1 行没有中间元素，内层循环 range(1, i) 自然为空。",
     "trap": "range(10) 才是 10 行，range(1, 10) 只有 9 行；内层写 range(1, i + 1) 会访问不存在的上一行元素导致越界；不要输出列表的方括号和引号，要用 join 转成空格分隔的文本。"
+  },
+  {
+    "id": "p52",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "埃拉托斯特尼筛法求素数",
+    "requirement": "【练习4-4】埃拉托斯特尼筛法\n埃拉托斯特尼筛法是一种古老的算法，用于确定不超过 n 的所有素数。其思路是：创建从 2 到 n 的整数列表；把列表的第一个数作为素数公布，然后将该数和它的所有倍数从列表中删除；重复此过程一直持续到列表为空。\n例如，要找出不超过 10 的所有素数：先创建列表 2、3、4、5、6、7、8、9、10；输出 2 为素数，删除 2、4、6、8、10，剩下 3、5、7、9；再输出 3 并删除 3、9，剩下 5、7；输出 5 并删除 5，剩下 7；输出 7 并删除 7，列表为空，算法结束。\n编写程序，输入一个正整数 n，用埃拉托斯特尼筛法找出不超过 n 的所有素数，按“小于等于n的素数有：p1 p2 ...”的格式输出。\n输入示例：\n10\n输出示例：\n小于等于10的素数有：2 3 5 7",
+    "ref": "n = int(input())\nnums = list(range(2, n + 1))\nprimes = []\n\nwhile nums:\n    p = nums[0]\n    primes.append(p)\n    remaining = []\n    for x in nums:\n        if x % p != 0:\n            remaining.append(x)\n    nums = remaining\n\nprint(\"小于等于\" + str(n) + \"的素数有：\" + \" \".join(map(str, primes)))",
+    "steps": [
+      "读入正整数 n，用 list(range(2, n + 1)) 创建从 2 到 n 的待筛选列表 nums。",
+      "创建空列表 primes 保存已经找到的素数。",
+      "用 while nums 循环，直到列表为空：取 nums[0] 作为当前最小素数 p，加入 primes。",
+      "创建新列表 remaining，遍历 nums，把不能被 p 整除的数保留下来（相当于删除 p 和它的所有倍数）。",
+      "用 remaining 替换 nums，重复上述过程；列表为空时算法结束。",
+      "按“小于等于n的素数有：p1 p2 ...”的格式输出 primes。"
+    ],
+    "rubric": [
+      {
+        "text": "读入 n 并创建 2 到 n 的列表",
+        "points": 2
+      },
+      {
+        "text": "循环直到列表为空，每次取第一个数作为素数",
+        "points": 2
+      },
+      {
+        "text": "正确删除当前素数和它的所有倍数",
+        "points": 3
+      },
+      {
+        "text": "收集到的素数完整且顺序正确",
+        "points": 2
+      },
+      {
+        "text": "输出格式与样例一致",
+        "points": 1
+      }
+    ],
+    "explain": "每轮取当前列表的第一个数 p，它一定是剩下的数中最小的，因此必为素数。把所有能被 p 整除的数剔除后，剩下的数都大于 p 且不含 p 的倍数，继续重复即可。用新列表保存不能被 p 整除的数，等价于“删除 p 及其倍数”。",
+    "trap": "删除条件写成 x % p == 0 会把素数留下、非倍数删掉，正好相反；要保留 x % p != 0 的数；p 本身也会被删除（p % p == 0）；n=1 时列表为空，循环不会执行。"
+  },
+  {
+    "id": "p53",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 1,
+    "q": "猴子吃桃问题（逆推）",
+    "requirement": "【练习3-7】猴子吃桃问题\n猴子第 1 天摘下若干个桃子，当天吃掉一半多 1 个；第 2 天吃了剩下桃子的一半多 1 个；以后每天都吃了前一天剩下桃子的一半多 1 个。到第 8 天，发现只有一个桃子了。请问猴子第 1 天共摘了多少个桃子？\n请按第 8 天到第 1 天的顺序输出每天剩余的桃子数，格式如下：\n第1天到第8天每天剩余的桃子数分别为：\n第8天：1个\n第7天：4个\n第6天：10个\n第5天：22个\n第4天：46个\n第3天：94个\n第2天：190个\n第1天：382个",
+    "ref": "peaches = [0] * 9\npeaches[8] = 1\n\nfor day in range(7, 0, -1):\n    peaches[day] = (peaches[day + 1] + 1) * 2\n\nprint(\"第1天到第8天每天剩余的桃子数分别为：\")\nfor day in range(8, 0, -1):\n    print(f\"第{day}天：{peaches[day]}个\")",
+    "steps": [
+      "根据题意分析相邻两天的关系：第 d 天吃掉一半多 1 个后，第 d+1 天剩下的是第 d 天的一半少 1 个，即 R[d+1] = R[d] // 2 - 1。",
+      "反过来可得逆推公式：R[d] = (R[d+1] + 1) * 2。",
+      "已知第 8 天只剩 1 个桃子，创建长度为 9 的列表 peaches，令 peaches[8] = 1（下标 1 到 8 对应第 1 到 8 天）。",
+      "用 for day in range(7, 0, -1) 从第 7 天倒推到第 1 天，依次计算 peaches[day] = (peaches[day+1] + 1) * 2。",
+      "按题目要求先输出标题，再用 range(8, 0, -1) 从第 8 天到第 1 天依次输出“第d天：X个”。"
+    ],
+    "rubric": [
+      {
+        "text": "正确分析并写出逆推关系 R[d]=(R[d+1]+1)*2",
+        "points": 3
+      },
+      {
+        "text": "正确初始化第 8 天剩余 1 个桃子",
+        "points": 1
+      },
+      {
+        "text": "用循环从第 7 天倒推到第 1 天",
+        "points": 3
+      },
+      {
+        "text": "按第 8 天到第 1 天的顺序输出",
+        "points": 2
+      },
+      {
+        "text": "输出格式和单位“个”正确",
+        "points": 1
+      }
+    ],
+    "explain": "正面按天数算需要知道第 1 天摘了多少，不方便；已知第 8 天剩 1 个，适合逆推。每天剩下的是前一天的一半少 1 个，所以前一天 = (当天 + 1) × 2。逆推 7 次得到第 1 天 382 个。",
+    "trap": "逆推公式容易写成 (当天 - 1) × 2，符号弄反；循环从第 8 天开始时不能用 peaches[8] 作为递推起点算第 8 天；输出顺序是第 8 天到第 1 天，别从第 1 天正序输出。"
+  },
+  {
+    "id": "p54",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "人民币兑换组合",
+    "requirement": "【练习3-6】人民币兑换组合\n输入一个正整数 N（10 <= N <= 1000），计算出 N 元人民币兑换成 1 元、2 元和 5 元纸币的所有组合，要求组合中 1 元、2 元和 5 元纸币都必须存在（每种至少 1 张）。\n按 1 元、2 元、5 元的顺序输出每种组合：先输出组合标题，再逐行输出“1元张数 2元张数 5元张数”，最后空一行输出组合总数。以 N=10 为例：\n10元人民币兑换成1元、2元和5元纸币的所有组合：\n1元 2元 5元\n1 2 1\n3 1 1\n\n共2种组合",
+    "ref": "n = int(input())\ncount = 0\n\nprint(f\"{n}元人民币兑换成1元、2元和5元纸币的所有组合：\")\nprint(\"1元 2元 5元\")\nfor ones in range(1, n + 1):\n    for twos in range(1, n + 1):\n        rest = n - ones - 2 * twos\n        if rest < 5:\n            break\n        if rest % 5 == 0:\n            print(ones, twos, rest // 5)\n            count += 1\n\nprint()\nprint(f\"共{count}种组合\")",
+    "steps": [
+      "读入正整数 n，创建计数器 count = 0。",
+      "输出两行标题：“n元人民币兑换成1元、2元和5元纸币的所有组合：”和“1元 2元 5元”。",
+      "用外层循环枚举 1 元纸币张数 ones（从 1 到 n），内层循环枚举 2 元纸币张数 twos（从 1 到 n）。",
+      "计算剩余金额 rest = n - ones - 2*twos；若 rest < 5，则 5 元纸币无法至少有一张，直接 break 结束内层循环。",
+      "若 rest % 5 == 0，说明剩余金额可全部换成 5 元纸币，输出 ones、twos、rest // 5，并让 count 加 1。",
+      "所有组合输出完后，先 print() 输出空行，再输出“共count种组合”。"
+    ],
+    "rubric": [
+      {
+        "text": "读入 N 并初始化组合计数器",
+        "points": 1
+      },
+      {
+        "text": "枚举 1 元和 2 元纸币张数且保证每种至少一张",
+        "points": 3
+      },
+      {
+        "text": "正确判断剩余金额能否兑换为至少一张 5 元",
+        "points": 3
+      },
+      {
+        "text": "按 1 元、2 元、5 元顺序输出组合",
+        "points": 2
+      },
+      {
+        "text": "空行及组合总数格式正确",
+        "points": 1
+      }
+    ],
+    "explain": "设 1 元、2 元、5 元纸币张数分别为 a、b、c，则 a + 2b + 5c = N，且 a,b,c ≥ 1。枚举 a 和 b，剩余金额 rest = N - a - 2b；只要 rest ≥ 5 且 rest 能被 5 整除，就得到一种组合，c = rest // 5。按 a、b 从小到大枚举，输出顺序与样例一致。",
+    "trap": "忘记每种纸币至少 1 张，允许 rest=0 或 a/b 从 0 开始；rest 为负时也要停止；判断的是 rest % 5 == 0，不是 ones/twos 是否能被 5 整除；最后别忘了输出空行和总数。"
+  },
+  {
+    "id": "p55",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "圆周率近似值计算（莱布尼茨公式）",
+    "requirement": "【练习3-5】圆周率近似值计算\n编写程序，使用莱布尼茨公式计算圆周率 π 的近似值，直到最后一项的绝对值小于 10⁻⁶ 为止。\n公式：π/4 = 1 - 1/3 + 1/5 - 1/7 + ...\n输出格式：\npi的近似值为：3.141591\n（结果保留 6 位小数，使用 0.000001 表示 10⁻⁶。）",
+    "ref": "total = 0.0\nsign = 1\ndenominator = 1\n\nwhile True:\n    term = sign / denominator\n    if abs(term) < 0.000001:\n        break\n    total += term\n    sign = -sign\n    denominator += 2\n\npi = total * 4\nprint(f\"pi的近似值为：{pi:.6f}\")",
+    "steps": [
+      "初始化累加和 total = 0.0、符号 sign = 1、分母 denominator = 1。",
+      "用 while True 循环生成莱布尼茨级数的每一项 term = sign / denominator。",
+      "如果 abs(term) < 0.000001（小于 10⁻⁶），说明已达到精度要求，用 break 结束循环（该项不计入）。",
+      "否则把 term 累加到 total，然后符号取反 sign = -sign，分母加 2（1、3、5、7…）。",
+      "循环结束后，根据 π/4 = total，计算 pi = total * 4。",
+      "用 f-string 的 {pi:.6f} 保留 6 位小数，按“pi的近似值为：...”输出。"
+    ],
+    "rubric": [
+      {
+        "text": "正确初始化累加和、符号和分母",
+        "points": 2
+      },
+      {
+        "text": "用循环生成 1、-1/3、1/5、-1/7…各项",
+        "points": 3
+      },
+      {
+        "text": "正确判断 |term| < 10⁻⁶ 并终止",
+        "points": 2
+      },
+      {
+        "text": "由级数和乘以 4 得到 π 的近似值",
+        "points": 2
+      },
+      {
+        "text": "保留 6 位小数且输出格式正确",
+        "points": 1
+      }
+    ],
+    "explain": "莱布尼茨公式是 π/4 = 1 - 1/3 + 1/5 - 1/7 + …，每项符号交替、分母每次加 2。题目要求“直到最后一项的绝对值小于 10⁻⁶ 为止”，即遇到绝对值小于 10⁻⁶ 的项就停止，不把这一项加入总和；累加和最后乘 4 得到 π。",
+    "trap": "分母每次要加 2 不是加 1；符号要交替取反；判断条件是先判断再累加，若先累加再判断会得到 3.141595 而不是样例的 3.141591；最后别忘乘 4；输出保留 6 位小数。"
   }
 ];
 
@@ -8641,7 +8813,7 @@ self.onmessage = function (event) {
     __future__: Sk.python3
   });
 
-  Sk.execLimit = 5000;
+  Sk.execLimit = 15000;
   Sk.misceval.asyncToPromise(function () {
     return Sk.importMainWithBody("<stdin>", false, code, true);
   }).then(function () {
@@ -8676,8 +8848,10 @@ self.onmessage = function (event) {
   const PRACTICE_KEY = "py_mock_practice_v1";
   const QUIZ_KEY = "py_mock_mcq_quiz_v1";
   const QUIZ_ATTEMPTS_KEY = "py_mock_mcq_attempts_v1";
-  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51"];
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55"];
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
+  const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21"];
+  const HOMEWORK_CODE_ID_SET = new Set(HOMEWORK_CODE_IDS);
   const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
 
   const SECTIONS = [
@@ -8719,7 +8893,7 @@ self.onmessage = function (event) {
     p18: "5 3 8 1 2",
     p19: "",
     p20: "",
-    p21: "2",
+    p21: "5",
     p22: "the quick the lazy the dog",
     p23: "A man a plan a canal Panama",
     p24: "",
@@ -8749,7 +8923,11 @@ self.onmessage = function (event) {
     p48: ["3", "001 张三 85 78 92", "002 李四 90 88 76", "003 王五 70 85 80", "004 赵六 88 85 90", "001"].join(String.fromCharCode(10)),
     p49: ["5", "3"].join(String.fromCharCode(10)),
     p50: "",
-    p51: ""
+    p51: "",
+    p52: "10",
+    p53: "",
+    p54: "10",
+    p55: ""
   };
 
   const bankMap = {
@@ -9605,6 +9783,7 @@ self.onmessage = function (event) {
 
   function thoughtFilteredQuestions(filter) {
     const all = window.BANK_CODE || [];
+    if (filter === "homework") return all.filter(q => HOMEWORK_CODE_ID_SET.has(q.id)).sort((a, b) => homeworkOrder(a.id) - homeworkOrder(b.id));
     if (filter === "new") return all.filter(q => NEW_CODE_IDS.includes(q.id));
     if (filter === "all") return all;
     return all.filter(q => q.group === filter);
@@ -10076,6 +10255,19 @@ self.onmessage = function (event) {
     return q ? { key, id, q } : null;
   }
 
+  function isHomeworkItem(item) {
+    return Boolean(item && item.key === "code" && HOMEWORK_CODE_ID_SET.has(item.id));
+  }
+
+  function isExtraItem(item) {
+    return Boolean(item && item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id) && !HOMEWORK_CODE_ID_SET.has(item.id));
+  }
+
+  function homeworkOrder(id) {
+    const index = HOMEWORK_CODE_IDS.indexOf(id);
+    return index === -1 ? 9999 : index;
+  }
+
   function getPracticeData() {
     if (practice) return practice;
     let saved = {};
@@ -10176,8 +10368,10 @@ self.onmessage = function (event) {
     items.forEach(item => {
       if (typeCounts[item.key] !== undefined) typeCounts[item.key] += 1;
     });
-    const extraCount = items.filter(item => item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id)).length;
+    const homeworkCount = items.filter(isHomeworkItem).length;
+    const extraCount = items.filter(isExtraItem).length;
     let html = `<option value="all">全部大题（${items.length}）</option>`;
+    html += `<option value="homework">课后作业（${homeworkCount}）</option>`;
     html += `<option value="extra">额外补充 · 你发给我的题（${extraCount}）</option>`;
     html += `<optgroup label="按知识板块专练">`;
     topics.forEach(topic => {
@@ -10204,13 +10398,17 @@ self.onmessage = function (event) {
     const topic = practiceUi.topic || "all";
     const kw = (practiceUi.search || "").trim().toLowerCase();
     return getBigQuestions().filter(item => {
-      if (type === "extra") {
-        if (!(item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id))) return false;
+      if (type === "homework") {
+        if (!isHomeworkItem(item)) return false;
+      } else if (type === "extra") {
+        if (!isExtraItem(item)) return false;
       } else if (type !== "all" && item.key !== type) {
         return false;
       }
-      if (topic === "extra") {
-        if (!(item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id))) return false;
+      if (topic === "homework") {
+        if (!isHomeworkItem(item)) return false;
+      } else if (topic === "extra") {
+        if (!isExtraItem(item)) return false;
       } else if (topic !== "all" && (item.q.topic || "") !== topic) {
         return false;
       }
@@ -10223,7 +10421,9 @@ self.onmessage = function (event) {
 
   function firstPracticeItemInList(list) {
     if (!list || !list.length) return null;
-    const extra = list.find(item => item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id));
+    const homework = list.filter(isHomeworkItem).sort((a, b) => homeworkOrder(a.id) - homeworkOrder(b.id));
+    if (homework.length) return homework[0];
+    const extra = list.find(isExtraItem);
     return extra || list[0];
   }
 
@@ -10265,7 +10465,8 @@ self.onmessage = function (event) {
     practiceUi.refOpen = false;
     const searchEl = $("#practiceSearch");
     if (searchEl) searchEl.value = "";
-    if (scope === "extra") practiceUi.topic = "extra";
+    if (scope === "homework") practiceUi.topic = "homework";
+    else if (scope === "extra") practiceUi.topic = "extra";
     else if (scope.startsWith("type:")) practiceUi.type = scope.slice(5);
     else if (scope.startsWith("topic:")) practiceUi.topic = scope.slice(6);
     const store = getPracticeData();
@@ -10295,7 +10496,8 @@ self.onmessage = function (event) {
     if (store.done[q.id]) classes.push("done");
     const draft = draftOf(q.id);
     const hasDraft = Boolean(draft.code.trim() || draft.notes.trim());
-    const isExtra = item.key === "code" && EXTRA_USER_CODE_IDS.has(q.id);
+    const isHomework = isHomeworkItem(item);
+    const isExtra = isExtraItem(item);
     return `<div class="${classes.join(" ")}">
       <label class="practice-pick" title="加入我的题单">
         <input type="checkbox" data-practice-pick="${q.id}" ${store.selected.includes(q.id) ? "checked" : ""}>
@@ -10305,7 +10507,7 @@ self.onmessage = function (event) {
           <span class="chip blue">${SECTION_MAP[item.key].short}</span>
           <span class="practice-item-id">${q.id.toUpperCase()}</span>
           <span class="chip diff-${q.diff}">${diffName(q.diff)}</span>
-          ${isExtra ? '<span class="chip amber">你发的</span>' : ""}
+          ${isHomework ? '<span class="chip green">作业</span>' : isExtra ? '<span class="chip amber">你发的</span>' : ""}
         </span>
         <span class="practice-item-title">${escapeHtml(q.q)}</span>
         <span class="practice-item-meta">${escapeHtml(q.topic || "")}${store.done[q.id] ? " · 已完成" : ""}${hasDraft ? " · 有草稿" : ""}</span>
@@ -10314,10 +10516,13 @@ self.onmessage = function (event) {
   }
 
   function groupPracticeItems(list) {
+    const homework = [];
     const extra = [];
     const topics = new Map();
     list.forEach(item => {
-      if (item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id)) {
+      if (isHomeworkItem(item)) {
+        homework.push(item);
+      } else if (isExtraItem(item)) {
         extra.push(item);
       } else {
         const topic = item.q.topic || "其他";
@@ -10325,11 +10530,12 @@ self.onmessage = function (event) {
         topics.get(topic).push(item);
       }
     });
+    homework.sort((a, b) => homeworkOrder(a.id) - homeworkOrder(b.id));
     const order = [
       ...PRACTICE_TOPIC_ORDER.filter(topic => topics.has(topic)),
       ...[...topics.keys()].filter(topic => !PRACTICE_TOPIC_ORDER.includes(topic))
     ];
-    return { extra, groups: order.map(topic => ({ topic, items: topics.get(topic) })) };
+    return { homework, extra, groups: order.map(topic => ({ topic, items: topics.get(topic) })) };
   }
 
   function updatePracticeTopicSelect() {
@@ -10338,9 +10544,11 @@ self.onmessage = function (event) {
     const items = getBigQuestions();
     const topicCounts = getPracticeTopicCounts();
     const topics = orderedPracticeTopics(topicCounts);
-    const extraCount = items.filter(item => item.key === "code" && EXTRA_USER_CODE_IDS.has(item.id)).length;
+    const homeworkCount = items.filter(isHomeworkItem).length;
+    const extraCount = items.filter(isExtraItem).length;
     const html = [
       `<option value="all">全部板块（${items.length}）</option>`,
+      `<option value="homework">课后作业（${homeworkCount}）</option>`,
       `<option value="extra">额外补充 · 你发的题（${extraCount}）</option>`,
       ...topics.map(topic => `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}（${topicCounts.get(topic)}）</option>`)
     ].join("");
@@ -10365,6 +10573,10 @@ self.onmessage = function (event) {
       } else {
         const grouped = groupPracticeItems(list);
         const html = [];
+        if (grouped.homework.length) {
+          html.push(`<div class="practice-group-title homework"><span>课后作业</span><b>${grouped.homework.length}</b></div>`);
+          html.push(...grouped.homework.map(item => practiceItemHtml(item, store)));
+        }
         if (grouped.extra.length) {
           html.push(`<div class="practice-group-title extra"><span>额外补充 · 你发给我的题</span><b>${grouped.extra.length}</b></div>`);
           html.push(...grouped.extra.map(item => practiceItemHtml(item, store)));
@@ -11962,8 +12174,8 @@ self.onmessage = function (event) {
         if (settled) return;
         settled = true;
         worker.terminate();
-        reject(new Error("TimeLimitError: 运行超过 7 秒，可能存在死循环。"));
-      }, 7000);
+        reject(new Error("TimeLimitError: 运行超过 17 秒，可能存在死循环。"));
+      }, 17000);
       worker.onmessage = event => {
         if (settled) return;
         settled = true;
