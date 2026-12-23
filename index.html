@@ -1118,6 +1118,12 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .practice-group-title.extra b { background: var(--amber-soft); color: var(--amber); }
 .practice-group-title.homework { color: var(--primary-dark); border-bottom-color: #b9c8f2; }
 .practice-group-title.homework b { background: var(--primary-soft); color: var(--primary-dark); }
+.practice-group-title.homework.diff-1 { color: #0f7b5f; border-bottom-color: #b7e4d3; }
+.practice-group-title.homework.diff-1 b { background: #e8f7f1; color: #0f7b5f; }
+.practice-group-title.homework.diff-2 { color: #1746c4; border-bottom-color: #c7d4f7; }
+.practice-group-title.homework.diff-2 b { background: #edf2ff; color: #1746c4; }
+.practice-group-title.homework.diff-3 { color: #b45309; border-bottom-color: #f3d9ae; }
+.practice-group-title.homework.diff-3 b { background: #fff7e8; color: #b45309; }
 .practice-item { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: 0.15s ease; min-width: 0; }
 .practice-item:hover { border-color: #b9c8f2; background: #fbfcff; }
 .practice-item.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(31,94,255,0.07); }
@@ -1495,7 +1501,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">118</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">119</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -1692,13 +1698,13 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="tiny muted">先别写代码：说出输入输出和关键步骤，再把打乱的步骤排成正确顺序。进度和笔记自动保存在本机。</p>
             </div>
             <div class="thought-progress">
-              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">69</b></span>
+              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">70</b></span>
               <button type="button" class="btn btn-ghost btn-sm" id="thoughtResetBtn">清空练习记录</button>
             </div>
           </div>
           <div class="thought-filters" id="thoughtFilters">
-            <button type="button" class="filter-btn" data-thought-filter="homework">课后作业 38 题</button>
-            <button type="button" class="filter-btn active" data-thought-filter="new">新增 43 题</button>
+            <button type="button" class="filter-btn" data-thought-filter="homework">课后作业 39 题</button>
+            <button type="button" class="filter-btn active" data-thought-filter="new">新增 44 题</button>
             <button type="button" class="filter-btn" data-thought-filter="all">全部编程题</button>
             <button type="button" class="filter-btn" data-thought-filter="func">函数与模块</button>
             <button type="button" class="filter-btn" data-thought-filter="data">组合数据类型</button>
@@ -1926,7 +1932,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 118 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 119 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -9300,6 +9306,45 @@ window.BANK_CODE = [
     ],
     "explain": "利用列表推导式 [i * i for i in range(1, n + 1)] 可以简洁地生成平方列表；注意 range 的终点写 n + 1 才能包含 n。直接 print(squares) 会在逗号后加空格（输出 [1, 4, 9]），与样例 [1,4,9] 不一致，因此用 join 手动拼接。",
     "trap": "range(1, n) 会漏掉 n；直接打印列表会多出空格；输出必须有方括号且逗号后不能有空格；n=1 时应输出 [1]。"
+  },
+  {
+    "id": "p76",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 1,
+    "q": "餐厅服务评价统计",
+    "requirement": "【问题描述】假设有 10 个学生被邀请来给餐厅的饮食和服务质量打分，分数划分为 1～9 这 9 个等级（1 表示最低分，9 表示最高分）。编程统计输出餐饮服务质量调查结果。\n【输入形式】输入 1 行，输入 10 个 1 到 9 之间的整数，每个整数之间以空格为分隔符。\n【输出形式】输出 9 行，每行两个数（以空格为分隔符），一个为 1 到 9 之间的整数，表示等级；一个为这个等级对应的票数。\n【输入示例】\n1 2 3 3 3 2 2 7 8 9\n【输出示例】\n1 1\n2 3\n3 3\n4 0\n5 0\n6 0\n7 1\n8 1\n9 1",
+    "ref": "scores = list(map(int, input().split()))\ncounts = [0] * 10\nfor score in scores:\n    counts[score] += 1\n\nfor level in range(1, 10):\n    print(level, counts[level])",
+    "steps": [
+      "用 list(map(int, input().split())) 读入一行 10 个整数分数。",
+      "创建长度为 10 的计数列表 counts，初始值全为 0（下标 1～9 对应等级 1～9）。",
+      "遍历每个分数 score，执行 counts[score] += 1 统计该等级票数。",
+      "用 for level in range(1, 10) 按等级 1 到 9 的顺序循环，每行输出等级和对应票数，中间用空格分隔。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入一行 10 个整数分数",
+        "points": 2
+      },
+      {
+        "text": "创建 1～9 等级对应的计数数组",
+        "points": 2
+      },
+      {
+        "text": "遍历分数并正确累计各等级票数",
+        "points": 3
+      },
+      {
+        "text": "按等级 1～9 顺序输出",
+        "points": 2
+      },
+      {
+        "text": "每行两个数用空格分隔，共 9 行",
+        "points": 1
+      }
+    ],
+    "explain": "分数范围固定在 1～9，适合用长度为 10 的列表 counts 直接按下标计数：counts[score] += 1。最后按 level 从 1 到 9 遍历输出，没有出现的等级票数自然是 0。",
+    "trap": "计数列表长度至少要为 10（下标 9 要用到）；循环要从 1 开始到 9 结束（range(1, 10)）；每个等级都要输出，包括票数为 0 的等级；等级和票数之间用空格分隔。"
   }
 ];
 
@@ -9672,9 +9717,9 @@ self.onmessage = function (event) {
   const PRACTICE_KEY = "py_mock_practice_v1";
   const QUIZ_KEY = "py_mock_mcq_quiz_v1";
   const QUIZ_ATTEMPTS_KEY = "py_mock_mcq_attempts_v1";
-  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75"];
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75", "p76"];
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
-  const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75"];
+  const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75", "p76"];
   const HOMEWORK_CODE_ID_SET = new Set(HOMEWORK_CODE_IDS);
   const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
 
@@ -9777,7 +9822,8 @@ self.onmessage = function (event) {
     p72: "Tgetafy SL 19:00 Lgfayzl",
     p73: "[1,2,[3,4],5]",
     p74: "186-7123-4567",
-    p75: "3"
+    p75: "3",
+    p76: "1 2 3 3 3 2 2 7 8 9"
   };
 
   const bankMap = {
@@ -10633,7 +10679,7 @@ self.onmessage = function (event) {
 
   function thoughtFilteredQuestions(filter) {
     const all = window.BANK_CODE || [];
-    if (filter === "homework") return all.filter(q => HOMEWORK_CODE_ID_SET.has(q.id)).sort((a, b) => homeworkOrder(a.id) - homeworkOrder(b.id));
+    if (filter === "homework") return all.filter(q => HOMEWORK_CODE_ID_SET.has(q.id)).sort((a, b) => homeworkDiffOrder(a.diff) - homeworkDiffOrder(b.diff) || homeworkOrder(a.id) - homeworkOrder(b.id));
     if (filter === "new") return all.filter(q => NEW_CODE_IDS.includes(q.id));
     if (filter === "all") return all;
     return all.filter(q => q.group === filter);
@@ -11118,6 +11164,17 @@ self.onmessage = function (event) {
     return index === -1 ? 9999 : index;
   }
 
+  function homeworkDiffOrder(diff) {
+    return diff === 1 || diff === 2 || diff === 3 ? diff : 2;
+  }
+
+  function compareHomeworkItems(a, b) {
+    const da = homeworkDiffOrder(a.q && a.q.diff);
+    const db = homeworkDiffOrder(b.q && b.q.diff);
+    if (da !== db) return da - db;
+    return homeworkOrder(a.id) - homeworkOrder(b.id);
+  }
+
   function getPracticeData() {
     if (practice) return practice;
     let saved = {};
@@ -11271,7 +11328,7 @@ self.onmessage = function (event) {
 
   function firstPracticeItemInList(list) {
     if (!list || !list.length) return null;
-    const homework = list.filter(isHomeworkItem).sort((a, b) => homeworkOrder(a.id) - homeworkOrder(b.id));
+    const homework = list.filter(isHomeworkItem).sort(compareHomeworkItems);
     if (homework.length) return homework[0];
     const extra = list.find(isExtraItem);
     return extra || list[0];
@@ -11366,12 +11423,13 @@ self.onmessage = function (event) {
   }
 
   function groupPracticeItems(list) {
-    const homework = [];
+    const homeworkByDiff = new Map([[1, []], [2, []], [3, []]]);
     const extra = [];
     const topics = new Map();
     list.forEach(item => {
       if (isHomeworkItem(item)) {
-        homework.push(item);
+        const diff = homeworkDiffOrder(item.q && item.q.diff);
+        homeworkByDiff.get(diff).push(item);
       } else if (isExtraItem(item)) {
         extra.push(item);
       } else {
@@ -11380,12 +11438,18 @@ self.onmessage = function (event) {
         topics.get(topic).push(item);
       }
     });
-    homework.sort((a, b) => homeworkOrder(a.id) - homeworkOrder(b.id));
+    const homeworkGroups = [1, 2, 3]
+      .map(diff => ({
+        diff,
+        name: diffName(diff),
+        items: homeworkByDiff.get(diff).sort((a, b) => homeworkOrder(a.id) - homeworkOrder(b.id))
+      }))
+      .filter(group => group.items.length);
     const order = [
       ...PRACTICE_TOPIC_ORDER.filter(topic => topics.has(topic)),
       ...[...topics.keys()].filter(topic => !PRACTICE_TOPIC_ORDER.includes(topic))
     ];
-    return { homework, extra, groups: order.map(topic => ({ topic, items: topics.get(topic) })) };
+    return { homeworkGroups, extra, groups: order.map(topic => ({ topic, items: topics.get(topic) })) };
   }
 
   function updatePracticeTopicSelect() {
@@ -11423,10 +11487,10 @@ self.onmessage = function (event) {
       } else {
         const grouped = groupPracticeItems(list);
         const html = [];
-        if (grouped.homework.length) {
-          html.push(`<div class="practice-group-title homework"><span>课后作业</span><b>${grouped.homework.length}</b></div>`);
-          html.push(...grouped.homework.map(item => practiceItemHtml(item, store)));
-        }
+        grouped.homeworkGroups.forEach(group => {
+          html.push(`<div class="practice-group-title homework diff-${group.diff}"><span>课后作业 · ${escapeHtml(group.name)}</span><b>${group.items.length}</b></div>`);
+          html.push(...group.items.map(item => practiceItemHtml(item, store)));
+        });
         if (grouped.extra.length) {
           html.push(`<div class="practice-group-title extra"><span>额外补充 · 你发给我的题</span><b>${grouped.extra.length}</b></div>`);
           html.push(...grouped.extra.map(item => practiceItemHtml(item, store)));
