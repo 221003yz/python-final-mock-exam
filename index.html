@@ -399,7 +399,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .code-panel.light .code-panel-head { background: #f1f5f9; color: var(--muted); }
 .code-panel.light pre { color: #24324a; }
 
-.requirement { background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 10px; padding: 13px 15px; color: #475467; font-size: 13.5px; margin-bottom: 16px; }
+.requirement { background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 10px; padding: 13px 15px; color: #475467; font-size: 13.5px; margin-bottom: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .requirement b { color: var(--ink); }
 
 .question-footer {
@@ -486,7 +486,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .review-body { display: none; border-top: 1px solid var(--line-soft); padding: 16px; }
 .review-item.open .review-body { display: block; }
 .review-question { font-size: 14px; line-height: 1.7; margin-bottom: 12px; }
-.review-question .req { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.review-question .req { margin-top: 6px; color: var(--muted); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
 .compare-box { border: 1px solid var(--line-soft); border-radius: 9px; padding: 10px 12px; background: #fbfcfe; font-size: 13px; }
@@ -1024,7 +1024,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .thought-card { border: 1px solid var(--line); border-radius: 12px; padding: 15px; background: #fff; }
 .thought-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .thought-card-head h3 { margin: 7px 0 0; font-size: 17px; line-height: 1.35; }
-.thought-req { background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 9px; padding: 11px 13px; font-size: 13px; line-height: 1.7; color: #334155; margin-bottom: 13px; }
+.thought-req { background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 9px; padding: 11px 13px; font-size: 13px; line-height: 1.7; color: #334155; margin-bottom: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .thought-req b { color: var(--ink); }
 .thought-step-block { margin-top: 15px; }
 .thought-step-block h4 { margin: 0 0 8px; font-size: 13px; }
@@ -1136,7 +1136,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .practice-work-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .practice-work-head h2 { margin: 7px 0 0; font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; }
 .practice-head-actions { display: flex; gap: 6px; flex-wrap: wrap; flex: 0 0 auto; }
-.practice-qbox { background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 9px; padding: 11px 13px; font-size: 13px; line-height: 1.7; color: #334155; margin-bottom: 13px; }
+.practice-qbox { background: #f8fafc; border: 1px solid var(--line-soft); border-radius: 9px; padding: 11px 13px; font-size: 13px; line-height: 1.7; color: #334155; margin-bottom: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .practice-qbox b { color: var(--ink); }
 .practice-qbox .qtext { margin: 0 0 7px; font-weight: 650; color: var(--ink); line-height: 1.65; }
 .practice-qbox .qtext:last-child { margin-bottom: 0; }
@@ -8145,6 +8145,176 @@ window.BANK_CODE = [
     ],
     "explain": "用 totals 和 counts 两个字典分别保存每门课的总分与人数；dict.get(course, 0) 可以处理课程第一次出现的情况。sorted(counts) 遍历字典的键（课程名）并按字母升序排序；平均分用 .2f 保留两位小数。空行判断一定要在 strip() 之后做，避免只含空格的行被当成记录。",
     "trap": "不得导入 math/random 以外的模块，也不能读写文件；空行判断要写成 len(line) == 0 或 not line；无记录要输出带句点的 No records.；别忘了把成绩转成 float。"
+  },
+  {
+    "id": "p48",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "学生成绩管理系统（嵌套字典）",
+    "requirement": "设计一个简单的学生成绩管理系统，使用嵌套字典存储学生的成绩信息。每个学生有学号、姓名和 3 门课程（数学、语文、英语）的成绩，例如：\nstudents = {'001': {'name': '张三', 'scores': {'数学': 85, '语文': 78, '英语': 92}}}\n请按以下流程实现：\n（1）输入初始学生人数 n，再输入 n 行学生信息，每行格式为“学号 姓名 数学 语文 英语”（用空格分隔）；\n（2）再输入 1 行要添加的学生信息，格式同上，将其加入字典；\n（3）输入要查询的学号，输出该生所有课程成绩和平均分（保留两位小数）；\n（4）统计并输出每门课程的平均分（保留两位小数）；\n（5）找出总分最高的学生，输出其学号和姓名（以及总分）；\n（6）按学号输入顺序输出所有学生的完整信息。\n输入示例：\n3\n001 张三 85 78 92\n002 李四 90 88 76\n003 王五 70 85 80\n004 赵六 88 85 90\n001\n输出示例：\n查询结果：001 张三\n数学: 85, 语文: 78, 英语: 92, 平均分: 85.00\n各课程平均分：\n数学: 83.25\n语文: 84.00\n英语: 84.50\n成绩最好的学生：004 赵六（总分 263）\n所有学生信息：\n001 张三 数学:85 语文:78 英语:92\n002 李四 数学:90 语文:88 英语:76\n003 王五 数学:70 语文:85 英语:80\n004 赵六 数学:88 语文:85 英语:90",
+    "ref": "courses = [\"数学\", \"语文\", \"英语\"]\n\n\ndef add_student(students, sid, name, scores):\n    students[sid] = {\"name\": name, \"scores\": scores}\n\n\ndef total_score(student):\n    total = 0\n    for course in courses:\n        total += student[\"scores\"][course]\n    return total\n\n\nstudents = {}\nn = int(input())\nfor _ in range(n):\n    parts = input().split()\n    scores = {\"数学\": int(parts[2]), \"语文\": int(parts[3]), \"英语\": int(parts[4])}\n    add_student(students, parts[0], parts[1], scores)\n\nparts = input().split()\nscores = {\"数学\": int(parts[2]), \"语文\": int(parts[3]), \"英语\": int(parts[4])}\nadd_student(students, parts[0], parts[1], scores)\n\nquery_id = input()\nstudent = students[query_id]\nname = student[\"name\"]\ns = student[\"scores\"]\nmath_score = s[\"数学\"]\nchinese_score = s[\"语文\"]\nenglish_score = s[\"英语\"]\navg = total_score(student) / 3\nprint(f\"查询结果：{query_id} {name}\")\nprint(f\"数学: {math_score}, 语文: {chinese_score}, 英语: {english_score}, 平均分: {avg:.2f}\")\n\nprint(\"各课程平均分：\")\nfor course in courses:\n    total = 0\n    for stu in students.values():\n        total += stu[\"scores\"][course]\n    course_avg = total / len(students)\n    print(f\"{course}: {course_avg:.2f}\")\n\nbest_id = None\nbest_total = -1\nfor sid, stu in students.items():\n    current_total = total_score(stu)\n    if current_total > best_total:\n        best_total = current_total\n        best_id = sid\nbest_name = students[best_id][\"name\"]\nprint(f\"成绩最好的学生：{best_id} {best_name}（总分 {best_total}）\")\n\nprint(\"所有学生信息：\")\nfor sid, stu in students.items():\n    s = stu[\"scores\"]\n    name = stu[\"name\"]\n    math_score = s[\"数学\"]\n    chinese_score = s[\"语文\"]\n    english_score = s[\"英语\"]\n    print(f\"{sid} {name} 数学:{math_score} 语文:{chinese_score} 英语:{english_score}\")",
+    "steps": [
+      "创建空字典 students，约定结构为 students[学号] = {'name': 姓名, 'scores': {'数学': 分数, '语文': 分数, '英语': 分数}}。",
+      "读入初始学生人数 n，循环 n 次读取每行信息，用 split() 拆出学号、姓名和三门成绩，成绩转为 int 后存入嵌套字典。",
+      "再读入一行新学生信息并存入字典，新增学生和已有学生使用同一套嵌套结构。",
+      "读入要查询的学号，取出该生的 scores 字典，输出三门成绩，并用总分除以 3 得到平均分（保留两位小数）。",
+      "遍历 3 门课程，对 students.values() 中每位学生累加该课程成绩，再除以学生总人数，输出每门课程平均分。",
+      "遍历 students.items()，比较每位学生的总分找出最高分学生；最后按字典插入顺序输出所有学生的完整信息。"
+    ],
+    "rubric": [
+      {
+        "text": "用嵌套字典正确存储学号、姓名和三门成绩",
+        "points": 2
+      },
+      {
+        "text": "正确读入初始学生并添加新学生",
+        "points": 2
+      },
+      {
+        "text": "查询指定学生并正确计算平均分（保留两位小数）",
+        "points": 2
+      },
+      {
+        "text": "正确统计每门课程的平均分",
+        "points": 2
+      },
+      {
+        "text": "找出总分最高的学生并输出学号姓名",
+        "points": 1
+      },
+      {
+        "text": "输出所有学生完整信息且格式正确",
+        "points": 1
+      }
+    ],
+    "explain": "嵌套字典的外层键是学号，值又是包含 name 和 scores 的字典，读取成绩要写成 students[学号]['scores']['数学']。成绩从输入读入时是字符串，必须用 int() 转换。求课程平均分时按课程遍历所有学生；求最好学生时用总分比较，不要只比较单科成绩。",
+    "trap": "成绩忘记转 int 会导致字符串拼接或无法求平均；平均分要除以 3（不是学生人数）；课程平均分要除以学生总人数；嵌套字典赋值时不要把整个学生字典覆盖掉。"
+  },
+  {
+    "id": "p49",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "约瑟夫环出列顺序",
+    "requirement": "【练习4-8】约瑟夫问题：若干人围成一个圈，依次报数（从 1 开始），每报到数字 m 的人出列（离开圈子），然后下一个人重新从 1 开始报数。如此循环，直到所有人都出列。\n请编写程序，输入总人数 n 和报数的数字 m，输出所有人出列的顺序。\n输入示例：\n5\n3\n输出示例：\n出列顺序为：[3, 1, 5, 2, 4]\n说明：n 和 m 各占一行，人的编号从 1 到 n；输出列表中的编号从 1 开始。",
+    "ref": "n = int(input())\nm = int(input())\n\npeople = list(range(1, n + 1))\norder = []\nindex = 0\nwhile people:\n    index = (index + m - 1) % len(people)\n    order.append(people.pop(index))\n\nprint(f\"出列顺序为：{order}\")",
+    "steps": [
+      "读入总人数 n 和报数数字 m。",
+      "用 list(range(1, n + 1)) 创建当前仍在圈内的人员编号列表 people，order 记录出列顺序。",
+      "用 while people 循环模拟报数，直到所有人都出列。",
+      "从当前起始位置 index 开始报数，报到 m 的人下标为 (index + m - 1) % len(people)（取模实现围成圈循环）。",
+      "用 people.pop(index) 将该人移出列表并追加到 order；pop 后 index 正好指向下一个开始报数的人，不需要再额外加 1。",
+      "循环结束后按“出列顺序为：[...]”的格式输出 order。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入 n、m 并创建 1 到 n 的编号列表",
+        "points": 1
+      },
+      {
+        "text": "用循环模拟报数直到所有人出列",
+        "points": 2
+      },
+      {
+        "text": "用 (index + m - 1) % len(people) 正确计算待出列下标",
+        "points": 3
+      },
+      {
+        "text": "用 pop 移出并记录到出列顺序列表",
+        "points": 2
+      },
+      {
+        "text": "输出格式正确且编号从 1 开始",
+        "points": 1
+      },
+      {
+        "text": "正确处理 m=1 或只剩最后一人的边界情况",
+        "points": 1
+      }
+    ],
+    "explain": "每轮从 index 位置开始报 1，报到 m 的人相对 index 偏移 m-1，所以目标下标是 (index + m - 1) % len(people)。取模让下标越过末尾时回到开头，模拟围成圈。pop 删除目标元素后，原位置的下一人自动顶到 index，因此下一轮仍从 index 开始报数。",
+    "trap": "下标公式容易写成 (index + m) % len；pop 后不要再让 index 加 1，否则会跳过下一个人；每轮列表长度在变，必须对当前 len(people) 取模；m=1 时也应按下标 index 逐个删除。"
+  },
+  {
+    "id": "p50",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "右对齐乘法口诀表",
+    "requirement": "编写程序，使用 for 语句和 range() 函数打印 9×9 乘法口诀表，要求：\n（1）第 i 行（i 从 1 到 9）依次输出 1*i、2*i、…、i*i，共 i 个算式；\n（2）每个算式格式为“j*i=积”，其中积占 2 个字符宽度并右对齐（如 1*2= 2、2*2= 4、2*9=18），同一行算式之间用一个空格分隔；\n（3）每行作为一个整体右对齐：以最后一行（第 9 行）的总宽度为基准，在行首用空格补齐，行尾不留多余空格。\n输出如下：\n                                                        1*1= 1\n                                                 1*2= 2 2*2= 4\n                                          1*3= 3 2*3= 6 3*3= 9\n                                   1*4= 4 2*4= 8 3*4=12 4*4=16\n                            1*5= 5 2*5=10 3*5=15 4*5=20 5*5=25\n                     1*6= 6 2*6=12 3*6=18 4*6=24 5*6=30 6*6=36\n              1*7= 7 2*7=14 3*7=21 4*7=28 5*7=35 6*7=42 7*7=49\n       1*8= 8 2*8=16 3*8=24 4*8=32 5*8=40 6*8=48 7*8=56 8*8=64\n1*9= 9 2*9=18 3*9=27 4*9=36 5*9=45 6*9=54 7*9=63 8*9=72 9*9=81",
+    "ref": "rows = []\nfor i in range(1, 10):\n    cells = []\n    for j in range(1, i + 1):\n        product = i * j\n        if product < 10:\n            cells.append(f\"{j}*{i}= {product}\")\n        else:\n            cells.append(f\"{j}*{i}={product}\")\n    rows.append(\" \".join(cells))\n\nwidth = len(rows[-1])\nfor row in rows:\n    print(\" \" * (width - len(row)) + row)",
+    "steps": [
+      "用外层 for i in range(1, 10) 控制 9 行，i 表示当前行号也是第二个乘数。",
+      "内层用 for j in range(1, i + 1) 控制本行算式个数：第 i 行输出 j 从 1 到 i。",
+      "生成算式字符串“j*i=积”；积小于 10 时在等号后补一个空格，使积始终占 2 个字符宽度。",
+      "用 \" \".join(cells) 将本行算式用一个空格连接，存入 rows 列表。",
+      "取最后一行的长度作为总宽度 width，输出每行时在前面补 (width - len(row)) 个空格，实现整行右对齐。"
+    ],
+    "rubric": [
+      {
+        "text": "外层循环 range(1, 10) 正确控制 9 行",
+        "points": 2
+      },
+      {
+        "text": "内层循环 range(1, i + 1) 正确控制每行算式个数",
+        "points": 2
+      },
+      {
+        "text": "算式格式“j*i=积”正确且积占 2 位",
+        "points": 2
+      },
+      {
+        "text": "行内算式用一个空格分隔，每行后换行",
+        "points": 1
+      },
+      {
+        "text": "以最后一行为基准补前导空格实现整体右对齐",
+        "points": 3
+      }
+    ],
+    "explain": "第 i 行共有 i 个算式，分别是 1*i、2*i、…、i*i，所以内层循环写 range(1, i + 1)。每个算式中积要对齐，小于 10 的积前面要补空格。整张表右对齐需要先知道最宽一行的长度（第 9 行），再给每一行补前导空格。",
+    "trap": "内层写成 range(1, i) 会少一个算式；算式写成交 i 在前、j 在后会与样例不符；行尾不要额外加空格，否则整体宽度和右对齐都会错位；最后一行前不需要补空格。"
+  },
+  {
+    "id": "p51",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "杨辉三角（10 行）",
+    "requirement": "编写程序，打印 10 行杨辉三角（从第 0 行开始计数，共 10 行）：\n（1）每行首尾数字都是 1；\n（2）中间每个数等于它上方两数之和；\n（3）每行数字之间用一个空格分隔，左对齐输出，共输出 10 行。\n输出示例：\n1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n1 5 10 10 5 1\n1 6 15 20 15 6 1\n1 7 21 35 35 21 7 1\n1 8 28 56 70 56 28 8 1\n1 9 36 84 126 126 84 36 9 1",
+    "ref": "rows = []\nfor i in range(10):\n    row = [1] * (i + 1)\n    for j in range(1, i):\n        row[j] = rows[i - 1][j - 1] + rows[i - 1][j]\n    rows.append(row)\n\nfor row in rows:\n    print(\" \".join(map(str, row)))",
+    "steps": [
+      "创建空列表 rows 保存每一行（每行本身是一个列表）。",
+      "用 for i in range(10) 生成第 0 行到第 9 行，共 10 行。",
+      "先把当前行初始化为 [1] * (i + 1)，保证首尾元素都是 1。",
+      "对中间下标 j 从 1 到 i-1（range(1, i)），用上一行相邻两数之和 row[j] = rows[i-1][j-1] + rows[i-1][j] 计算。",
+      "把当前行加入 rows；全部生成后，用 \" \".join(map(str, row)) 将每行数字用空格连接并逐行输出。"
+    ],
+    "rubric": [
+      {
+        "text": "用列表保存杨辉三角各行",
+        "points": 2
+      },
+      {
+        "text": "外层循环正确生成 10 行（i 从 0 到 9）",
+        "points": 2
+      },
+      {
+        "text": "每行首尾元素均为 1",
+        "points": 2
+      },
+      {
+        "text": "中间元素正确等于上一行相邻两数之和",
+        "points": 3
+      },
+      {
+        "text": "每行数字用空格分隔并输出 10 行",
+        "points": 1
+      }
+    ],
+    "explain": "杨辉三角的第 i 行有 i+1 个数，首尾固定为 1；中间第 j 个数等于上一行第 j-1 个数与第 j 个数之和。用二维列表 rows 保存之前算出的行，计算当前行时直接引用 rows[i-1]；第 0 行和第 1 行没有中间元素，内层循环 range(1, i) 自然为空。",
+    "trap": "range(10) 才是 10 行，range(1, 10) 只有 9 行；内层写 range(1, i + 1) 会访问不存在的上一行元素导致越界；不要输出列表的方括号和引号，要用 join 转成空格分隔的文本。"
   }
 ];
 
@@ -8506,7 +8676,7 @@ self.onmessage = function (event) {
   const PRACTICE_KEY = "py_mock_practice_v1";
   const QUIZ_KEY = "py_mock_mcq_quiz_v1";
   const QUIZ_ATTEMPTS_KEY = "py_mock_mcq_attempts_v1";
-  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47"];
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51"];
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
   const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
 
@@ -8575,7 +8745,11 @@ self.onmessage = function (event) {
     p44: ["阿丽娅·买买提阿布拉", "18", "武汉"].join(String.fromCharCode(10)),
     p45: ["3.05", "2.0", "4.6"].join(String.fromCharCode(10)),
     p46: ["4", "114514", "1919", "5655", "1551"].join(String.fromCharCode(10)),
-    p47: ["S001,Math,85.5", "S002,English,90.0", "S003,Math,78.0", "S004,Physics,88.0", "S005,English,82.5"].join(String.fromCharCode(10))
+    p47: ["S001,Math,85.5", "S002,English,90.0", "S003,Math,78.0", "S004,Physics,88.0", "S005,English,82.5"].join(String.fromCharCode(10)),
+    p48: ["3", "001 张三 85 78 92", "002 李四 90 88 76", "003 王五 70 85 80", "004 赵六 88 85 90", "001"].join(String.fromCharCode(10)),
+    p49: ["5", "3"].join(String.fromCharCode(10)),
+    p50: "",
+    p51: ""
   };
 
   const bankMap = {
@@ -8621,6 +8795,10 @@ self.onmessage = function (event) {
 
   function textToHtml(value) {
     return escapeHtml(value).replace(/\n/g, "<br>");
+  }
+
+  function trimOutputEnd(value) {
+    return String(value == null ? "" : value).replace(/\s+$/, "");
   }
 
   function letter(index) {
@@ -10526,16 +10704,17 @@ self.onmessage = function (event) {
     try {
       const result = await runPythonInWorker(code, inputEl ? inputEl.value : "");
       if (!outputEl.isConnected) return;
+      const trimmedOut = trimOutputEnd(result.out);
       const notes = [];
       if (result.exhausted) notes.push("[提示] input() 读取次数超过测试输入行数，后续返回空字符串。");
       if (result.truncated) notes.push("[提示] 输出过多，已截断显示。");
 
       if (result.ok) {
-        const output = [fixNotice, result.out.trim()].filter(Boolean).join(NEWLINE);
+        const output = [fixNotice, trimmedOut].filter(Boolean).join(NEWLINE);
         const text = [output, ...notes].filter(Boolean).join(NEWLINE);
         outputEl.textContent = text || "(程序运行成功，没有输出)";
         outputEl.classList.remove("error");
-        statusEl.textContent = result.out.trim() ? "运行成功" : "运行成功（无输出）";
+        statusEl.textContent = trimmedOut ? "运行成功" : "运行成功（无输出）";
         statusEl.className = "run-status ok";
       } else {
         const message = result.err || "未知错误";
@@ -10545,7 +10724,7 @@ self.onmessage = function (event) {
         const hint = getPythonErrorHint(message, lineText);
         const parts = [];
         if (fixNotice) parts.push(fixNotice);
-        if (result.out && result.out.trim()) parts.push(result.out.trim());
+        if (trimmedOut) parts.push(trimmedOut);
         parts.push(`[错误] ${message}`);
         if (lineNumber && lineText) parts.push(`第 ${lineNumber} 行：${lineText.trim()}`);
         if (hint) parts.push(`[提示] ${hint}`);
@@ -11978,16 +12157,17 @@ self.onmessage = function (event) {
     try {
       const result = await runPythonInWorker(code, inputEl ? inputEl.value : "");
       if (!outputEl.isConnected) return;
+      const trimmedOut = trimOutputEnd(result.out);
       const notes = [];
       if (result.exhausted) notes.push("[提示] input() 读取次数超过测试输入行数，后续返回空字符串。");
       if (result.truncated) notes.push("[提示] 输出过多，已截断显示。");
 
       if (result.ok) {
-        const output = [fixNotice, result.out.trim()].filter(Boolean).join(NEWLINE);
+        const output = [fixNotice, trimmedOut].filter(Boolean).join(NEWLINE);
         const text = [output, ...notes].filter(Boolean).join(NEWLINE);
         outputEl.textContent = text || "(程序运行成功，没有输出)";
         outputEl.classList.remove("error");
-        statusEl.textContent = result.out.trim() ? "运行成功" : "运行成功（无输出）";
+        statusEl.textContent = trimmedOut ? "运行成功" : "运行成功（无输出）";
         statusEl.className = "run-status ok";
       } else {
         const message = result.err || "未知错误";
@@ -11997,7 +12177,7 @@ self.onmessage = function (event) {
         const hint = getPythonErrorHint(message, lineText);
         const parts = [];
         if (fixNotice) parts.push(fixNotice);
-        if (result.out && result.out.trim()) parts.push(result.out.trim());
+        if (trimmedOut) parts.push(trimmedOut);
         parts.push(`[错误] ${message}`);
         if (lineNumber && lineText) parts.push(`第 ${lineNumber} 行：${lineText.trim()}`);
         if (hint) parts.push(`[提示] ${hint}`);
