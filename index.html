@@ -1457,9 +1457,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
         <div class="quiz-entry-copy">
           <div class="eyebrow">MCQ DRILL · INSTANT EXPLANATION</div>
           <h2>选择题专练 · 按板块刷题</h2>
-          <p>从 <b id="quizEntryCount">210</b> 道单选题中按<b>知识板块</b>、<b>难度</b>和<b>题量</b>抽题；每选一题立即判断对错并显示解析、考点与易错提醒，进度自动保存，做错自动归集到错题本。</p>
+          <p>从 <b id="quizEntryCount">260</b> 道单选题中按<b>知识板块</b>、<b>难度</b>和<b>题量</b>抽题；每选一题立即判断对错并显示解析、考点与易错提醒，进度自动保存，做错自动归集到错题本。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="quizEntryChipCount">210</b> 道单选</span>
+            <span class="chip blue"><b id="quizEntryChipCount">260</b> 道单选</span>
             <span class="chip green">即时解析</span>
             <span class="chip amber">错题自动收藏</span>
             <span class="chip">进度自动保存</span>
@@ -1501,7 +1501,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">119</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">125</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -1932,7 +1932,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 119 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 125 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -5389,6 +5389,806 @@ window.BANK_MCQ = [
     "explain": "函数体第一句是字符串 '计算平方'，它成为函数的文档字符串；f.__doc__ 返回该字符串，输出 计算平方。",
     "point": "获取文档字符串",
     "trap": "__doc__ 是双下划线属性，返回字符串；不要与函数返回值混为一谈。"
+  },
+  {
+    "id": "m245",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "关于 Python 程序的运行，下列说法正确的是？",
+    "options": [
+      "Python 是解释型语言，源代码通常由解释器解释执行",
+      "Python 必须先手动编译成 .exe 文件才能运行",
+      "Python 源程序文件的扩展名必须是 .txt",
+      "Python 变量在使用前必须先声明数据类型"
+    ],
+    "answer": 0,
+    "explain": "Python 通常由解释器读取源代码并解释执行，不需要用户手动编译成机器码；源文件常用扩展名是 .py；变量是动态类型，使用时直接赋值即可，不需要先声明类型。",
+    "point": "Python 运行方式与语言特点",
+    "trap": "Python 内部可能有字节码编译步骤，但不需要手动编译成 exe；变量不需要类型声明。"
+  },
+  {
+    "id": "m246",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "关于 Python 的注释和代码块，下列说法正确的是？",
+    "options": [
+      "用花括号 {} 表示代码块，缩进只是为了好看",
+      "以 // 开头的内容是单行注释",
+      "注释会被解释器执行并影响程序结果",
+      "缩进用于表示代码块，以 # 开头的内容是单行注释"
+    ],
+    "answer": 3,
+    "explain": "Python 用缩进表示代码块，不使用花括号；单行注释以 # 开头；注释只是说明文字，解释器会忽略，不影响程序运行结果。",
+    "point": "注释与缩进",
+    "trap": "// 不是 Python 注释；三引号字符串常用来写多行说明或文档字符串。"
+  },
+  {
+    "id": "m247",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "执行 age = input(\"请输入年龄：\") 后，若用户输入 18，则 type(age) 的结果是？",
+    "options": [
+      "<class 'int'>",
+      "<class 'str'>",
+      "<class 'float'>",
+      "<class 'bool'>"
+    ],
+    "answer": 1,
+    "explain": "input() 的返回值永远是字符串类型，即使用户输入的是数字 18，age 的值也是字符串 '18'；需要参与算术运算时要用 int(age) 或 float(age) 转换。",
+    "point": "input 的返回值类型",
+    "trap": "input() 不会自动把输入转换成整数或浮点数。"
+  },
+  {
+    "id": "m248",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "执行 print(\"A\", \"B\", sep=\"-\", end=\"!\") 的输出是？",
+    "options": [
+      "A B!",
+      "A-B\\n",
+      "A-B!",
+      "AB!"
+    ],
+    "answer": 2,
+    "explain": "sep=\"-\" 把多个输出项之间的分隔符改为短横线，所以 A 和 B 之间是 -；end=\"!\" 把输出结尾的默认换行符替换成 !，所以输出 A-B! 且不换行。",
+    "point": "print 的 sep 与 end 参数",
+    "trap": "sep 控制多个参数之间，end 控制末尾；默认 sep 是空格、end 是换行。"
+  },
+  {
+    "id": "m249",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "执行 s = \"  Hello Python  \"; print(s.strip().split())，输出是？",
+    "options": [
+      "['Hello', 'Python']",
+      "['  Hello Python  ']",
+      "['Hello', 'Python', '']",
+      "Hello Python"
+    ],
+    "answer": 0,
+    "explain": "strip() 去掉首尾空白得到 \"Hello Python\"，split() 按空白拆分成 ['Hello', 'Python']；原字符串 s 本身不会被修改（字符串不可变）。",
+    "point": "strip 与 split 方法",
+    "trap": "strip 只去首尾空白，不去中间空格；split() 默认按任意连续空白分割，不会产生空字符串项。"
+  },
+  {
+    "id": "m250",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "执行 name = \"Tom\"; score = 92.5; print(f\"{name}考了{score:.1f}分\") 的输出是？",
+    "options": [
+      "Tom考了92.50分",
+      "name考了score.1f分",
+      "Tom考了92.5分",
+      "Tom考了92.500000分"
+    ],
+    "answer": 2,
+    "explain": "f-string 会把 {name} 替换为 Tom，{score:.1f} 表示保留 1 位小数，92.5 格式化为 92.5，因此输出 Tom考了92.5分。",
+    "point": "f-string 格式化",
+    "trap": ".1f 是保留 1 位小数，.2f 才是保留 2 位；变量名要写在花括号内。"
+  },
+  {
+    "id": "m251",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "表达式 str(123) + \"4\" 的结果是？",
+    "options": [
+      "字符串 '1234'",
+      "整数 127",
+      "字符串 '127'",
+      "报错 TypeError"
+    ],
+    "answer": 0,
+    "explain": "str(123) 把整数 123 转成字符串 '123'，字符串相加是拼接操作，'123' + '4' 得到字符串 '1234'，不是数值相加。",
+    "point": "字符串与类型转换",
+    "trap": "字符串 + 字符串是拼接；只有数字 + 数字才是算术加法。"
+  },
+  {
+    "id": "m252",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "表达式 10 - 4 * 2 + 3 ** 2 的值是？",
+    "options": [
+      "15",
+      "11",
+      "20",
+      "45"
+    ],
+    "answer": 1,
+    "explain": "优先级：** 最高，先算 3**2 = 9；再算乘法 4*2 = 8；最后从左到右算 10 - 8 + 9 = 11。",
+    "point": "运算符优先级",
+    "trap": "** 是乘方不是乘法；乘除优先于加减。"
+  },
+  {
+    "id": "m253",
+    "topic": "基础语法",
+    "diff": 2,
+    "q": "执行 print(type(None).__name__) 的输出是？",
+    "options": [
+      "None",
+      "NoneType()",
+      "报错 AttributeError",
+      "NoneType"
+    ],
+    "answer": 3,
+    "explain": "None 是 Python 中空值的唯一对象，它的类型是 NoneType，type(None).__name__ 得到字符串 'NoneType'，print 输出 NoneType。",
+    "point": "None 与 NoneType",
+    "trap": "None 不是字符串 'None'，也不是 0；None 常作为函数没有返回值时的返回值。"
+  },
+  {
+    "id": "m254",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "执行 print(round(3.14159, 2)) 的输出是？",
+    "options": [
+      "3.15",
+      "3.1",
+      "3.142",
+      "3.14"
+    ],
+    "answer": 3,
+    "explain": "round(x, n) 对 x 四舍五入保留 n 位小数；3.14159 保留两位小数为 3.14。",
+    "point": "round 内置函数",
+    "trap": "round 返回数值，不会补末尾的 0；要固定显示两位小数用格式化 {:.2f}。"
+  },
+  {
+    "id": "m255",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "执行 a = [1, 2]; a.extend([3, 4]); print(a) 的输出是？",
+    "options": [
+      "[1, 2, [3, 4]]",
+      "[1, 2, 3]",
+      "[1, 2, 3, 4]",
+      "报错 TypeError"
+    ],
+    "answer": 2,
+    "explain": "extend() 会把参数列表中的每个元素依次追加到原列表末尾，相当于展开合并，所以 a 变成 [1, 2, 3, 4]；append([3,4]) 才会得到嵌套列表。",
+    "point": "append 与 extend",
+    "trap": "append 加一个整体元素，extend 展开加入多个元素。"
+  },
+  {
+    "id": "m256",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "执行 a = [1, 2, 3]; a.insert(1, 9); a.remove(2); print(a) 的输出是？",
+    "options": [
+      "[9, 1, 3]",
+      "[1, 2, 9, 3]",
+      "[1, 9, 2]",
+      "[1, 9, 3]"
+    ],
+    "answer": 3,
+    "explain": "insert(1, 9) 在下标 1 处插入 9，列表变为 [1, 9, 2, 3]；remove(2) 删除第一个值为 2 的元素，得到 [1, 9, 3]。",
+    "point": "insert 与 remove",
+    "trap": "insert(下标, 值) 的参数顺序不要反；remove 按值删除，pop 按下标删除。"
+  },
+  {
+    "id": "m257",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "执行 s = \"abcdef\"; print(s[1:5:2]) 的输出是？",
+    "options": [
+      "bdf",
+      "bcde",
+      "bd",
+      "ce"
+    ],
+    "answer": 2,
+    "explain": "切片 s[1:5:2] 从下标 1 开始，到下标 5 之前结束（不含 5），步长为 2，取下标 1、3，对应字符 b、d，因此输出 bd。",
+    "point": "字符串切片与步长",
+    "trap": "切片不包含终点下标；步长为 2 表示隔一个取一个。"
+  },
+  {
+    "id": "m258",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "执行 a = [1, 2, 3]; b = a[:]; b.append(4); print(a, b) 的输出是？",
+    "options": [
+      "[1, 2, 3, 4] [1, 2, 3, 4]",
+      "[1, 2, 3] [1, 2, 3]",
+      "报错 TypeError",
+      "[1, 2, 3] [1, 2, 3, 4]"
+    ],
+    "answer": 3,
+    "explain": "a[:] 创建列表的浅拷贝，b 与 a 是两个不同的列表对象；b.append(4) 只修改 b，不影响 a，因此输出 [1, 2, 3] [1, 2, 3, 4]。",
+    "point": "列表切片复制",
+    "trap": "b = a 只是让两个变量指向同一个列表，必须用 a[:] 或 a.copy() 才是新列表。"
+  },
+  {
+    "id": "m259",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "执行 a, b = 1, 2; a, b = b, a; print(a, b) 的输出是？",
+    "options": [
+      "1 2",
+      "2 1",
+      "2 2",
+      "1 1"
+    ],
+    "answer": 1,
+    "explain": "a, b = b, a 会先计算右边得到 (2, 1)，再同时解包赋值给 a、b，因此 a 变成 2、b 变成 1，实现交换。",
+    "point": "序列解包与交换",
+    "trap": "右边会先整体求值再赋值，不需要临时变量。"
+  },
+  {
+    "id": "m260",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "执行 print(\"-\".join(\"abc\")) 的输出是？",
+    "options": [
+      "abc",
+      "a b c",
+      "a-b-c",
+      "['a', 'b', 'c']"
+    ],
+    "answer": 2,
+    "explain": "join() 用指定字符串 '-' 连接可迭代对象中的每个字符，'abc' 被拆成 a、b、c，再用 - 连接得到 a-b-c。",
+    "point": "字符串 join",
+    "trap": "join 的参数是一个可迭代对象（如列表、字符串），不是多个参数。"
+  },
+  {
+    "id": "m261",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "执行 t = (1, 2, 3); t[1] = 5 的结果是？",
+    "options": [
+      "t 变为 (1, 5, 3)",
+      "t 保持 (1, 2, 3)，赋值被忽略",
+      "t 变为 [1, 5, 3]",
+      "报错 TypeError"
+    ],
+    "answer": 3,
+    "explain": "元组是不可变序列，创建后不能修改其中的元素；对 t[1] 赋值会抛出 TypeError。",
+    "point": "元组不可变性",
+    "trap": "元组元素不可替换；若元素本身是可变列表，修改列表内部内容不属于修改元组元素。"
+  },
+  {
+    "id": "m262",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "执行 a = [3, 1, 2]; b = sorted(a); print(a, b) 的输出是？",
+    "options": [
+      "[1, 2, 3] [1, 2, 3]",
+      "[1, 2, 3] None",
+      "[3, 1, 2] [1, 2, 3]",
+      "[3, 1, 2] None"
+    ],
+    "answer": 2,
+    "explain": "sorted(a) 返回一个新的已排序列表，不修改原列表 a；因此 a 仍为 [3, 1, 2]，b 为 [1, 2, 3]。",
+    "point": "sorted 与 list.sort 区别",
+    "trap": "a.sort() 才是原地排序且返回 None；sorted(a) 返回新列表。"
+  },
+  {
+    "id": "m263",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "表达式 [x * x for x in range(1, 5) if x % 2 == 0] 的结果是？",
+    "options": [
+      "[4, 16]",
+      "[1, 4, 9, 16]",
+      "[2, 4]",
+      "[4, 9]"
+    ],
+    "answer": 0,
+    "explain": "range(1, 5) 产生 1、2、3、4，if x % 2 == 0 只保留偶数 2、4，再平方得到 4、16，所以结果是 [4, 16]。",
+    "point": "列表推导式与过滤条件",
+    "trap": "if 写在 for 后面作过滤条件；range 不包含终点 5。"
+  },
+  {
+    "id": "m264",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "执行 d = {'a': 1, 'b': 2}; print('a' in d, 1 in d) 的输出是？",
+    "options": [
+      "True False",
+      "True True",
+      "False True",
+      "False False"
+    ],
+    "answer": 0,
+    "explain": "对字典使用 in 判断的是键是否在字典中，不是值；'a' 是键所以 True，1 只是值、不是键，所以 False。",
+    "point": "字典成员判断",
+    "trap": "in 检查字典的键；要检查值可用 in d.values()。"
+  },
+  {
+    "id": "m265",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "执行 d = {'a': 1}; d['b'] = 2; d['a'] = 3; print(list(d.items())) 的输出是？",
+    "options": [
+      "[('a', 1), ('b', 2)]",
+      "[('a', 3), ('b', 2), ('a', 1)]",
+      "报错 KeyError",
+      "[('a', 3), ('b', 2)]"
+    ],
+    "answer": 3,
+    "explain": "d['b'] = 2 新增键 b；d['a'] = 3 修改已有键 a 的值；字典中键唯一，list(d.items()) 返回 [(键, 值)]，即 [('a', 3), ('b', 2)]。",
+    "point": "字典赋值与 items",
+    "trap": "对已有键赋值是修改而不是新增重复键；字典键不能重复。"
+  },
+  {
+    "id": "m266",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "执行 a = {1, 2, 3}; b = {2, 3, 4}; print(sorted(a & b), sorted(a | b)) 的输出是？",
+    "options": [
+      "[1, 4] [1, 2, 3, 4]",
+      "[2, 3] [2, 3]",
+      "[2, 3] [1, 2, 3, 4]",
+      "[1, 2, 3, 4] [2, 3]"
+    ],
+    "answer": 2,
+    "explain": "a & b 是交集，包含同时属于 a 和 b 的元素 {2, 3}；a | b 是并集，包含所有元素 {1, 2, 3, 4}；sorted() 转成升序列表。",
+    "point": "集合交并运算",
+    "trap": "& 是交集，| 是并集，- 是差集，^ 是对称差集；集合本身无序，排序后输出更稳定。"
+  },
+  {
+    "id": "m267",
+    "topic": "组合数据类型",
+    "diff": 1,
+    "q": "执行 s = {1, 2, 2, 3}; s.add(4); s.discard(2); print(len(s)) 的输出是？",
+    "options": [
+      "4",
+      "5",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explain": "集合自动去重，{1, 2, 2, 3} 实际是 {1, 2, 3}；add(4) 后为 {1, 2, 3, 4}；discard(2) 删除元素 2，剩 {1, 3, 4}，长度为 3。",
+    "point": "集合去重与 add/discard",
+    "trap": "集合中重复元素只保留一个；discard 删除不存在元素不会报错，remove 会报 KeyError。"
+  },
+  {
+    "id": "m268",
+    "topic": "控制结构",
+    "diff": 1,
+    "q": "执行下列程序，输出是？\nx = 85\nif x >= 90:\n    grade = 'A'\nelif x >= 80:\n    grade = 'B'\nelif x >= 60:\n    grade = 'C'\nelse:\n    grade = 'D'\nprint(grade)",
+    "options": [
+      "A",
+      "C",
+      "D",
+      "B"
+    ],
+    "answer": 3,
+    "explain": "x=85 不满足 x>=90，但满足 x>=80，因此执行第二个分支 grade='B'，后续 elif/else 不再执行。",
+    "point": "if-elif-else 分支",
+    "trap": "elif 从上到下依次判断，第一个满足的分支执行后就会跳过其余分支。"
+  },
+  {
+    "id": "m269",
+    "topic": "控制结构",
+    "diff": 1,
+    "q": "执行 s = 0\nfor i in range(1, 6):\n    s += i\nprint(s) 的输出是？",
+    "options": [
+      "21",
+      "10",
+      "5",
+      "15"
+    ],
+    "answer": 3,
+    "explain": "range(1, 6) 产生 1、2、3、4、5，累加得到 1+2+3+4+5=15。",
+    "point": "for 循环累加与 range",
+    "trap": "range(1, 6) 包含 1 不包含 6，正好是 1~5；若写 range(1, 7) 会多算 6。"
+  },
+  {
+    "id": "m270",
+    "topic": "控制结构",
+    "diff": 1,
+    "q": "执行 i = 0\nwhile i < 5:\n    i += 2\nprint(i) 的输出是？",
+    "options": [
+      "5",
+      "4",
+      "8",
+      "6"
+    ],
+    "answer": 3,
+    "explain": "i 依次变为 2、4、6；当 i=6 时条件 i<5 为假，循环结束，所以输出 6。",
+    "point": "while 循环边界",
+    "trap": "循环条件在每次循环开始时检查；最后一次 i+=2 后变为 6 才退出。"
+  },
+  {
+    "id": "m271",
+    "topic": "控制结构",
+    "diff": 2,
+    "q": "执行 s = 0\nfor i in range(1, 6):\n    if i == 3:\n        continue\n    s += i\nprint(s) 的输出是？",
+    "options": [
+      "15",
+      "12",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "explain": "i=3 时执行 continue，跳过本次循环中后面的 s += i，其余 1、2、4、5 都累加，得到 1+2+4+5=12。",
+    "point": "continue 跳过本次循环",
+    "trap": "continue 不是结束整个循环（break 才是），而是跳过本次剩余语句进入下一次迭代。"
+  },
+  {
+    "id": "m272",
+    "topic": "控制结构",
+    "diff": 1,
+    "q": "关于 Python 中的 pass 语句，下列说法正确的是？",
+    "options": [
+      "pass 会立即结束当前循环",
+      "pass 会跳过本次循环剩余语句",
+      "pass 会结束当前函数并返回 None",
+      "pass 是空语句，用作占位，执行时不进行任何操作"
+    ],
+    "answer": 3,
+    "explain": "pass 是一个空操作语句，常用于语法上需要语句但暂时不写具体逻辑的地方，例如空函数体或空分支。它不会结束循环，也不会结束函数。",
+    "point": "pass 语句",
+    "trap": "结束循环用 break；跳过本次循环用 continue；结束函数用 return。"
+  },
+  {
+    "id": "m273",
+    "topic": "控制结构",
+    "diff": 2,
+    "q": "执行 x = 0; y = 5; print(x or y, x and y) 的输出是？",
+    "options": [
+      "0 5",
+      "5 5",
+      "5 0",
+      "0 0"
+    ],
+    "answer": 2,
+    "explain": "x=0 为假，x or y 返回操作数 y，即 5；x 为假时 x and y 直接返回 x，即 0，发生短路。因此输出 5 0。",
+    "point": "逻辑运算短路与返回值",
+    "trap": "and/or 返回的是参与运算的操作数本身，不一定是 True/False。"
+  },
+  {
+    "id": "m274",
+    "topic": "控制结构",
+    "diff": 2,
+    "q": "执行 print(list(range(5, 0, -2))) 的输出是？",
+    "options": [
+      "[5, 3, 1, -1]",
+      "[5, 4, 3, 2, 1]",
+      "[5, 3, 1]",
+      "[3, 1]"
+    ],
+    "answer": 2,
+    "explain": "range(5, 0, -2) 从 5 开始，每次减 2，到 0 之前停止（不含 0），产生 5、3、1。",
+    "point": "range 负步长",
+    "trap": "负步长时 start 要大于 stop；终点不包含。"
+  },
+  {
+    "id": "m275",
+    "topic": "控制结构",
+    "diff": 2,
+    "q": "执行 s = 'abc'; r = ''\nfor ch in s:\n    r = ch + r\nprint(r) 的输出是？",
+    "options": [
+      "abc",
+      "acb",
+      "bac",
+      "cba"
+    ],
+    "answer": 3,
+    "explain": "循环中每次把当前字符放在已有结果前面：先 'a'，再 'ba'，最后 'cba'，所以输出 cba。",
+    "point": "字符串遍历与拼接",
+    "trap": "ch + r 是逆序累积；r + ch 才是保持原顺序。"
+  },
+  {
+    "id": "m276",
+    "topic": "控制结构",
+    "diff": 1,
+    "q": "执行 a = 3; b = 7; m = a if a > b else b; print(m) 的输出是？",
+    "options": [
+      "3",
+      "True",
+      "报错 SyntaxError",
+      "7"
+    ],
+    "answer": 3,
+    "explain": "条件表达式 a if a > b else b：条件 a>b 为假，因此取 else 分支的值 b，即 7。",
+    "point": "条件表达式",
+    "trap": "条件表达式的结果是两个候选值之一，不会返回条件本身的 True/False。"
+  },
+  {
+    "id": "m277",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "执行 def f(x):\n    if x > 0:\n        return '正'\n    return '非正'\nprint(f(-1)) 的输出是？",
+    "options": [
+      "正",
+      "非正",
+      "None",
+      "报错 SyntaxError"
+    ],
+    "answer": 1,
+    "explain": "x=-1 不满足 x>0，跳过第一个 return；执行后面的 return '非正'，函数返回字符串 '非正'，print 输出 非正。",
+    "point": "return 与分支返回",
+    "trap": "return 会立即结束函数；函数没有执行到带值 return 时才返回 None。"
+  },
+  {
+    "id": "m278",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "执行 def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\nprint(f(4)) 的输出是？",
+    "options": [
+      "10",
+      "6",
+      "报错 RecursionError",
+      "24"
+    ],
+    "answer": 3,
+    "explain": "递归计算 4!：f(4)=4*f(3)=4*3*f(2)=4*3*2*f(1)=4*3*2*1=24；n<=1 时返回 1 是递归基。",
+    "point": "递归函数与递归基",
+    "trap": "递归必须有权终止条件并让参数向终止条件靠近，否则会无限递归。"
+  },
+  {
+    "id": "m279",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "执行 def f(a, b=3):\n    return a + b\nprint(f(2), f(2, 5)) 的输出是？",
+    "options": [
+      "5 5",
+      "2 3",
+      "5 7",
+      "报错 SyntaxError"
+    ],
+    "answer": 2,
+    "explain": "b 有默认值 3：调用 f(2) 时 b 取默认值 3，返回 5；调用 f(2,5) 时 b 被实参 5 覆盖，返回 7。",
+    "point": "默认参数",
+    "trap": "默认参数在调用时没有传入对应实参才使用；传入实参时以实参为准。"
+  },
+  {
+    "id": "m280",
+    "topic": "函数与模块",
+    "diff": 1,
+    "q": "执行 x = 10\ndef f():\n    x = 20\n    return x\nprint(f(), x) 的输出是？",
+    "options": [
+      "10 10",
+      "20 20",
+      "10 20",
+      "20 10"
+    ],
+    "answer": 3,
+    "explain": "函数内 x=20 创建局部变量 x，并返回局部变量的值 20；全局变量 x 没有被修改，仍为 10；print(f(), x) 输出 20 10。",
+    "point": "局部变量与全局变量",
+    "trap": "函数内给 x 赋值不会修改同名全局变量，除非先用 global 声明。"
+  },
+  {
+    "id": "m281",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "执行 import math; print(math.sqrt(16)) 的输出是？",
+    "options": [
+      "4",
+      "4.0",
+      "8",
+      "256"
+    ],
+    "answer": 1,
+    "explain": "math.sqrt(x) 返回 x 的非负平方根，且返回浮点数；math.sqrt(16) 得到 4.0。",
+    "point": "math.sqrt",
+    "trap": "sqrt 返回 float，不是整数；也不要忘记通过 math.sqrt 调用。"
+  },
+  {
+    "id": "m282",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "要生成一个 [0, 1) 区间的随机小数，应使用 random 模块中的哪个函数？",
+    "options": [
+      "random.randint(0, 1)",
+      "random.randrange(0, 1)",
+      "random.shuffle()",
+      "random.random()"
+    ],
+    "answer": 3,
+    "explain": "random.random() 不带参数，返回 [0.0, 1.0) 之间的随机小数；randint(0,1) 返回 0 或 1 的整数；randrange(0,1) 只能得到 0；shuffle 用于打乱列表且需要传入列表。",
+    "point": "random 常用函数",
+    "trap": "random() 返回小数，randint/randrange 返回整数；shuffle 是原地打乱列表。"
+  },
+  {
+    "id": "m283",
+    "topic": "模块与标准库",
+    "diff": 2,
+    "q": "执行 from collections import Counter; c = Counter('banana'); print(c['a'], c['b'], c['x']) 的输出是？",
+    "options": [
+      "3 1 None",
+      "3 1 KeyError",
+      "3 1 0",
+      "3 0 0"
+    ],
+    "answer": 2,
+    "explain": "banana 中 a 出现 3 次、b 出现 1 次；Counter 对不存在的键不会报错，而是返回 0，所以 c['x'] 为 0，输出 3 1 0。",
+    "point": "collections.Counter",
+    "trap": "Counter 访问不存在的键返回 0，而不是 KeyError；b 在 banana 中只出现 1 次。"
+  },
+  {
+    "id": "m284",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "执行 import statistics; print(statistics.mean([1, 2, 3, 4])) 的输出是？",
+    "options": [
+      "2",
+      "2.5",
+      "10",
+      "5"
+    ],
+    "answer": 1,
+    "explain": "statistics.mean 返回数据的算术平均数：(1+2+3+4)/4 = 10/4 = 2.5。",
+    "point": "statistics.mean",
+    "trap": "mean 是平均数，不是总和；总和为 10，平均数为 2.5。"
+  },
+  {
+    "id": "m285",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "关于 Python 中的模块和包，下列说法正确的是？",
+    "options": [
+      "模块是一个目录，包是一个 .py 文件",
+      "一个包中不能包含子包",
+      "模块通常是一个 .py 文件，包是包含 __init__.py 文件的目录",
+      "使用 import 包名 后可以直接调用包中所有函数而无需前缀"
+    ],
+    "answer": 2,
+    "explain": "模块通常是 .py 源文件；包是按目录组织的模块集合，传统上目录中有 __init__.py，用来标识包；包可以包含子包；导入后访问内部成员通常需要使用模块名前缀或显式导入。",
+    "point": "模块与包的区别",
+    "trap": "包是目录不是单个 .py 文件；__init__.py 用来初始化包并标识包目录。"
+  },
+  {
+    "id": "m286",
+    "topic": "模块与标准库",
+    "diff": 2,
+    "q": "文件 demo.py 中定义了函数 hello()。当另一个文件执行 import demo 时，demo.__name__ 的值是？",
+    "options": [
+      "'__main__'",
+      "'demo.py'",
+      "None",
+      "'demo'"
+    ],
+    "answer": 3,
+    "explain": "当模块被其他程序导入时，模块的 __name__ 属性等于模块名（不含 .py 后缀），即 'demo'；只有 demo.py 被直接运行时，__name__ 才是 '__main__'。",
+    "point": "__name__ 属性",
+    "trap": "__name__ 不含 .py 扩展名；被导入时为模块名，直接运行时为 __main__。"
+  },
+  {
+    "id": "m287",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "执行 import math; print(math.floor(3.9), math.ceil(3.1)) 的输出是？",
+    "options": [
+      "4 4",
+      "3 3",
+      "4 3",
+      "3 4"
+    ],
+    "answer": 3,
+    "explain": "math.floor 向下取整，floor(3.9)=3；math.ceil 向上取整，ceil(3.1)=4，所以输出 3 4。",
+    "point": "math.floor 与 math.ceil",
+    "trap": "floor 是向下取最小整数，ceil 是向上取最大整数，不要记反。"
+  },
+  {
+    "id": "m288",
+    "topic": "模块与标准库",
+    "diff": 2,
+    "q": "执行 from collections import Counter; c = Counter(['a', 'b', 'a']); print(c.most_common(1)) 的输出是？",
+    "options": [
+      "('a', 2)",
+      "[('a', 1)]",
+      "{'a': 2}",
+      "[('a', 2)]"
+    ],
+    "answer": 3,
+    "explain": "Counter(['a','b','a']) 统计出 a 出现 2 次、b 出现 1 次；most_common(1) 返回出现次数最多的前 1 个元素，以 (元素, 次数) 元组组成的列表返回，即 [('a', 2)]。",
+    "point": "Counter.most_common",
+    "trap": "most_common(n) 返回列表，即使 n=1 也带方括号。"
+  },
+  {
+    "id": "m289",
+    "topic": "常用库与应用",
+    "diff": 1,
+    "q": "requests 库主要用于下列哪种场景？",
+    "options": [
+      "处理 Excel 表格",
+      "进行图像裁剪",
+      "绘制统计图表",
+      "发送 HTTP 请求，获取网页或接口数据"
+    ],
+    "answer": 3,
+    "explain": "requests 是常用的 HTTP 客户端库，用于发送 GET/POST 等请求、抓取网页或调用 Web API；处理 Excel 常用 openpyxl/pandas，图像裁剪用 Pillow/OpenCV，绘图用 Matplotlib。",
+    "point": "requests 应用场景",
+    "trap": "requests 是网络请求库，不是 requests 爬虫框架；解析 HTML 常配合 BeautifulSoup 等。"
+  },
+  {
+    "id": "m290",
+    "topic": "常用库与应用",
+    "diff": 1,
+    "q": "Pillow（PIL）库主要用于？",
+    "options": [
+      "Web 后端开发",
+      "图像处理，如打开、裁剪、缩放和保存图片",
+      "科学计算与积分",
+      "中文分词"
+    ],
+    "answer": 1,
+    "explain": "Pillow 是 Python 的图像处理库（PIL 的后续版本），可读写多种图片格式并进行裁剪、缩放、旋转、滤镜等操作。",
+    "point": "Pillow/PIL 应用场景",
+    "trap": "Pillow 是图像处理库，不是数据可视化库；绘图常用 Matplotlib。"
+  },
+  {
+    "id": "m291",
+    "topic": "常用库与应用",
+    "diff": 1,
+    "q": "OpenCV 库主要用于？",
+    "options": [
+      "关系型数据库管理",
+      "网页前端布局",
+      "符号数学推导",
+      "计算机视觉与图像、视频处理"
+    ],
+    "answer": 3,
+    "explain": "OpenCV 是开源计算机视觉库，常用于图像和视频处理、特征检测、人脸识别、摄像头处理等场景。",
+    "point": "OpenCV 应用场景",
+    "trap": "OpenCV 偏计算机视觉；普通图片裁剪缩放也可以用 Pillow，但 OpenCV 更侧重视觉算法。"
+  },
+  {
+    "id": "m292",
+    "topic": "常用库与应用",
+    "diff": 1,
+    "q": "Django 和 Flask 主要属于哪类 Python 工具？",
+    "options": [
+      "Web 后端开发框架",
+      "数据可视化库",
+      "数值计算库",
+      "图像处理库"
+    ],
+    "answer": 0,
+    "explain": "Django 是功能完整的 Web 框架，Flask 是轻量级 Web 框架，二者都用于开发网站或 Web 后端服务。",
+    "point": "Django/Flask 应用场景",
+    "trap": "Django/Flask 是 Web 框架，不是数据处理或绘图库。"
+  },
+  {
+    "id": "m293",
+    "topic": "常用库与应用",
+    "diff": 1,
+    "q": "SciPy 库主要用于？",
+    "options": [
+      "网页爬取",
+      "游戏界面绘制",
+      "自然语言分词",
+      "科学计算，如优化、积分、插值和信号处理"
+    ],
+    "answer": 3,
+    "explain": "SciPy 建立在 NumPy 之上，提供优化、积分、插值、线性代数、信号处理、统计分析等科学计算功能；网页爬取常用 requests，分词常用 jieba。",
+    "point": "SciPy 应用场景",
+    "trap": "SciPy 做科学计算；NumPy 侧重数组与数值计算，Matplotlib 负责绘图。"
+  },
+  {
+    "id": "m294",
+    "topic": "常用库与应用",
+    "diff": 1,
+    "q": "SymPy 库的主要用途是？",
+    "options": [
+      "发送网络请求",
+      "处理图片像素",
+      "实现 Web 路由",
+      "符号数学计算，如解方程、化简代数式"
+    ],
+    "answer": 3,
+    "explain": "SymPy 是 Python 的符号计算库，可以进行代数式化简、因式分解、求导、积分、解方程等符号运算。",
+    "point": "SymPy 应用场景",
+    "trap": "SymPy 是符号计算；数值计算常用 NumPy/SciPy，不要混淆。"
   }
 ];
 
@@ -6102,6 +6902,174 @@ window.BANK_SHORT = [
       }
     ],
     "explain": "定义处的 /、* 是参数种类声明；调用处的 *、** 是实参解包，两者位置和含义都不同。"
+  },
+  {
+    "id": "s38",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "简述 Python 语言的主要特点，并说明 Python 程序从源文件到运行的大致过程。",
+    "ref": "主要特点：Python 是解释型、动态类型语言；语法简洁、可读性强；跨平台；开源且有丰富的标准库和第三方生态；支持面向过程、面向对象和函数式等多种编程风格（本课程主要使用面向过程和函数式基础）。\n运行过程：Python 源代码通常保存在 .py 文件中；运行程序时由 Python 解释器读取源文件，先翻译成字节码（内部步骤，通常不需要用户手动编译），再由 Python 虚拟机解释执行；也可以交互式逐行执行。",
+    "rubric": [
+      {
+        "text": "答出解释型、动态类型、简洁/跨平台/生态丰富等特点中的至少三点",
+        "points": 2
+      },
+      {
+        "text": "说明源代码保存在 .py 文件中",
+        "points": 1
+      },
+      {
+        "text": "说明由 Python 解释器读取并解释执行（可提到字节码/虚拟机）",
+        "points": 1
+      },
+      {
+        "text": "说明不需要用户手动编译成机器码",
+        "points": 1
+      }
+    ],
+    "explain": "Python 常被称作解释型语言：源代码由解释器处理执行，虽然内部会生成字节码，但对使用者而言不需要手动编译链接。"
+  },
+  {
+    "id": "s39",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "简述 Python 字符串索引和切片的基本规则，并列举至少四个常用字符串方法及其作用。",
+    "ref": "字符串是有序不可变序列。索引从 0 开始，最后一个字符索引为 -1，依次向前为 -2、-3……；s[i] 取单个字符。\n切片格式为 s[start:end:step]：包含 start，不包含 end；start/end 可省略；step 为步长，负数表示从右向左取，例如 s[::-1] 反转字符串。字符串不可变，方法不会修改原字符串，而是返回新字符串。\n常用方法：strip() 去首尾空白；split() 按分隔符拆分成列表；join() 用指定字符串连接可迭代对象；replace() 替换子串；find()/index() 查找子串位置；count() 统计出现次数；upper()/lower() 转大小写；startswith()/endswith() 判断前缀/后缀；isdigit() 判断是否全为数字。",
+    "rubric": [
+      {
+        "text": "说明索引从 0 开始、支持负索引",
+        "points": 1
+      },
+      {
+        "text": "说明切片含头不含尾及 [start:end:step] 规则",
+        "points": 2
+      },
+      {
+        "text": "说明字符串不可变、方法返回新字符串",
+        "points": 1
+      },
+      {
+        "text": "正确列举至少四个常用字符串方法及作用",
+        "points": 1
+      }
+    ],
+    "explain": "切片不包含终点是高频考点；字符串方法都返回新对象，不会原地修改原字符串。"
+  },
+  {
+    "id": "s40",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "什么是推导式？请分别写出列表推导式、字典推导式和集合推导式各一个例子，并说明其作用。",
+    "ref": "推导式是用一行表达式从可迭代对象快速生成列表、字典或集合的语法，通常由“表达式 + for 循环 + 可选 if 条件”组成。\n列表推导式：[x * x for x in range(1, 6)] 生成 [1, 4, 9, 16, 25]；\n字典推导式：{x: x * x for x in range(1, 4)} 生成 {1: 1, 2: 4, 3: 9}；\n集合推导式：{x % 3 for x in range(10)} 生成去重后的余数集合 {0, 1, 2}。\n作用：简化“遍历—筛选—转换”的代码；可加 if 过滤条件。注意推导式不宜过复杂，嵌套过深时可读性差，应改用普通循环。",
+    "rubric": [
+      {
+        "text": "说明推导式的概念与基本结构（表达式 + for + 可选 if）",
+        "points": 1
+      },
+      {
+        "text": "正确写出列表推导式示例",
+        "points": 1
+      },
+      {
+        "text": "正确写出字典推导式示例",
+        "points": 1
+      },
+      {
+        "text": "正确写出集合推导式示例",
+        "points": 1
+      },
+      {
+        "text": "说明作用和可读性注意事项",
+        "points": 1
+      }
+    ],
+    "explain": "列表/字典/集合推导式分别用 []、{k:v ...}、{x ...}；元组没有推导式语法，需要 tuple(...) 转换生成器。"
+  },
+  {
+    "id": "s41",
+    "topic": "组合数据类型",
+    "diff": 2,
+    "q": "比较字典和集合的异同，并说明如何创建空字典、空集合以及如何判断键或元素是否存在。",
+    "ref": "相同点：字典和集合都是可变容器，底层都使用哈希表；其中的键/元素都必须是可哈希的不可变类型（如 int、str、tuple），且不能重复。\n不同点：字典存储“键—值”映射，通过键查找值；集合只存储元素本身，主要用于去重和集合运算。字典中的键唯一，值可以重复；集合中的元素唯一且无序。\n创建空字典用 {} 或 dict()；创建空集合必须用 set()，因为 {} 创建的是空字典。\n判断键/元素是否存在都用 in：key in d 判断字典键，x in s 判断集合元素；字典还可用 d.get(key, default) 安全取值。",
+    "rubric": [
+      {
+        "text": "说明两者都是可变容器、元素/键要求可哈希且不重复",
+        "points": 2
+      },
+      {
+        "text": "说明字典是键值映射，集合只存元素、用于去重/集合运算",
+        "points": 1
+      },
+      {
+        "text": "正确说明 {} 是空字典、set() 是空集合",
+        "points": 1
+      },
+      {
+        "text": "正确说明用 in 判断键/元素是否存在",
+        "points": 1
+      }
+    ],
+    "explain": "空集合只能用 set() 创建；字典的 in 判断键而不是值；集合支持 &、|、-、^ 等运算。"
+  },
+  {
+    "id": "s42",
+    "topic": "模块与标准库",
+    "diff": 1,
+    "q": "分别列举 math、random、collections、statistics 四个标准库各两个常用函数或类，并简要说明用途。",
+    "ref": "math：sqrt(x) 求平方根，ceil(x)/floor(x) 向上/向下取整，也可用 pi、sin、cos、pow 等。\nrandom：random() 生成 [0,1) 随机小数，randint(a,b) 生成 [a,b] 随机整数，也可用 choice(seq) 随机选元素、shuffle(lst) 打乱列表。\ncollections：Counter 统计元素频次，defaultdict 为缺失键提供默认值，deque 双端队列。\nstatistics：mean(data) 求平均数，median(data) 求中位数，mode(data) 求众数，也可用 stdev 求标准差。",
+    "rubric": [
+      {
+        "text": "math 至少列举两个正确函数并说明用途",
+        "points": 1
+      },
+      {
+        "text": "random 至少列举两个正确函数并说明用途",
+        "points": 1
+      },
+      {
+        "text": "collections 至少列举两个正确类/函数并说明用途",
+        "points": 1
+      },
+      {
+        "text": "statistics 至少列举两个正确函数并说明用途",
+        "points": 1
+      },
+      {
+        "text": "各库名称、用途、返回值/参数描述准确",
+        "points": 1
+      }
+    ],
+    "explain": "math/random/collections/statistics 都属于 Python 标准库，不需要额外 pip 安装；注意 Counter 是类，statistics.mean 返回平均值。"
+  },
+  {
+    "id": "s43",
+    "topic": "基础语法",
+    "diff": 1,
+    "q": "简述运算符 /、//、%、**、==、is、in 的含义，并说明赋值号 = 与 == 的区别。",
+    "ref": "/ 是真除法，结果总是浮点数；// 是整除（向下取整）；% 是取余运算；** 是乘方运算。\n== 比较两个对象的值是否相等，返回 True 或 False；is 比较两个变量是否引用同一个对象（身份相同）。\nin 是成员运算，用于判断元素是否在字符串、列表、元组、字典（键）、集合中。\n= 是赋值运算符/语句，把右边对象绑定到左边的变量名；== 是比较运算符，用来判断左右两边的值是否相等。不要把判断相等写成 =。",
+    "rubric": [
+      {
+        "text": "正确说明 / 与 // 的区别",
+        "points": 1
+      },
+      {
+        "text": "正确说明 % 与 ** 的含义",
+        "points": 1
+      },
+      {
+        "text": "正确说明 == 与 is 的区别",
+        "points": 1
+      },
+      {
+        "text": "正确说明 in 的成员判断作用",
+        "points": 1
+      },
+      {
+        "text": "正确说明 = 赋值与 == 比较的区别",
+        "points": 1
+      }
+    ],
+    "explain": "== 比较值，is 比较对象身份；= 是赋值，== 是判断相等；/ 返回浮点数，// 向下取整。"
   }
 ];
 
