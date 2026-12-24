@@ -1501,7 +1501,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">125</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">130</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -1698,13 +1698,13 @@ h1, h2, h3, h4, p { margin-top: 0; }
               <p class="tiny muted">先别写代码：说出输入输出和关键步骤，再把打乱的步骤排成正确顺序。进度和笔记自动保存在本机。</p>
             </div>
             <div class="thought-progress">
-              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">70</b></span>
+              <span>已掌握 <b id="thoughtMasteredCount">0</b> / <b id="thoughtTotalCount">75</b></span>
               <button type="button" class="btn btn-ghost btn-sm" id="thoughtResetBtn">清空练习记录</button>
             </div>
           </div>
           <div class="thought-filters" id="thoughtFilters">
-            <button type="button" class="filter-btn" data-thought-filter="homework">课后作业 39 题</button>
-            <button type="button" class="filter-btn active" data-thought-filter="new">新增 44 题</button>
+            <button type="button" class="filter-btn" data-thought-filter="homework">课后作业 44 题</button>
+            <button type="button" class="filter-btn active" data-thought-filter="new">新增 49 题</button>
             <button type="button" class="filter-btn" data-thought-filter="all">全部编程题</button>
             <button type="button" class="filter-btn" data-thought-filter="func">函数与模块</button>
             <button type="button" class="filter-btn" data-thought-filter="data">组合数据类型</button>
@@ -1932,7 +1932,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 125 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 130 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -10313,6 +10313,211 @@ window.BANK_CODE = [
     ],
     "explain": "分数范围固定在 1～9，适合用长度为 10 的列表 counts 直接按下标计数：counts[score] += 1。最后按 level 从 1 到 9 遍历输出，没有出现的等级票数自然是 0。",
     "trap": "计数列表长度至少要为 10（下标 9 要用到）；循环要从 1 开始到 9 结束（range(1, 10)）；每个等级都要输出，包括票数为 0 的等级；等级和票数之间用空格分隔。"
+  },
+  {
+    "id": "p77",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 2,
+    "q": "最大公约数和最小公倍数（while 辗转相除）",
+    "requirement": "编写一个 Python 程序，读入两个正整数 m 和 n，计算并输出它们的最大公约数和最小公倍数。\n要求：\n1. 必须使用 while 循环实现辗转相除法求最大公约数（反复用除数去除余数，直到余数为 0）。\n2. 最小公倍数可用 m * n // 最大公约数 计算。\n3. 输出一行，包含最大公约数和最小公倍数，用单个空格分隔。\n数据范围：1 ≤ m, n ≤ 10^6。必须使用 while 循环实现辗转相除法，不得导入第三方库。\n输入示例：\n12 18\n输出示例：\n6 36\n提示：设 a、b 分别为 m 和 n 中的大数和小数，当 b 不为 0 时反复执行 a, b = b, a % b，循环结束时 a 就是最大公约数；计算最小公倍数前要先保存原始的 m、n，因为循环会改变 a、b 的值。",
+    "ref": "m, n = map(int, input().split())\na, b = m, n\nwhile b != 0:\n    a, b = b, a % b\ngcd = a\nlcm = m * n // gcd\nprint(gcd, lcm)",
+    "steps": [
+      "用 map(int, input().split()) 读入两个正整数 m、n。",
+      "保存原始值：令 a = m、b = n（后面循环会改变 a、b，所以 m、n 要保留用于求最小公倍数）。",
+      "用 while b != 0 实现辗转相除法：循环体执行 a, b = b, a % b，用除数替换被除数、用余数替换除数。",
+      "当 b == 0 时循环结束，此时的 a 就是最大公约数 gcd。",
+      "最小公倍数 lcm = m * n // gcd。",
+      "在同一行输出 gcd 和 lcm，用单个空格分隔。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入两个正整数 m、n",
+        "points": 1
+      },
+      {
+        "text": "保留原始 m、n 用于计算最小公倍数",
+        "points": 1
+      },
+      {
+        "text": "使用 while 循环实现辗转相除法求最大公约数",
+        "points": 4
+      },
+      {
+        "text": "正确计算最小公倍数 m*n//gcd",
+        "points": 3
+      },
+      {
+        "text": "一行输出最大公约数和最小公倍数，空格分隔",
+        "points": 1
+      }
+    ],
+    "explain": "辗转相除法：gcd(m,n) = gcd(n, m%n)，不断用 b 替换 a、a%b 替换 b，直到 b 为 0，此时 a 即为最大公约数。最小公倍数满足 gcd × lcm = m × n，所以 lcm = m*n//gcd。循环会修改 a、b，因此必须先把原始 m、n 保存下来。",
+    "trap": "循环条件写 while b 或 while b != 0 都行，但循环体必须是 a, b = b, a % b（顺序不能反）；求最小公倍数时不要用已经被改掉的 a、b；除法用 // 而不是 /，结果保持整数。"
+  },
+  {
+    "id": "p78",
+    "topic": "控制结构",
+    "group": "control",
+    "diff": 3,
+    "q": "查找区间内的相亲数对",
+    "requirement": "沿用“相亲数”的定义：两个不同的正整数 a 和 b，如果 a 的真因子之和等于 b，且 b 的真因子之和等于 a，则 (a, b) 是一对相亲数。\n请编写程序，输入区间 [L, R]，找出所有满足 L ≤ a < b ≤ R 的相亲数对 (a, b)，按 a 从小到大输出，每行输出“a b”，中间用一个空格分隔。若不存在，输出 None。\n数据范围：1 ≤ L ≤ R ≤ 20000。\n输入示例：\n1 300\n输出示例：\n220 284\n提示：可以编写函数 divisor_sum(n) 求真因子之和；从小到大枚举 a，令 b = s(a)，若 b > a 且 b ≤ R 且 s(b) == a，则 (a,b) 是一对相亲数。注意限制 b > a，可避免同一对相亲数被输出两次。若 R 较大，可先一次性计算区间内每个数的真因子之和并保存到列表中。",
+    "ref": "L, R = map(int, input().split())\n\ns = [0] * (R + 1)\nfor d in range(1, R // 2 + 1):\n    for multiple in range(d * 2, R + 1, d):\n        s[multiple] += d\n\nfound = False\nfor a in range(L, R + 1):\n    b = s[a]\n    if b > a and b <= R and s[b] == a:\n        print(a, b)\n        found = True\nif not found:\n    print(\"None\")",
+    "steps": [
+      "读入区间端点 L、R。",
+      "创建列表 s，长度为 R+1，用“筛法”一次性求真因子之和：枚举因子 d 从 1 到 R//2，把 d 加到它的所有倍数（2d、3d、…）的 s 值上。",
+      "初始化 found = False，记录是否找到相亲数对。",
+      "从小到大枚举 a（L 到 R）：令 b = s[a]，若 b > a、b ≤ R 且 s[b] == a，则 (a, b) 是一对相亲数，输出“a b”并令 found = True。",
+      "限制 b > a 可避免同一对相亲数被输出两次；同时要保证 b ≤ R，确保 b 也在区间内。",
+      "循环结束后如果 found 仍为 False，输出 None。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入 L、R 并建立真因子之和数组",
+        "points": 2
+      },
+      {
+        "text": "用筛法/函数正确计算每个数的真因子之和",
+        "points": 3
+      },
+      {
+        "text": "枚举 a 并正确判断 b=s[a]、b>a、b≤R、s[b]==a",
+        "points": 3
+      },
+      {
+        "text": "按 a 升序每行输出 a b",
+        "points": 1
+      },
+      {
+        "text": "没有结果时输出 None",
+        "points": 1
+      }
+    ],
+    "explain": "真因子不包括自身。如果对每个数单独试除到平方根，R=20000 时较慢；用筛法枚举因子 d，把 d 加到 2d、3d、… 上，可以一次性求出所有数的真因子之和。再对每个 a，令 b=s[a]，检查 b>a（只输出一次）、b≤R、s[b]==a 即可。",
+    "trap": "真因子不含自身，所以倍数从 2*d 开始加；必须限制 b > a，否则 (220,284) 和 (284,220) 会输出两次；还要检查 b ≤ R，否则 s[b] 会下标越界或把区间外的数配进来；没有结果输出 None。"
+  },
+  {
+    "id": "p79",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 1,
+    "q": "整数平方列表处理（推导式与切片）",
+    "requirement": "编写一个 Python 程序，读取一行由空格分隔的整数，完成以下操作：\n1. 生成每个整数的平方，存入列表 squares；\n2. 把 squares 中的数倒序输出（空格分隔）；\n3. 取出 squares 的前 3 个元素与后 3 个元素（不足 3 个时取全部），分别用空格连接，各输出一行；\n4. 输出 squares 中所有元素之和。\n数据范围：整数个数为 1 到 100 个，每个整数的绝对值不超过 1000。必须使用列表推导式生成平方列表，必须使用切片完成逆置与取前后元素。\n输入示例：\n1 2 3 4 5\n输出示例：\n25 16 9 4 1\n1 4 9\n9 16 25\n55",
+    "ref": "nums = list(map(int, input().split()))\nsquares = [x * x for x in nums]\nprint(\" \".join(map(str, squares[::-1])))\nprint(\" \".join(map(str, squares[:3])))\nprint(\" \".join(map(str, squares[-3:])))\nprint(sum(squares))",
+    "steps": [
+      "用 list(map(int, input().split())) 读入一行整数。",
+      "用列表推导式 squares = [x * x for x in nums] 生成平方列表。",
+      "用切片 squares[::-1] 逆置列表，用 map(str, ...) 转成字符串后 join 空格输出第一行。",
+      "用 squares[:3] 取前 3 个元素（不足 3 个时自动取全部），空格连接输出第二行。",
+      "用 squares[-3:] 取后 3 个元素（不足 3 个时自动取全部），空格连接输出第三行。",
+      "用 sum(squares) 求所有平方元素之和并输出第四行。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入一行整数",
+        "points": 1
+      },
+      {
+        "text": "使用列表推导式生成平方列表 squares",
+        "points": 2
+      },
+      {
+        "text": "使用切片逆置并正确输出第一行",
+        "points": 2
+      },
+      {
+        "text": "使用切片取前 3 个和后 3 个元素并各输出一行",
+        "points": 3
+      },
+      {
+        "text": "正确输出所有平方元素之和",
+        "points": 2
+      }
+    ],
+    "explain": "列表推导式 [x*x for x in nums] 简洁生成平方列表；切片 squares[::-1] 表示反向取整个列表（逆置），squares[:3] 取前 3 个，squares[-3:] 取最后 3 个；切片在元素不足 3 个时会自动返回全部，不会报错。",
+    "trap": "平方列表必须用列表推导式；逆置不要用 sort(reverse=True)（那会按大小排序而不是倒序）；squares[-3:] 和 squares[:3] 的切片边界不要写错；输出元素之间用单个空格分隔。"
+  },
+  {
+    "id": "p80",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "订单商品统计（客户与商品频次）",
+    "requirement": "输入 n 条订单记录，每条格式为“客户:商品1,商品2,...”。请完成以下统计：\n1. 统计每位客户购买的商品种类数。每条记录内重复出现的同一商品只计一次；同一位客户出现在多条记录中时，每条记录的种类数分别累计。按客户名升序输出“客户 种类数”。\n2. 统计每种商品的总购买次数。重复购买同一商品也计多次。按购买次数降序、商品名升序输出“商品 次数”。\n输入格式：\n第一行一个整数 n；接下来 n 行，每行格式为“客户:商品1,商品2,...”。\n输出格式：\n先输出每位客户的商品种类数，每行“客户 种类数”；再输出每种商品的购买次数，每行“商品 次数”。\n输入示例：\n3\n张三:A,A,B\n李四:C,C\n张三:B,C\n输出示例：\n张三 4\n李四 1\nC 3\nA 2\nB 2",
+    "ref": "n = int(input())\nclient_counts = {}\nproduct_counts = {}\n\nfor _ in range(n):\n    line = input().strip()\n    name, items = line.split(\":\", 1)\n    name = name.strip()\n    goods = []\n    for item in items.split(\",\"):\n        item = item.strip()\n        if item:\n            goods.append(item)\n    client_counts[name] = client_counts.get(name, 0) + len(set(goods))\n    for item in goods:\n        product_counts[item] = product_counts.get(item, 0) + 1\n\nfor name in sorted(client_counts):\n    print(name, client_counts[name])\n\nfor item, count in sorted(product_counts.items(), key=lambda kv: (-kv[1], kv[0])):\n    print(item, count)",
+    "steps": [
+      "读入订单记录数 n，创建 client_counts 和 product_counts 两个字典。",
+      "循环 n 次读入每行订单，用 split(\":\", 1) 拆出客户名 name 和商品字符串 items。",
+      "将 items 按逗号 split 成商品列表 goods，去除每项首尾空白并忽略空项。",
+      "每位客户的商品种类数：用 set(goods) 对本条记录去重，再取 len 累加到 client_counts[name]（不同记录分别累计）。",
+      "商品购买次数：遍历 goods 中每一项（重复也逐个遍历），执行 product_counts[item] += 1。",
+      "先按客户名 sorted(client_counts) 升序输出“客户 种类数”；再把 product_counts.items() 按 (-次数, 商品名) 排序，输出“商品 次数”。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入 n 并拆分客户名与商品列表",
+        "points": 2
+      },
+      {
+        "text": "每条记录内用 set 对商品去重并累加客户种类数",
+        "points": 2
+      },
+      {
+        "text": "按客户名升序输出客户及种类数",
+        "points": 1
+      },
+      {
+        "text": "正确统计每种商品的总购买次数（重复也计）",
+        "points": 3
+      },
+      {
+        "text": "按次数降序、商品名升序输出商品统计",
+        "points": 2
+      }
+    ],
+    "explain": "题目对两种统计的去重要求不同：客户种类数要在单条记录内用 set 去重，但同一客户的多条记录分别累计，所以不能把所有记录直接合并去重；商品购买次数则保留每一次出现，重复购买也累加。客户按名字字典序升序；商品先按次数降序，次数相同时按商品名升序。",
+    "trap": "客户种类数不要跨记录去重（同一位客户多条记录要分别累计）；同一条记录内重复商品只计一次，要用 set(goods)；商品次数不要用 set，要逐个统计；排序时元组 key 要写 (-次数, 商品名) 才能实现次数降序、名字升序。"
+  },
+  {
+    "id": "p81",
+    "topic": "组合数据类型",
+    "group": "data",
+    "diff": 2,
+    "q": "单词出现情况统计",
+    "requirement": "编写一个 Python 程序，统计一行英文文本中单词的出现情况。\n要求：\n1. 读入一行由空格分隔的小写英文单词。\n2. 统计每个单词出现的次数。\n3. 找到所有不重复的单词。\n4. 输出三行：\n- 第一行：不重复单词的个数；\n- 第二行：只出现过一次的单词，按字母升序排列，用单个空格分隔；若没有，输出 None；\n- 第三行：出现次数最多的单词及其次数，格式为“单词 次数”；若次数相同，取字母序较小的单词。\n数据范围：单词个数不超过 1000，每个单词长度不超过 20，仅含小写英文字母。只能使用 Python 内置数据结构和方法，不得导入第三方库。\n输入示例：\napple banana apple cherry banana date\n输出示例：\n4\ncherry date\napple 2",
+    "ref": "words = input().split()\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\n\nprint(len(counts))\n\nonce = []\nfor word in counts:\n    if counts[word] == 1:\n        once.append(word)\nonce.sort()\nif once:\n    print(\" \".join(once))\nelse:\n    print(\"None\")\n\nbest_word, best_count = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0]\nprint(best_word, best_count)",
+    "steps": [
+      "用 input().split() 读入一行单词列表 words。",
+      "创建字典 counts，遍历每个单词并用 counts[word] = counts.get(word, 0) + 1 统计出现次数。",
+      "不重复单词个数就是 len(counts)，输出第一行。",
+      "创建列表 once，把 counts 中次数等于 1 的单词加入，再 once.sort() 按字母升序排序；若 once 非空输出空格连接的字符串，否则输出 None。",
+      "用 sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])) 排序：次数降序、次数相同按单词升序，取第一个元素作为出现次数最多的单词及次数。",
+      "输出 best_word 和 best_count，中间用空格分隔。"
+    ],
+    "rubric": [
+      {
+        "text": "正确读入并拆分一行单词",
+        "points": 1
+      },
+      {
+        "text": "用字典正确统计每个单词出现次数",
+        "points": 3
+      },
+      {
+        "text": "输出不重复单词的个数",
+        "points": 1
+      },
+      {
+        "text": "找出只出现一次的单词并按字母升序输出（空则 None）",
+        "points": 3
+      },
+      {
+        "text": "正确找出最高频单词（并列取字母序较小）并按格式输出",
+        "points": 2
+      }
+    ],
+    "explain": "用字典统计频次后，len(counts) 即不重复单词个数；遍历字典过滤出次数为 1 的单词，排序后输出。找最高频时，用 key=lambda kv: (-kv[1], kv[0]) 排序，第一项按次数降序，第二项在次数相同时保证字母序小的在前。",
+    "trap": "第二行没有只出现一次的单词时要输出 None，不能输出空行；最高频并列时不能随便取第一个，要按字母序取较小；不要导入第三方库，使用内置字典和列表即可。"
   }
 ];
 
@@ -10685,9 +10890,9 @@ self.onmessage = function (event) {
   const PRACTICE_KEY = "py_mock_practice_v1";
   const QUIZ_KEY = "py_mock_mcq_quiz_v1";
   const QUIZ_ATTEMPTS_KEY = "py_mock_mcq_attempts_v1";
-  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75", "p76"];
+  const NEW_CODE_IDS = ["p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75", "p76", "p77", "p78", "p79", "p80", "p81"];
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
-  const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75", "p76"];
+  const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75", "p76", "p77", "p78", "p79", "p80", "p81"];
   const HOMEWORK_CODE_ID_SET = new Set(HOMEWORK_CODE_IDS);
   const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
 
@@ -10791,7 +10996,12 @@ self.onmessage = function (event) {
     p73: "[1,2,[3,4],5]",
     p74: "186-7123-4567",
     p75: "3",
-    p76: "1 2 3 3 3 2 2 7 8 9"
+    p76: "1 2 3 3 3 2 2 7 8 9",
+    p77: "12 18",
+    p78: "1 300",
+    p79: "1 2 3 4 5",
+    p80: ["3", "张三:A,A,B", "李四:C,C", "张三:B,C"].join(String.fromCharCode(10)),
+    p81: "apple banana apple cherry banana date"
   };
 
   const bankMap = {
