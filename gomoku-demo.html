@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五子棋危险判断 · 互动演示</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #14213d;
+    --muted: #5f6b7a;
+    --line: #dce4ef;
+    --blue: #2563eb;
+    --blue-soft: #eff5ff;
+    --green: #0f8a65;
+    --green-soft: #eaf9f3;
+    --amber: #c2670b;
+    --amber-soft: #fff5e5;
+    --red: #c2413a;
+    --red-soft: #fff0ee;
+    --cell: clamp(17px, 2.35vw, 29px);
+    --mono: Consolas, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 8% 0%, #e8f1ff 0, transparent 32%),
+      radial-gradient(circle at 95% 12%, #e9fbf4 0, transparent 28%),
+      var(--bg);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 18px 42px; }
+  header.hero {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 18px; flex-wrap: wrap; margin-bottom: 18px;
+  }
+  .eyebrow { color: var(--blue); font-weight: 800; font-size: 12px; letter-spacing: .12em; margin-bottom: 4px; }
+  h1 { margin: 0; font-size: clamp(24px, 3.2vw, 36px); line-height: 1.2; letter-spacing: -.02em; }
+  .sub { margin: 7px 0 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+  .hero-tag {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 13px; font-size: 12px; color: var(--muted); white-space: nowrap;
+  }
+
+  .rules {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;
+  }
+  .rule-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+    padding: 11px 13px; box-shadow: 0 6px 18px rgba(25, 45, 80, .04);
+  }
+  .rule-card b { display: block; font-size: 13px; margin-bottom: 3px; }
+  .rule-card span { color: var(--muted); font-size: 12px; }
+  .rule-card .big-num { font-family: var(--mono); color: var(--blue); font-weight: 800; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 14px; align-items: start; }
+  .layout > * { min-width: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(24, 44, 80, .06);
+  }
+  .board-card { padding: 14px; }
+  .board-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .board-head h2 { margin: 0; font-size: 16px; }
+  .tiny { font-size: 12px; color: var(--muted); }
+
+  .example-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+  .pill-btn {
+    border: 1px solid var(--line); background: #fff; color: #334155;
+    padding: 6px 10px; border-radius: 999px; font: inherit; font-size: 12px;
+    cursor: pointer; transition: .15s ease;
+  }
+  .pill-btn:hover { border-color: #a9bde6; background: #f8fbff; }
+  .pill-btn.active { border-color: var(--blue); background: var(--blue-soft); color: #1746c4; font-weight: 700; }
+
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; padding: 8px 10px; margin-bottom: 10px;
+    background: #f8fafd; border: 1px solid var(--line); border-radius: 11px;
+  }
+  .brush-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .brush-btn {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 9px;
+    padding: 5px 9px; font: inherit; font-size: 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; color: #334155;
+  }
+  .brush-btn.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,.12); font-weight: 700; }
+  .brush-dot { width: 15px; height: 15px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-family: var(--mono); }
+  .brush-dot.v0 { background: #f8fafc; border: 1px dashed #94a3b8; color: #64748b; }
+  .brush-dot.v1 { background: #fff; border: 1px solid #64748b; color: #334155; }
+  .brush-dot.v2 { background: #1e293b; border: 1px solid #0f172a; color: #fff; }
+
+  .board-scroll { overflow-x: auto; max-width: 100%; padding: 6px 2px 10px; }
+  .board {
+    display: grid; width: max-content; margin: 0 auto;
+    gap: 2px; background: #eef3fa; padding: 8px; border-radius: 13px;
+    border: 1px solid #d7e2f0;
+  }
+  .axis {
+    width: var(--cell); height: var(--cell); display: flex; align-items: center; justify-content: center;
+    color: #8090a5; font-size: clamp(8px, 1vw, 10px); font-family: var(--mono); user-select: none;
+  }
+  .axis.corner { background: transparent; }
+  .cell {
+    width: var(--cell); height: var(--cell); padding: 0; border: 0; background: transparent;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative;
+    border-radius: 6px; font: inherit;
+  }
+  .cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; z-index: 6; }
+  .token {
+    width: calc(var(--cell) - 4px); height: calc(var(--cell) - 4px); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font: 700 clamp(9px, 1.1vw, 12px) var(--mono);
+    transition: box-shadow .18s ease, transform .18s ease, background .18s ease;
+  }
+  .cell.val0 .token { background: #fbfdff; border: 1px dashed #d6e0ec; color: #b8c4d4; font-weight: 500; }
+  .cell.val1 .token { background: #ffffff; border: 1.5px solid #94a3b8; color: #475569; box-shadow: 0 2px 4px rgba(30,41,59,.12); }
+  .cell.val2 .token { background: #1e293b; border: 1.5px solid #0f172a; color: #ffffff; box-shadow: 0 2px 4px rgba(15,23,42,.22); }
+  .cell:hover .token { transform: scale(1.08); }
+  .cell.hl-line .token { box-shadow: 0 0 0 3px #60a5fa, 0 0 0 5px rgba(96,165,250,.22); }
+  .cell.hl-candidate .token { box-shadow: 0 0 0 3px #f59e0b, 0 0 0 6px rgba(245,158,11,.22); animation: pulse 1.1s infinite; }
+  .cell.hl-start .token { box-shadow: 0 0 0 4px #f97316, 0 0 0 7px rgba(249,115,22,.24); z-index: 4; }
+  .cell.hl-end .token { box-shadow: 0 0 0 3px #10b981, 0 0 0 6px rgba(16,185,129,.2); }
+  .cell.hl-end.val0 .token { background: #ecfdf5; border: 1px solid #34d399; color: #047857; font-weight: 800; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+  .board-note {
+    display: flex; gap: 8px; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; font-size: 12px; color: var(--muted); padding: 4px 2px 0;
+  }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .legend i.l1 { background: #fff; border: 1px solid #94a3b8; }
+  .legend i.l2 { background: #1e293b; }
+  .legend i.l3 { background: #ecfdf5; border: 2px solid #10b981; }
+  .legend i.l4 { background: #fff; border: 2px solid #f97316; }
+
+  .side { display: grid; gap: 12px; }
+  .step-card { padding: 14px 15px; }
+  .step-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+  .step-head h2 { margin: 0; font-size: 16px; }
+  .step-counter { font-family: var(--mono); font-size: 12px; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 3px 9px; }
+  .step-list { display: grid; gap: 6px; margin-bottom: 10px; }
+  .step-item {
+    display: flex; gap: 9px; align-items: flex-start; width: 100%; text-align: left;
+    border: 1px solid var(--line); background: #fbfdff; border-radius: 10px;
+    padding: 8px 10px; cursor: pointer; font: inherit; color: var(--muted);
+    transition: .15s ease;
+  }
+  .step-item:hover { border-color: #b8c9ed; }
+  .step-item.active { border-color: var(--blue); background: var(--blue-soft); color: var(--ink); box-shadow: 0 0 0 2px rgba(37,99,235,.07); }
+  .step-num {
+    flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%;
+    background: #edf2fa; color: #6b7c93; display: flex; align-items: center; justify-content: center;
+    font: 800 11px var(--mono);
+  }
+  .step-item.active .step-num { background: var(--blue); color: #fff; }
+  .step-item b { display: block; font-size: 12.5px; margin-bottom: 1px; }
+  .step-item span { display: block; font-size: 11.5px; line-height: 1.5; }
+
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .btn {
+    border: 1px solid var(--line); background: #fff; color: #24324a; border-radius: 9px;
+    padding: 7px 11px; font: inherit; font-size: 12.5px; font-weight: 650; cursor: pointer;
+    transition: .15s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: #9cb4e6; background: #f8fbff; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: #1d4ed8; }
+  .btn.green { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn.green:hover:not(:disabled) { background: #0c7254; }
+
+  .result-box {
+    margin-top: 10px; border-radius: 12px; padding: 11px 12px;
+    border: 1px dashed #cbd7e8; background: #f8fafd; min-height: 66px;
+  }
+  .result-box.done { border-style: solid; border-color: #a7d8c7; background: var(--green-soft); }
+  .result-box.none { border-style: solid; border-color: #f0c7c3; background: var(--red-soft); }
+  .result-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
+  .result-main { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--ink); }
+  .result-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .summary-card { padding: 13px 15px; }
+  .summary-card h3 { margin: 0 0 6px; font-size: 14px; }
+  .summary-card p { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); }
+  .summary-card p:last-child { margin-bottom: 0; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; padding: 4px 8px; border-radius: 999px; background: #f1f5fb; color: #41536b; }
+  .chip b { font-family: var(--mono); }
+
+  details.code-box { padding: 0; overflow: hidden; }
+  details.code-box summary { cursor: pointer; padding: 12px 15px; font-size: 13px; font-weight: 700; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  details.code-box summary::-webkit-details-marker { display: none; }
+  details.code-box summary::after { content: "展开"; font-size: 11px; color: var(--blue); font-weight: 600; }
+  details.code-box[open] summary::after { content: "收起"; }
+  details.code-box pre {
+    margin: 0; padding: 12px 15px 15px; border-top: 1px solid var(--line);
+    background: #f8fafd; overflow: auto; font: 12px/1.65 var(--mono); color: #24324a;
+    white-space: pre;
+  }
+
+  footer { margin-top: 16px; color: #788699; font-size: 12px; text-align: center; }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 16px 10px 30px; }
+    .rules { grid-template-columns: 1fr; }
+    .board-card { padding: 10px 7px; }
+    .board { --cell: 15px; padding: 5px; gap: 1px; }
+    .rule-card { padding: 9px 11px; }
+    .toolbar { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">互动演示 · p71</div>
+      <h1>五子棋危险判断，一步步看明白</h1>
+      <p class="sub">不要一上来就盯着 19×19 的大棋盘：其实程序只做一件事——找“连续 4 个同色棋子，并且两端至少有一端是空位”。</p>
+    </div>
+    <div class="hero-tag">点击棋盘可以自己改棋子</div>
+  </header>
+
+  <section class="rules" aria-label="规则摘要">
+    <div class="rule-card"><b>棋盘</b><span>19 行 × 19 列，<span class="big-num">0</span> 空位，<span class="big-num">1</span> 白棋，<span class="big-num">2</span> 黑棋。</span></div>
+    <div class="rule-card"><b>什么叫“即将获胜”</b><span>同一颜色连续 <span class="big-num">4</span> 个，并且前后两端至少一端是 <span class="big-num">0</span>。</span></div>
+    <div class="rule-card"><b>只查四个方向</b><span>横着往右 →、竖着往下 ↓、右下斜 ↘、左下斜 ↙。</span></div>
+    <div class="rule-card"><b>输出格式</b><span>颜色:行,列（英文冒号和逗号，行列从 1 开始）；找不到输出 No。</span></div>
+  </section>
+
+  <main class="layout">
+    <section class="card board-card" aria-label="棋盘演示">
+      <div class="board-head">
+        <div>
+          <h2>19×19 棋盘</h2>
+          <div class="tiny">格子里的数字就是题目输入；点击格子可以改成当前画笔的棋子。</div>
+        </div>
+        <div class="tiny" id="boardStatus">已载入：横向样例</div>
+      </div>
+
+      <div class="example-row" id="exampleRow"></div>
+
+      <div class="toolbar">
+        <div class="brush-group">
+          <span class="tiny">画笔：</span>
+          <button class="brush-btn active" data-brush="2" type="button"><span class="brush-dot v2">2</span>黑棋</button>
+          <button class="brush-btn" data-brush="1" type="button"><span class="brush-dot v1">1</span>白棋</button>
+          <button class="brush-btn" data-brush="0" type="button"><span class="brush-dot v0">0</span>空位</button>
+        </div>
+        <button class="btn" id="clearBtn" type="button">清空棋盘</button>
+      </div>
+
+      <div class="board-scroll">
+        <div class="board" id="board" role="grid" aria-label="19×19 棋盘"></div>
+      </div>
+
+      <div class="board-note">
+        <div class="legend">
+          <span><i class="l1"></i>白棋 1</span>
+          <span><i class="l2"></i>黑棋 2</span>
+          <span><i class="l3"></i>空位端点</span>
+          <span><i class="l4"></i>起始位置</span>
+        </div>
+        <span>行号从上往下、列号从左往右，都从 1 开始。</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card step-card" aria-label="步骤讲解">
+        <div class="step-head">
+          <h2>跟着电脑一步一步找</h2>
+          <span class="step-counter" id="stepCounter">准备中</span>
+        </div>
+        <div class="step-list" id="stepList"></div>
+        <div class="controls">
+          <button class="btn" id="prevBtn" type="button">← 上一步</button>
+          <button class="btn primary" id="nextBtn" type="button">下一步 →</button>
+          <button class="btn green" id="autoBtn" type="button">自动演示</button>
+          <button class="btn" id="checkBtn" type="button">直接看结果</button>
+        </div>
+        <div class="result-box" id="resultBox" aria-live="polite">
+          <div class="result-label">输出示例</div>
+          <div class="result-main" id="resultMain">？</div>
+          <div class="result-sub" id="resultSub">点击“下一步”开始，或者直接看结果。</div>
+        </div>
+      </section>
+
+      <section class="card summary-card">
+        <h3>背下这句话就够了</h3>
+        <p><b>颜色一样的 4 个棋子连成线，而且这 4 个棋子的前面或后面至少有一个 0。</b></p>
+        <div class="chips">
+          <span class="chip">起点 = 最上 / 最左的棋子</span>
+          <span class="chip">输出 = <b>颜色:行,列</b></span>
+          <span class="chip">没有 = <b>No</b></span>
+        </div>
+        <p>为什么只查 4 个方向？因为一条线从头到尾看一次就够了：横线从最左边往右看，竖线从最上面往下看，两条斜线都从最上面的棋子往下看。</p>
+      </section>
+
+      <details class="card code-box">
+        <summary>对照简化版代码（可选）</summary>
+        <pre>board = []
+for _ in range(19):
+    board.append(list(map(int, input().split())))
+
+directions = [(0, 1), (1, 0), (1, 1), (1, -1)]
+# 右、下、右下、左下
+
+for r in range(19):
+    for c in range(19):
+        color = board[r][c]
+        if color == 0:
+            continue
+
+        for dr, dc in directions:
+            # 1. 看连续 4 个是否同色
+            ok = True
+            for k in range(4):
+                nr, nc = r + k * dr, c + k * dc
+                if not (0 <= nr < 19 and 0 <= nc < 19):
+                    ok = False
+                    break
+                if board[nr][nc] != color:
+                    ok = False
+                    break
+            if not ok:
+                continue
+
+            # 2. 看两端是否至少有一端为空
+            br, bc = r - dr, c - dc
+            ar, ac = r + 4 * dr, c + 4 * dc
+            before = 0 <= br < 19 and 0 <= bc < 19 and board[br][bc] == 0
+            after = 0 <= ar < 19 and 0 <= ac < 19 and board[ar][ac] == 0
+
+            if before or after:
+                print(str(color) + ":" + str(r + 1) + "," + str(c + 1))
+                exit()
+
+print("No")</pre>
+      </details>
+    </aside>
+  </main>
+
+  <footer>先把右侧 5 步看一遍，再点上面的“竖向样例 / 斜线样例 / 两端被堵”，自己比划一下就会了。</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const N = 19;
+  const DIRS = [
+    { dr: 0, dc: 1, key: "0,1" },
+    { dr: 1, dc: 0, key: "1,0" },
+    { dr: 1, dc: 1, key: "1,1" },
+    { dr: 1, dc: -1, key: "1,-1" }
+  ];
+  const DIR_NAMES = {
+    "0,1": "向右（横线）",
+    "1,0": "向下（竖线）",
+    "1,1": "向右下（斜线 ↘）",
+    "1,-1": "向左下（斜线 ↙）"
+  };
+  const END_LABELS = {
+    "0,1": ["左边", "右边"],
+    "1,0": ["上边", "下边"],
+    "1,1": ["左上", "右下"],
+    "1,-1": ["右上", "左下"]
+  };
+
+  const examples = [
+    { id: "horizontal", name: "横向样例", note: "第5行第3~6列是4个黑棋，两端为空", stones: [[4,2,2],[4,3,2],[4,4,2],[4,5,2]] },
+    { id: "vertical", name: "竖向样例", note: "第4~7行第9列是4个白棋，两端为空", stones: [[3,8,1],[4,8,1],[5,8,1],[6,8,1]] },
+    { id: "diag1", name: "右下斜样例", note: "从(3,4)到(6,7)是4个黑棋，两端为空", stones: [[2,3,2],[3,4,2],[4,5,2],[5,6,2]] },
+    { id: "diag2", name: "左下斜样例", note: "从(3,10)向左下到(6,7)是4个白棋，两端为空", stones: [[2,9,1],[3,8,1],[4,7,1],[5,6,1]] },
+    { id: "blocked", name: "两端被堵（No）", note: "虽然连续4个同色，但两端都不是空位，所以不算", stones: [[4,2,2],[4,3,2],[4,4,2],[4,5,2],[4,1,1],[4,6,1]] }
+  ];
+
+  const state = {
+    board: emptyBoard(),
+    exampleId: "horizontal",
+    brush: 2,
+    result: null,
+    steps: [],
+    step: -1,
+    autoTimer: null
+  };
+
+  const $ = sel => document.querySelector(sel);
+  const boardEl = $("#board");
+  const cellEls = Array.from({ length: N }, () => Array(N).fill(null));
+  const exampleRow = $("#exampleRow");
+
+  function emptyBoard() {
+    return Array.from({ length: N }, () => Array(N).fill(0));
+  }
+
+  function boardFromStones(stones) {
+    const b = emptyBoard();
+    stones.forEach(([r, c, v]) => { b[r][c] = v; });
+    return b;
+  }
+
+  function inside(r, c) {
+    return r >= 0 && r < N && c >= 0 && c < N;
+  }
+
+  function findDanger(board) {
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const color = board[r][c];
+        if (color === 0) continue;
+        for (const dir of DIRS) {
+          const { dr, dc } = dir;
+          const line = [];
+          let ok = true;
+          for (let k = 0; k < 4; k++) {
+            const nr = r + k * dr;
+            const nc = c + k * dc;
+            if (!inside(nr, nc) || board[nr][nc] !== color) {
+              ok = false;
+              break;
+            }
+            line.push([nr, nc]);
+          }
+          if (!ok) continue;
+
+          const br = r - dr, bc = c - dc;
+          const ar = r + 4 * dr, ac = c + 4 * dc;
+          const before = inside(br, bc) ? board[br][bc] : null;
+          const after = inside(ar, ac) ? board[ar][ac] : null;
+          const beforeEmpty = before === 0;
+          const afterEmpty = after === 0;
+          if (beforeEmpty || afterEmpty) {
+            return {
+              color, r, c, dr, dc, line,
+              dirKey: dir.key,
+              before: inside(br, bc) ? { r: br, c: bc, val: before } : null,
+              after: inside(ar, ac) ? { r: ar, c: ac, val: after } : null,
+              beforeEmpty, afterEmpty
+            };
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function buildSteps(result) {
+    if (!result) {
+      return [
+        {
+          title: "从每个棋子出发",
+          text: "按行从上到下、列从左到右扫描每个非空棋子，沿 →、↓、↘、↙ 四个方向检查连续 4 格。"
+        },
+        {
+          title: "没有找到符合条件的线",
+          text: "没有“连续 4 个同色 + 至少一端为 0”的情况（或者连续 4 个的两端都被堵住了）。"
+        },
+        {
+          title: "所以输出 No",
+          text: "没有人即将获胜，直接输出英文字符串 No。"
+        }
+      ];
+    }
+
+    const colorName = result.color === 1 ? "白棋（1）" : "黑棋（2）";
+    const r1 = result.r + 1, c1 = result.c + 1;
+    const lineText = result.line.map(([r, c]) => `(${r + 1},${c + 1})`).join("、");
+    const [beforeName, afterName] = END_LABELS[result.dirKey];
+    const beforeDesc = result.before
+      ? `${beforeName} (${result.before.r + 1},${result.before.c + 1}) = ${result.before.val}`
+      : `${beforeName}在棋盘外（不算空位）`;
+    const afterDesc = result.after
+      ? `${afterName} (${result.after.r + 1},${result.after.c + 1}) = ${result.after.val}`
+      : `${afterName}在棋盘外（不算空位）`;
+    const emptyText = result.beforeEmpty && result.afterEmpty
+      ? "两端都是空位 0，满足“至少一端为空”"
+      : result.beforeEmpty
+        ? "有一端是空位 0，满足“至少一端为空”"
+        : "有一端是空位 0，满足“至少一端为空”";
+    const startRule = result.dr === 0
+      ? "同一行里取最左边的棋子作为起点"
+      : "取行号最小（最上面）的棋子作为起点";
+
+    return [
+      {
+        title: "先找到一颗非空棋子",
+        text: `扫描到第 ${r1} 行第 ${c1} 列是 ${colorName}，先把它当作起点试一试。`
+      },
+      {
+        title: "沿一个方向看连续 4 格",
+        text: `从 (${r1},${c1}) ${DIR_NAMES[result.dirKey]}看 4 格：${lineText}，颜色全是 ${result.color}，连续 4 个同色 ✓`
+      },
+      {
+        title: "再看这 4 格的两端",
+        text: `${beforeDesc}；${afterDesc}。${emptyText} ✓`
+      },
+      {
+        title: "确定起始位置",
+        text: `${startRule}：4 颗棋子里最上/最左的是第 ${r1} 行第 ${c1} 列。`
+      },
+      {
+        title: "按格式写出答案",
+        text: `颜色是 ${result.color}，行是 ${r1}，列是 ${c1}，所以输出：${result.color}:${r1},${c1}`
+      }
+    ];
+  }
+
+  function buildBoard() {
+    boardEl.innerHTML = "";
+    boardEl.style.gridTemplateColumns = `var(--cell) repeat(${N}, var(--cell))`;
+
+    const corner = document.createElement("div");
+    corner.className = "axis corner";
+    boardEl.appendChild(corner);
+
+    for (let c = 0; c < N; c++) {
+      const label = document.createElement("div");
+      label.className = "axis";
+      label.textContent = String(c + 1);
+      boardEl.appendChild(label);
+    }
+
+    for (let r = 0; r < N; r++) {
+      const rowLabel = document.createElement("div");
+      rowLabel.className = "axis";
+      rowLabel.textContent = String(r + 1);
+      boardEl.appendChild(rowLabel);
+
+      for (let c = 0; c < N; c++) {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "cell val0";
+        cell.dataset.r = String(r);
+        cell.dataset.c = String(c);
+        cell.setAttribute("role", "gridcell");
+        cell.setAttribute("aria-label", `第${r + 1}行第${c + 1}列`);
+        const token = document.createElement("span");
+        token.className = "token";
+        token.textContent = "0";
+        cell.appendChild(token);
+        boardEl.appendChild(cell);
+        cellEls[r][c] = cell;
+      }
+    }
+  }
+
+  function renderBoard() {
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const cell = cellEls[r][c];
+        const val = state.board[r][c];
+        cell.classList.remove("val0", "val1", "val2");
+        cell.classList.add("val" + val);
+        cell.querySelector(".token").textContent = String(val);
+      }
+    }
+  }
+
+  function clearHighlights() {
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        cellEls[r][c].classList.remove("hl-line", "hl-candidate", "hl-start", "hl-end");
+      }
+    }
+  }
+
+  function applyHighlights() {
+    clearHighlights();
+    const step = state.step;
+    const result = state.result;
+    if (!result || step < 0) return;
+
+    if (step === 0) {
+      cellEls[result.r][result.c].classList.add("hl-candidate");
+    } else if (step === 1) {
+      result.line.forEach(([r, c]) => cellEls[r][c].classList.add("hl-line"));
+      cellEls[result.r][result.c].classList.add("hl-start");
+    } else if (step === 2) {
+      result.line.forEach(([r, c]) => cellEls[r][c].classList.add("hl-line"));
+      if (result.before) cellEls[result.before.r][result.before.c].classList.add("hl-end");
+      if (result.after) cellEls[result.after.r][result.after.c].classList.add("hl-end");
+    } else if (step >= 3) {
+      result.line.forEach(([r, c]) => cellEls[r][c].classList.add("hl-line"));
+      cellEls[result.r][result.c].classList.add("hl-start");
+      if (result.before && result.beforeEmpty) cellEls[result.before.r][result.before.c].classList.add("hl-end");
+      if (result.after && result.afterEmpty) cellEls[result.after.r][result.after.c].classList.add("hl-end");
+    }
+  }
+
+  function renderExamples() {
+    exampleRow.innerHTML = "";
+    examples.forEach(example => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pill-btn" + (example.id === state.exampleId ? " active" : "");
+      btn.textContent = example.name;
+      btn.dataset.example = example.id;
+      exampleRow.appendChild(btn);
+    });
+  }
+
+  function renderStepList() {
+    const list = $("#stepList");
+    list.innerHTML = "";
+    state.steps.forEach((step, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "step-item" + (index === state.step ? " active" : "");
+      btn.innerHTML =
+        `<span class="step-num">${index + 1}</span>` +
+        `<span><b>${escapeHtml(step.title)}</b><span>${escapeHtml(step.text)}</span></span>`;
+      btn.addEventListener("click", () => {
+        stopAuto();
+        state.step = index;
+        renderAll();
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  function renderResult() {
+    const box = $("#resultBox");
+    const main = $("#resultMain");
+    const sub = $("#resultSub");
+    const finished = state.step >= state.steps.length - 1;
+    box.classList.remove("done", "none");
+
+    if (!finished) {
+      main.textContent = "？";
+      sub.textContent = state.step < 0
+        ? "点击“下一步”开始，或者直接看结果。"
+        : "继续点“下一步”，看看这 4 个棋子为什么能 / 不能获胜。";
+      return;
+    }
+
+    if (state.result) {
+      const { color, r, c } = state.result;
+      main.textContent = `${color}:${r + 1},${c + 1}`;
+      sub.textContent = `颜色 ${color}，起始位置第 ${r + 1} 行第 ${c + 1} 列；这就是最终要输出的那一行。`;
+      box.classList.add("done");
+    } else {
+      main.textContent = "No";
+      sub.textContent = "没有找到“连续 4 个同色且至少一端为空”的棋子，输出 No。";
+      box.classList.add("none");
+    }
+  }
+
+  function renderStepCounter() {
+    const counter = $("#stepCounter");
+    if (state.step < 0) {
+      counter.textContent = `准备中 · 共 ${state.steps.length} 步`;
+    } else {
+      counter.textContent = `第 ${state.step + 1} / ${state.steps.length} 步`;
+    }
+    $("#prevBtn").disabled = state.step < 0;
+    $("#nextBtn").disabled = state.step >= state.steps.length - 1;
+  }
+
+  function renderAll() {
+    renderExamples();
+    renderBoard();
+    applyHighlights();
+    renderStepList();
+    renderStepCounter();
+    renderResult();
+  }
+
+  function loadExample(id, silent) {
+    stopAuto();
+    const example = examples.find(item => item.id === id);
+    if (!example) return;
+    state.exampleId = id;
+    state.board = boardFromStones(example.stones);
+    state.result = findDanger(state.board);
+    state.steps = buildSteps(state.result);
+    state.step = -1;
+    renderAll();
+    $("#boardStatus").textContent = `已载入：${example.name}`;
+    if (!silent) {
+      const box = $("#resultBox");
+      box.classList.remove("done", "none");
+      $("#resultMain").textContent = "？";
+      $("#resultSub").textContent = example.note + "。点击“下一步”开始。";
+    }
+  }
+
+  function setBoardCell(r, c) {
+    stopAuto();
+    state.board[r][c] = state.brush;
+    state.result = findDanger(state.board);
+    state.steps = buildSteps(state.result);
+    state.step = -1;
+    state.exampleId = "";
+    renderAll();
+    $("#boardStatus").textContent = "自定义棋盘（可以用上面的样例重新载入）";
+    const box = $("#resultBox");
+    box.classList.remove("done", "none");
+    $("#resultMain").textContent = "？";
+    $("#resultSub").textContent = `已把第 ${r + 1} 行第 ${c + 1} 列改成 ${state.brush}，点击“下一步”或“直接看结果”。`;
+  }
+
+  function stopAuto() {
+    if (state.autoTimer) {
+      clearInterval(state.autoTimer);
+      state.autoTimer = null;
+      $("#autoBtn").textContent = "自动演示";
+    }
+  }
+
+  function toggleAuto() {
+    if (state.autoTimer) {
+      stopAuto();
+      return;
+    }
+    if (state.step >= state.steps.length - 1) {
+      state.step = -1;
+      renderAll();
+    }
+    $("#autoBtn").textContent = "暂停演示";
+    state.autoTimer = setInterval(() => {
+      if (state.step >= state.steps.length - 1) {
+        stopAuto();
+        return;
+      }
+      state.step += 1;
+      renderAll();
+    }, 1400);
+  }
+
+  function nextStep() {
+    stopAuto();
+    if (state.step < state.steps.length - 1) {
+      state.step += 1;
+      renderAll();
+    }
+  }
+
+  function prevStep() {
+    stopAuto();
+    if (state.step > 0) {
+      state.step -= 1;
+      renderAll();
+    }
+  }
+
+  function jumpToResult() {
+    stopAuto();
+    state.step = state.steps.length - 1;
+    renderAll();
+  }
+
+  boardEl.addEventListener("click", event => {
+    const cell = event.target.closest(".cell");
+    if (!cell) return;
+    const r = Number(cell.dataset.r);
+    const c = Number(cell.dataset.c);
+    setBoardCell(r, c);
+  });
+
+  exampleRow.addEventListener("click", event => {
+    const btn = event.target.closest("[data-example]");
+    if (!btn) return;
+    loadExample(btn.dataset.example);
+  });
+
+  document.querySelectorAll(".brush-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.brush = Number(btn.dataset.brush);
+      document.querySelectorAll(".brush-btn").forEach(item => {
+        item.classList.toggle("active", item === btn);
+      });
+    });
+  });
+
+  $("#clearBtn").addEventListener("click", () => {
+    stopAuto();
+    state.board = emptyBoard();
+    state.exampleId = "";
+    state.result = null;
+    state.steps = buildSteps(null);
+    state.step = -1;
+    renderAll();
+    $("#boardStatus").textContent = "空白棋盘";
+    $("#resultSub").textContent = "棋盘已清空；可以选画笔点击格子，画出你自己的图案。";
+  });
+
+  $("#prevBtn").addEventListener("click", prevStep);
+  $("#nextBtn").addEventListener("click", nextStep);
+  $("#autoBtn").addEventListener("click", toggleAuto);
+  $("#checkBtn").addEventListener("click", jumpToResult);
+
+  buildBoard();
+  loadExample("horizontal", true);
+})();
+</script>
+</body>
+</html>
