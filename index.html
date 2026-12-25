@@ -1506,9 +1506,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
         <div class="quiz-entry-copy">
           <div class="eyebrow">MCQ DRILL · INSTANT EXPLANATION</div>
           <h2>选择题专练 · 按板块刷题</h2>
-          <p>从 <b id="quizEntryCount">260</b> 道单选题中按<b>知识板块</b>、<b>难度</b>和<b>题量</b>抽题；每选一题立即判断对错并显示解析、考点与易错提醒，进度自动保存，做错自动归集到错题本。</p>
+          <p>从 <b id="quizEntryCount">272</b> 道单选题中按<b>知识板块</b>、<b>难度</b>和<b>题量</b>抽题；每选一题立即判断对错并显示解析、考点与易错提醒，进度自动保存，做错自动归集到错题本。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="quizEntryChipCount">260</b> 道单选</span>
+            <span class="chip blue"><b id="quizEntryChipCount">272</b> 道单选</span>
             <span class="chip green">即时解析</span>
             <span class="chip amber">错题自动收藏</span>
             <span class="chip">进度自动保存</span>
@@ -1550,7 +1550,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">130</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">133</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -2019,7 +2019,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 130 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 133 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -6276,6 +6276,198 @@ window.BANK_MCQ = [
     "explain": "SymPy 是 Python 的符号计算库，可以进行代数式化简、因式分解、求导、积分、解方程等符号运算。",
     "point": "SymPy 应用场景",
     "trap": "SymPy 是符号计算；数值计算常用 NumPy/SciPy，不要混淆。"
+  },
+  {
+    "id": "m295",
+    "topic": "内置函数",
+    "diff": 1,
+    "q": "执行 print(list(enumerate(['a', 'b']))) 的输出是？",
+    "options": [
+      "[(0, 'a'), (1, 'b')]",
+      "[('a', 0), ('b', 1)]",
+      "[(1, 'a'), (2, 'b')]",
+      "['a', 'b']"
+    ],
+    "answer": 0,
+    "explain": "enumerate 默认从 0 开始编号，每次产生 (下标, 元素) 元组；list() 把迭代器转成列表，得到 [(0, 'a'), (1, 'b')]。",
+    "point": "enumerate 默认起始下标",
+    "trap": "下标在前、元素在后；默认从 0 开始，不是从 1 开始。"
+  },
+  {
+    "id": "m296",
+    "topic": "内置函数",
+    "diff": 1,
+    "q": "执行 print(list(enumerate(['x', 'y'], start=1))) 的输出是？",
+    "options": [
+      "[(0, 'x'), (1, 'y')]",
+      "[(1, 'x'), (2, 'y')]",
+      "[(1, 'x'), (1, 'y')]",
+      "[('x', 1), ('y', 2)]"
+    ],
+    "answer": 1,
+    "explain": "start=1 表示下标从 1 开始递增，依次产生 (1, 'x')、(2, 'y')，用 list() 转成列表后输出。",
+    "point": "enumerate 的 start 参数",
+    "trap": "start 只改变起始编号，不会自动让第二个下标也等于 1；元组顺序仍是 (下标, 元素)。"
+  },
+  {
+    "id": "m297",
+    "topic": "内置函数",
+    "diff": 1,
+    "q": "执行下列程序，输出是？\nfor i, ch in enumerate('hi'):\n    print(i, ch)",
+    "options": [
+      "h 0\ni 1",
+      "0 h 1 i",
+      "0 h\n1 i",
+      "1 h\n2 i"
+    ],
+    "answer": 2,
+    "explain": "enumerate('hi') 依次产生 (0, 'h')、(1, 'i')；每次循环用 i、ch 接收这两个值，print(i, ch) 分两行输出 0 h 和 1 i。",
+    "point": "enumerate 遍历字符串",
+    "trap": "enumerate 可以遍历字符串、列表、元组等任意可迭代对象，不限于列表。"
+  },
+  {
+    "id": "m298",
+    "topic": "内置函数",
+    "diff": 2,
+    "q": "执行 print(list(enumerate('ab', -1))) 的输出是？",
+    "options": [
+      "[(0, 'a'), (1, 'b')]",
+      "[(-1, 'a'), (-2, 'b')]",
+      "[(1, 'a'), (0, 'b')]",
+      "[(-1, 'a'), (0, 'b')]"
+    ],
+    "answer": 3,
+    "explain": "start=-1 表示第一个元素编号为 -1，之后每次加 1，所以依次是 (-1, 'a')、(0, 'b')。",
+    "point": "enumerate 的 start 可为负数",
+    "trap": "start 只设初始值，后续仍按 +1 递增，不是继续减 1。"
+  },
+  {
+    "id": "m299",
+    "topic": "内置函数",
+    "diff": 1,
+    "q": "关于 enumerate(['a', 'b']) 的返回值，下列说法正确的是？",
+    "options": [
+      "返回 enumerate 迭代器，每次产生 (下标, 元素) 元组，可用 list() 转成列表",
+      "直接返回列表 [(0, 'a'), (1, 'b')]",
+      "返回字典 {0: 'a', 1: 'b'}",
+      "只能用于列表，不能用于字符串或元组"
+    ],
+    "answer": 0,
+    "explain": "enumerate 返回的是 enumerate 迭代器（惰性产生结果），要查看全部内容通常写 list(enumerate(...))；它适用于所有可迭代对象，包括字符串、列表、元组。",
+    "point": "enumerate 返回值类型",
+    "trap": "不写 list() 时 print(enumerate(...)) 看到的是迭代器对象地址，不是列表。"
+  },
+  {
+    "id": "m300",
+    "topic": "内置函数",
+    "diff": 2,
+    "q": "执行下列程序，输出是？\ntotal = 0\nfor i, x in enumerate([5, 6, 7]):\n    total += i * x\nprint(total)",
+    "options": [
+      "0",
+      "20",
+      "18",
+      "30"
+    ],
+    "answer": 1,
+    "explain": "enumerate 产生 (0,5)、(1,6)、(2,7)，贡献分别为 0*5=0、1*6=6、2*7=14，总和 0+6+14=20。",
+    "point": "enumerate 在累加中的应用",
+    "trap": "i 是下标先从 0 开始；x 是元素值，不要把两个顺序写反。"
+  },
+  {
+    "id": "m301",
+    "topic": "内置函数",
+    "diff": 1,
+    "q": "执行 print(list(zip([1, 2], [3, 4]))) 的输出是？",
+    "options": [
+      "[(1, 2), (3, 4)]",
+      "[1, 2, 3, 4]",
+      "[(1, 3), (2, 4)]",
+      "[(3, 1), (4, 2)]"
+    ],
+    "answer": 2,
+    "explain": "zip 按位置把多个可迭代对象的元素配对：第 1 个元素 1 与 3 配成 (1, 3)，第 2 个元素 2 与 4 配成 (2, 4)。",
+    "point": "zip 基本配对",
+    "trap": "zip 不是把两个列表拼成一个；每个结果元组依次取各列表同位置的元素。"
+  },
+  {
+    "id": "m302",
+    "topic": "内置函数",
+    "diff": 1,
+    "q": "执行 print(list(zip([1, 2, 3], ['a', 'b']))) 的输出是？",
+    "options": [
+      "[(1, 'a'), (2, 'b'), (3, 'b')]",
+      "[1, 'a', 2, 'b']",
+      "报错 ValueError",
+      "[(1, 'a'), (2, 'b')]"
+    ],
+    "answer": 3,
+    "explain": "zip 以最短的可迭代对象为准，第二个列表只有 2 个元素，因此只产生两对：(1, 'a') 和 (2, 'b')，多余的 3 被忽略。",
+    "point": "zip 长度取最短",
+    "trap": "zip 不会补 None 或报错；长度不一致时以最短为准。"
+  },
+  {
+    "id": "m303",
+    "topic": "内置函数",
+    "diff": 2,
+    "q": "执行 print(list(zip('ab'))) 的输出是？",
+    "options": [
+      "[('a',), ('b',)]",
+      "['a', 'b']",
+      "[('a', 'b')]",
+      "[('b',), ('a',)]"
+    ],
+    "answer": 0,
+    "explain": "zip 只传一个可迭代对象时，每个结果仍是元组，只含该对象的一个元素，所以是 [('a',), ('b',)]。",
+    "point": "zip 单个参数",
+    "trap": "结果不是字符串列表，而是单元素元组列表，注意逗号（('a',)）。"
+  },
+  {
+    "id": "m304",
+    "topic": "内置函数",
+    "diff": 1,
+    "q": "执行 keys = ['name', 'age']; values = ['Tom', 18]; print(dict(zip(keys, values))) 的输出是？",
+    "options": [
+      "{'Tom': 'name', 18: 'age'}",
+      "{'name': 'Tom', 'age': 18}",
+      "[('name', 'Tom'), ('age', 18)]",
+      "报错 TypeError"
+    ],
+    "answer": 1,
+    "explain": "zip(keys, values) 产生 ('name','Tom')、('age',18) 两对，dict() 把它们转成字典，第一个元素作键、第二个作值。",
+    "point": "zip 构造字典",
+    "trap": "dict(zip(keys, values)) 中 keys 在前作键，values 在后作值，不要颠倒。"
+  },
+  {
+    "id": "m305",
+    "topic": "内置函数",
+    "diff": 2,
+    "q": "执行下列程序，输出是？\npairs = [(1, 'a'), (2, 'b')]\nnums, chars = zip(*pairs)\nprint(nums, chars)",
+    "options": [
+      "[1, 2] ['a', 'b']",
+      "(1, 'a') (2, 'b')",
+      "(1, 2) ('a', 'b')",
+      "1 2 a b"
+    ],
+    "answer": 2,
+    "explain": "zip(*pairs) 相当于 zip((1,'a'), (2,'b'))，按位置配对得到第一组 (1,2)、第二组 ('a','b')；zip 返回的每组是元组，所以解包后 nums、chars 都是元组。",
+    "point": "zip(*pairs) 解压",
+    "trap": "zip(*pairs) 得到的是两个元组，不是列表；解包时 nums 是第 1 列，chars 是第 2 列。"
+  },
+  {
+    "id": "m306",
+    "topic": "内置函数",
+    "diff": 2,
+    "q": "执行下列程序，输出是？\nz = zip([1, 2], ['a', 'b'])\nprint(list(z))\nprint(list(z))",
+    "options": [
+      "[(1, 'a'), (2, 'b')]\n[(1, 'a'), (2, 'b')]",
+      "[]\n[]",
+      "[(1, 'a')]\n[(2, 'b')]",
+      "[(1, 'a'), (2, 'b')]\n[]"
+    ],
+    "answer": 3,
+    "explain": "zip 返回迭代器，只能从头遍历一次；第一次 list(z) 消耗完所有配对并得到两对，第二次已经没有元素可读，得到空列表 []。",
+    "point": "zip 迭代器只能消费一次",
+    "trap": "迭代器不是列表，不能重复遍历；需要多次使用时要先 list(zip(...)) 保存。"
   }
 ];
 
@@ -7157,6 +7349,80 @@ window.BANK_SHORT = [
       }
     ],
     "explain": "== 比较值，is 比较对象身份；= 是赋值，== 是判断相等；/ 返回浮点数，// 向下取整。"
+  },
+  {
+    "id": "s44",
+    "topic": "内置函数",
+    "diff": 1,
+    "q": "说明 enumerate() 的作用、基本语法及 start 参数的含义，并写出用 enumerate 遍历列表同时输出下标和元素的小例子。",
+    "ref": "enumerate(iterable, start=0) 用于在遍历可迭代对象时同时得到“下标（编号）”和“元素”。它返回 enumerate 迭代器，每次产生一个 (下标, 元素) 元组；start 指定第一个编号，默认是 0，例如 start=1 则编号从 1 开始。需要列表形式时可用 list(enumerate(...))。\n例子：\nfruits = ['apple', 'banana']\nfor i, fruit in enumerate(fruits, start=1):\n    print(i, fruit)\n输出：\n1 apple\n2 banana",
+    "rubric": [
+      {
+        "text": "说明 enumerate 同时返回下标和元素（产生 (下标, 元素) 元组）",
+        "points": 2
+      },
+      {
+        "text": "写出基本语法 enumerate(iterable, start=0)",
+        "points": 1
+      },
+      {
+        "text": "正确说明 start 参数（默认 0、可指定起始编号）",
+        "points": 1
+      },
+      {
+        "text": "给出正确的小例子及输出",
+        "points": 1
+      }
+    ],
+    "explain": "enumerate 的重点是遍历时不用自己维护计数器；它返回的是迭代器，不是列表，需要列表时用 list() 转换。"
+  },
+  {
+    "id": "s45",
+    "topic": "内置函数",
+    "diff": 1,
+    "q": "说明 zip() 的作用、返回值和长度规则，并写出用 zip 同时遍历两个列表以及用 zip 构造字典的例子。",
+    "ref": "zip(*iterables) 把多个可迭代对象按位置配对，返回 zip 迭代器；每次产生一个元组，元组第 i 个元素来自第 i 个可迭代对象的当前位置。zip 产生的元素个数以最短的可迭代对象为准，长度不一致时多余部分被忽略；不传参数时得到空迭代器，只传一个参数时产生单元素元组。可用 list(zip(...)) 转成列表。\n同时遍历：\nnames = ['A', 'B']\nscores = [90, 85]\nfor name, score in zip(names, scores):\n    print(name, score)\n构造字典：\nkeys = ['name', 'age']\nvalues = ['Tom', 18]\nprint(dict(zip(keys, values)))  # {'name': 'Tom', 'age': 18}",
+    "rubric": [
+      {
+        "text": "说明 zip 按位置配对并返回迭代器（产生元组）",
+        "points": 2
+      },
+      {
+        "text": "说明长度以最短对象为准",
+        "points": 1
+      },
+      {
+        "text": "给出同时遍历两个列表的正确例子",
+        "points": 1
+      },
+      {
+        "text": "给出 dict(zip(keys, values)) 构造字典的正确例子",
+        "points": 1
+      }
+    ],
+    "explain": "zip 常用于把并列的多个列表绑在一起遍历；与 dict() 结合可快速由键列表和值列表构造字典。迭代器只能消费一次，需要重复使用时先 list() 保存。"
+  },
+  {
+    "id": "s46",
+    "topic": "内置函数",
+    "diff": 2,
+    "q": "阅读下列程序，写出输出结果，并说明 zip 和 enumerate 各自起什么作用：\nnames = ['A', 'B', 'C']\nscores = [90, 85]\nfor i, (name, score) in enumerate(zip(names, scores), start=1):\n    print(i, name, score)",
+    "ref": "输出：\n1 A 90\n2 B 85\n\n说明：zip(names, scores) 把两个列表按位置配对，长度以较短的 scores 为准，得到 ('A', 90)、('B', 85) 两个元组，names 中多出的 'C' 被忽略；enumerate(..., start=1) 再给每个配对编号，从 1 开始得到 (1, ('A', 90))、(2, ('B', 85))；for 解包为 i 和 (name, score)，所以输出两行 1 A 90、2 B 85。",
+    "rubric": [
+      {
+        "text": "正确写出两行输出 1 A 90、2 B 85",
+        "points": 2
+      },
+      {
+        "text": "说明 zip 按位置配对且以最短列表为准（C 被忽略）",
+        "points": 2
+      },
+      {
+        "text": "说明 enumerate 为每个配对的元组添加从 1 开始的编号",
+        "points": 1
+      }
+    ],
+    "explain": "zip 先负责“配对”，enumerate 再负责“编号”；两者都返回迭代器，可以嵌套使用。解包时注意外层是编号 i，内层是 zip 产生的 (name, score) 元组。"
   }
 ];
 
@@ -10981,7 +11247,7 @@ self.onmessage = function (event) {
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
   const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75", "p76", "p77", "p78", "p79", "p80", "p81"];
   const HOMEWORK_CODE_ID_SET = new Set(HOMEWORK_CODE_IDS);
-  const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "函数与模块", "模块与标准库", "常用库与应用"];
+  const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "内置函数", "函数与模块", "模块与标准库", "常用库与应用"];
 
   const SECTIONS = [
     { key: "mcq", name: "单项选择题", short: "单选", roman: "一", points: 2, count: 15, total: 30, mode: "自动判分" },
