@@ -1506,9 +1506,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
         <div class="quiz-entry-copy">
           <div class="eyebrow">MCQ DRILL · INSTANT EXPLANATION</div>
           <h2>选择题专练 · 按板块刷题</h2>
-          <p>从 <b id="quizEntryCount">292</b> 道单选题中按<b>知识板块</b>、<b>难度</b>和<b>题量</b>抽题；每选一题立即判断对错并显示解析、考点与易错提醒，进度自动保存，做错自动归集到错题本。</p>
+          <p>从 <b id="quizEntryCount">304</b> 道单选题中按<b>知识板块</b>、<b>难度</b>和<b>题量</b>抽题；每选一题立即判断对错并显示解析、考点与易错提醒，进度自动保存，做错自动归集到错题本。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="quizEntryChipCount">292</b> 道单选</span>
+            <span class="chip blue"><b id="quizEntryChipCount">304</b> 道单选</span>
             <span class="chip green">即时解析</span>
             <span class="chip amber">错题自动收藏</span>
             <span class="chip">进度自动保存</span>
@@ -1550,7 +1550,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">135</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">138</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -2019,7 +2019,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 135 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 138 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -6788,6 +6788,198 @@ window.BANK_MCQ = [
     "explain": "pygame 是专门用于 2D 游戏开发的库，提供窗口、图像/精灵、声音、事件循环和碰撞检测等游戏常用功能。",
     "point": "pygame 应用场景",
     "trap": "pygame 做游戏；Matplotlib 做统计图，Pandas 做表格分析，turtle 做基础绘图。"
+  },
+  {
+    "id": "m327",
+    "topic": "递归专项",
+    "diff": 1,
+    "q": "编写递归函数时，必须满足下列哪一项？",
+    "options": [
+      "递归函数必须有至少两个 return 语句",
+      "递归函数中不能包含 if 语句",
+      "必须有终止条件（递归基），并且每次递归调用都应让问题规模向终止条件靠近",
+      "递归函数必须返回列表或元组"
+    ],
+    "answer": 2,
+    "explain": "递归必须有终止条件，否则会无限调用自己直到 RecursionError；同时每次调用都要缩小问题规模（如 n 变成 n-1），才能最终到达终止条件。",
+    "point": "递归的基本条件",
+    "trap": "没有终止条件或规模不变都会无限递归；递归函数可以没有 return、可以有多个 return、也必须用 if 判断终止。"
+  },
+  {
+    "id": "m328",
+    "topic": "递归专项",
+    "diff": 1,
+    "q": "执行下列程序，输出是？\ndef f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\nprint(f(4))",
+    "options": [
+      "4",
+      "6",
+      "24",
+      "10"
+    ],
+    "answer": 3,
+    "explain": "f(4)=4+f(3)=4+3+f(2)=4+3+2+f(1)=4+3+2+1+f(0)=10，f(0) 返回 0 是递归基。",
+    "point": "递归求和 f(n)=1+...+n",
+    "trap": "不要把递归求和误算成阶乘；终止条件 n==0 时返回 0。"
+  },
+  {
+    "id": "m329",
+    "topic": "递归专项",
+    "diff": 1,
+    "q": "执行下列程序，输出是？\ndef f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 1)\nprint(f(5))",
+    "options": [
+      "15",
+      "120",
+      "24",
+      "60"
+    ],
+    "answer": 1,
+    "explain": "f(5)=5*4*3*2*1=120；n<=1 时返回 1 是阶乘的递归基。",
+    "point": "递归求阶乘",
+    "trap": "5 的阶乘是 120，不是 5+4+3+2+1=15。"
+  },
+  {
+    "id": "m330",
+    "topic": "递归专项",
+    "diff": 1,
+    "q": "执行下列程序，输出是？\ndef fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\nprint(fib(6))",
+    "options": [
+      "6",
+      "13",
+      "8",
+      "21"
+    ],
+    "answer": 2,
+    "explain": "fib(0)=0、fib(1)=1、fib(2)=1、fib(3)=2、fib(4)=3、fib(5)=5、fib(6)=8。",
+    "point": "递归求斐波那契数列",
+    "trap": "注意起始项：fib(0)=0、fib(1)=1，fib(6) 是第 7 项 8，不是 13。"
+  },
+  {
+    "id": "m331",
+    "topic": "递归专项",
+    "diff": 2,
+    "q": "执行下列程序，输出是？\ndef f(n):\n    if n == 0:\n        return\n    print(n, end=' ')\n    f(n - 1)\nf(3)",
+    "options": [
+      "1 2 3 ",
+      "3 2 1 ",
+      "0 1 2 3 ",
+      "3 2 1 0 "
+    ],
+    "answer": 1,
+    "explain": "f(3) 先 print(3)，再调用 f(2)；f(2) 先 print(2)，再调用 f(1)；f(1) 先 print(1)，再调用 f(0)；f(0) 直接 return，所以输出 3 2 1。",
+    "point": "递归调用前的输出顺序",
+    "trap": "print 写在递归调用之前是先输出当前层再往下递归（递减顺序）；n==0 已 return 不输出 0。"
+  },
+  {
+    "id": "m332",
+    "topic": "递归专项",
+    "diff": 2,
+    "q": "执行下列程序，输出是？\ndef f(n):\n    if n == 0:\n        return\n    f(n - 1)\n    print(n, end=' ')\nf(3)",
+    "options": [
+      "3 2 1 ",
+      "0 1 2 3 ",
+      "3 2 1 0 ",
+      "1 2 3 "
+    ],
+    "answer": 3,
+    "explain": "f(3) 先调用 f(2)，f(2) 先调用 f(1)，f(1) 先调用 f(0) 返回；然后 f(1) 执行 print(1)，f(2) 打印 2，f(3) 打印 3，所以输出 1 2 3。",
+    "point": "递归调用后的输出顺序",
+    "trap": "print 写在递归调用之后是“先递归到底，再逐层回溯输出”（递增顺序）。"
+  },
+  {
+    "id": "m333",
+    "topic": "递归专项",
+    "diff": 1,
+    "q": "如果递归函数没有终止条件（递归基），程序运行时通常会怎样？",
+    "options": [
+      "不断调用自身，最终抛出 RecursionError（超过最大递归深度）",
+      "自动变成循环，输出 0",
+      "直接报 SyntaxError，无法运行",
+      "只执行一次函数体后结束"
+    ],
+    "answer": 0,
+    "explain": "没有递归基时函数会不断调用自己，调用栈越来越深，Python 达到最大递归深度后抛出 RecursionError。",
+    "point": "缺少递归基的后果",
+    "trap": "这是运行时错误 RecursionError，不是语法错误 SyntaxError；函数也不会只执行一次。"
+  },
+  {
+    "id": "m334",
+    "topic": "递归专项",
+    "diff": 2,
+    "q": "执行下列程序，结果是？\ndef f(n):\n    if n == 1:\n        return 1\n    return n + f(n)\nprint(f(3))",
+    "options": [
+      "输出 6",
+      "输出 3",
+      "输出 1",
+      "抛出 RecursionError（无限递归）"
+    ],
+    "answer": 3,
+    "explain": "f(3) 中 return 3 + f(3) 又调用 f(3)，参数 n 没有变小，无法到达 n==1 的递归基，会无限递归最终抛出 RecursionError。",
+    "point": "递归规模必须缩小",
+    "trap": "递归调用必须把参数向终止条件推进（如 f(n-1)），写 f(n) 会无限递归。"
+  },
+  {
+    "id": "m335",
+    "topic": "递归专项",
+    "diff": 1,
+    "q": "执行下列程序，输出是？\ndef length(s):\n    if s == '':\n        return 0\n    return 1 + length(s[1:])\nprint(length('abcd'))",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "报错 IndexError"
+    ],
+    "answer": 0,
+    "explain": "每次取 1 加上剩余字符串 s[1:] 的长度：length('abcd')=1+length('bcd')=1+1+length('cd')=...=4；空字符串时返回 0。",
+    "point": "递归求字符串长度",
+    "trap": "递归基是空字符串 '' 返回 0；s[1:] 每次去掉第一个字符，规模变小。"
+  },
+  {
+    "id": "m336",
+    "topic": "递归专项",
+    "diff": 1,
+    "q": "执行下列程序，输出是？\ndef power(a, n):\n    if n == 0:\n        return 1\n    return a * power(a, n - 1)\nprint(power(2, 5))",
+    "options": [
+      "10",
+      "25",
+      "32",
+      "16"
+    ],
+    "answer": 2,
+    "explain": "power(2,5)=2*power(2,4)=2^5=32；n==0 时返回 1（任何数的 0 次方为 1）。",
+    "point": "递归求幂",
+    "trap": "2 的 5 次方是 32，不是 2*5=10。"
+  },
+  {
+    "id": "m337",
+    "topic": "递归专项",
+    "diff": 2,
+    "q": "执行下列程序，输出是？\ndef digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\nprint(digit_sum(1234))",
+    "options": [
+      "10",
+      "1234",
+      "4",
+      "7"
+    ],
+    "answer": 0,
+    "explain": "digit_sum(1234)=4+digit_sum(123)=4+3+digit_sum(12)=4+3+2+digit_sum(1)=4+3+2+1=10；n<10 时直接返回 n。",
+    "point": "递归求各位数字之和",
+    "trap": "n // 10 是去掉个位，n % 10 是取出个位；递归基 n<10 返回 n 本身。"
+  },
+  {
+    "id": "m338",
+    "topic": "递归专项",
+    "diff": 2,
+    "q": "关于递归函数的执行过程，下列说法正确的是？",
+    "options": [
+      "递归调用后当前层会立即结束，剩余代码不会再执行",
+      "递归调用会先暂停当前层，进入下一层；下一层返回后，再继续执行当前层剩余代码",
+      "递归函数中不能有多个 return 语句",
+      "递归函数每次调用都会自动清空所有参数"
+    ],
+    "answer": 1,
+    "explain": "函数调用会创建新的调用帧压入调用栈；进入下一层执行完并返回后，回到当前层继续执行递归调用后面的代码，最后当前层返回。",
+    "point": "递归的调用栈与返回过程",
+    "trap": "递归调用不是直接结束当前函数；它会等待下一层返回后继续执行当前层的剩余语句。"
   }
 ];
 
@@ -7799,6 +7991,84 @@ window.BANK_SHORT = [
       }
     ],
     "explain": "必须掌握 math、random、collections.Counter 的常用函数；扩展库只考名称+应用场景，记住每个库的关键词即可（如 jieba=中文分词、pandas=表格、matplotlib=静态图、pyecharts=交互网页图、pygame=游戏）。"
+  },
+  {
+    "id": "s49",
+    "topic": "递归专项",
+    "diff": 1,
+    "q": "什么是递归？递归函数的三个要素是什么？请以阶乘为例说明并写出代码。",
+    "ref": "递归是函数在定义中直接或间接调用自身，把较大的问题拆成同形式的较小问题来求解。\n递归函数的三要素：① 递归基（终止条件）：什么时候不再调用自己；② 递归调用：把问题规模缩小后调用自身；③ 返回/组合结果：把当前层与递归调用的结果组合起来返回。\n阶乘例子：\ndef fact(n):\n    if n <= 1:          # 递归基\n        return 1\n    return n * fact(n - 1)   # 递归调用并组合结果\nprint(fact(5))  # 120\nfact(5)=5*fact(4)=5*4*fact(3)=...=5*4*3*2*1=120。",
+    "rubric": [
+      {
+        "text": "说明递归是函数调用自身、把问题拆成同形式子问题",
+        "points": 1
+      },
+      {
+        "text": "正确写出递归三要素（递归基、递归调用/缩小规模、返回组合）",
+        "points": 2
+      },
+      {
+        "text": "写出正确的阶乘递归函数",
+        "points": 1
+      },
+      {
+        "text": "说明递归基与调用过程/结果正确",
+        "points": 1
+      }
+    ],
+    "explain": "判断递归写没写对，先看有没有终止条件，再看每次调用参数是否变小，最后看返回时是否把当前层结果组合起来。"
+  },
+  {
+    "id": "s50",
+    "topic": "递归专项",
+    "diff": 2,
+    "q": "阅读下列程序，写出输出结果，并说明每次递归调用的计算过程：\ndef f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\nprint(f(4))",
+    "ref": "输出：10\n计算过程：\nf(0) = 0\nf(1) = 1 + f(0) = 1\nf(2) = 2 + f(1) = 2 + 1 = 3\nf(3) = 3 + f(2) = 3 + 3 = 6\nf(4) = 4 + f(3) = 4 + 6 = 10\n递归先逐步展开到 f(0) 返回 0，再逐层回溯计算并返回，最终输出 10。",
+    "rubric": [
+      {
+        "text": "正确写出输出 10",
+        "points": 2
+      },
+      {
+        "text": "写出 f(0)=0 递归基",
+        "points": 1
+      },
+      {
+        "text": "说明每层递推 f(n)=n+f(n-1) 或展示回溯过程",
+        "points": 2
+      }
+    ],
+    "explain": "读递归程序可以按“先展开到递归基，再从下往上回算”的顺序列式，不容易乱。"
+  },
+  {
+    "id": "s51",
+    "topic": "递归专项",
+    "diff": 1,
+    "q": "递归与迭代（循环）各有什么特点？使用递归时需要注意哪些问题？",
+    "ref": "递归：代码简洁、贴近数学定义，适合树/嵌套结构、分治、回溯、阶乘/斐波那契/遍历目录等问题；但每次调用都会占用调用栈空间，递归过深会 RecursionError，且可能有重复计算（如朴素斐波那契递归）。\n迭代：用 for/while 循环，通常效率更高、不额外占用调用栈，适合线性重复计算；但代码可能不如递归直观。\n递归注意：① 必须有递归基（终止条件）；② 每次递归规模必须缩小；③ 避免重复计算（可用缓存/备忘录或改迭代）；④ 注意递归深度，Python 有最大递归深度限制。",
+    "rubric": [
+      {
+        "text": "说明递归代码简洁、适合嵌套/分治/回溯等，但占用调用栈",
+        "points": 1
+      },
+      {
+        "text": "说明迭代用循环、效率高/不占调用栈",
+        "points": 1
+      },
+      {
+        "text": "指出必须有终止条件且规模缩小",
+        "points": 1
+      },
+      {
+        "text": "指出可能 RecursionError/递归过深问题",
+        "points": 1
+      },
+      {
+        "text": "指出重复计算问题及改进（缓存或迭代）",
+        "points": 1
+      }
+    ],
+    "explain": "考试简答常问“递归与迭代比较”：从代码可读性、调用栈/内存、执行效率、重复计算和递归深度限制几个角度作答。"
   }
 ];
 
@@ -11623,7 +11893,7 @@ self.onmessage = function (event) {
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
   const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75", "p76", "p77", "p78", "p79", "p80", "p81"];
   const HOMEWORK_CODE_ID_SET = new Set(HOMEWORK_CODE_IDS);
-  const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "内置函数", "函数与模块", "模块与标准库", "模块与库专项", "常用库与应用"];
+  const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "内置函数", "函数与模块", "递归专项", "模块与标准库", "模块与库专项", "常用库与应用"];
 
   const SECTIONS = [
     { key: "mcq", name: "单项选择题", short: "单选", roman: "一", points: 2, count: 15, total: 30, mode: "自动判分" },
