@@ -1506,9 +1506,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
         <div class="quiz-entry-copy">
           <div class="eyebrow">MCQ DRILL · INSTANT EXPLANATION</div>
           <h2>选择题专练 · 按板块刷题</h2>
-          <p>从 <b id="quizEntryCount">272</b> 道单选题中按<b>知识板块</b>、<b>难度</b>和<b>题量</b>抽题；每选一题立即判断对错并显示解析、考点与易错提醒，进度自动保存，做错自动归集到错题本。</p>
+          <p>从 <b id="quizEntryCount">292</b> 道单选题中按<b>知识板块</b>、<b>难度</b>和<b>题量</b>抽题；每选一题立即判断对错并显示解析、考点与易错提醒，进度自动保存，做错自动归集到错题本。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="quizEntryChipCount">272</b> 道单选</span>
+            <span class="chip blue"><b id="quizEntryChipCount">292</b> 道单选</span>
             <span class="chip green">即时解析</span>
             <span class="chip amber">错题自动收藏</span>
             <span class="chip">进度自动保存</span>
@@ -1550,7 +1550,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <h2>大题练习 · 自选题</h2>
           <p>从<b>简答、改错、编程</b>大题中自己勾选想练的题，进入专门的练习环境：写代码、在浏览器里运行、自动保存草稿，并可把作答导出成 <code>.py</code> 文件。</p>
           <div class="practice-entry-chips">
-            <span class="chip blue"><b id="practiceEntryCount">133</b> 道大题可选</span>
+            <span class="chip blue"><b id="practiceEntryCount">135</b> 道大题可选</span>
             <span class="chip green">草稿自动保存</span>
             <span class="chip amber">导出 .py</span>
             <span class="chip">浏览器内运行 Python</span>
@@ -2019,7 +2019,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <h2>选择题库</h2>
             <p class="tiny muted">勾选想练的题组成自己的题单，点击题目进入练习</p>
           </div>
-          <span class="chip blue" id="practiceTotalChip">共 133 题</span>
+          <span class="chip blue" id="practiceTotalChip">共 135 题</span>
         </div>
         <div class="practice-type-tabs" id="practiceTypeTabs">
           <button type="button" class="filter-btn active" data-practice-type="all">全部</button>
@@ -6468,6 +6468,326 @@ window.BANK_MCQ = [
     "explain": "zip 返回迭代器，只能从头遍历一次；第一次 list(z) 消耗完所有配对并得到两对，第二次已经没有元素可读，得到空列表 []。",
     "point": "zip 迭代器只能消费一次",
     "trap": "迭代器不是列表，不能重复遍历；需要多次使用时要先 list(zip(...)) 保存。"
+  },
+  {
+    "id": "m307",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "文件 app.py 中写着 print(\"模块名:\", __name__)。直接运行 app.py 时输出是？",
+    "options": [
+      "模块名: app",
+      "模块名: app.py",
+      "模块名: __name__",
+      "模块名: __main__"
+    ],
+    "answer": 3,
+    "explain": "当 .py 文件被直接运行时，Python 会把它当作主程序，__name__ 的值为字符串 '__main__'，因此输出“模块名: __main__”。",
+    "point": "__name__ 直接运行时的值",
+    "trap": "直接运行不是输出文件名 app 或 app.py，而是固定值 __main__。"
+  },
+  {
+    "id": "m308",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "app.py 中有 print(__name__)。另一个文件 main.py 中执行 import app 后，会输出？",
+    "options": [
+      "__main__",
+      "app.py",
+      "app",
+      "什么都不输出"
+    ],
+    "answer": 2,
+    "explain": "模块被导入时，__name__ 等于模块名（不含 .py 后缀），所以 app.py 被 import app 导入时 __name__ 是 'app'，其中的 print 会输出 app。",
+    "point": "__name__ 被导入时的值",
+    "trap": "__name__ 不带 .py 扩展名；被导入时不是 __main__。"
+  },
+  {
+    "id": "m309",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "demo.py 中写有 if __name__ == \"__main__\": print(\"开始\")。当另一个文件执行 import demo 时，会发生什么？",
+    "options": [
+      "不会输出“开始”，因为此时 demo.__name__ 是 'demo'",
+      "会输出“开始”，因为 import 也会执行 __main__ 块",
+      "会报错 NameError",
+      "会输出 demo"
+    ],
+    "answer": 0,
+    "explain": "被 import 导入时 demo 模块的 __name__ 是 'demo'，不等于 '__main__'，所以 if 条件为假，块内语句不执行，也不会输出“开始”。",
+    "point": "__main__ 保护块与导入",
+    "trap": "import 会执行模块顶层代码，但 if __name__ == '__main__' 里的代码只在直接运行时执行。"
+  },
+  {
+    "id": "m310",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "关于模块中 if __name__ == \"__main__\": 的作用，下列说法正确的是？",
+    "options": [
+      "把当前模块强制改名为 __main__",
+      "让模块被直接运行时才执行其中的测试/主程序代码，被其他程序导入时不执行",
+      "判断当前文件是否存在",
+      "让模块每次被导入时都重复执行这段代码"
+    ],
+    "answer": 1,
+    "explain": "if __name__ == '__main__' 常用来写模块的测试代码或命令行入口：直接运行该文件时条件成立，代码执行；被 import 时 __name__ 等于模块名，条件不成立，代码不执行。",
+    "point": "__main__ 保护块的作用",
+    "trap": "它只是条件判断，不会改变模块名，也不是检查文件路径；导入时不会执行该块。"
+  },
+  {
+    "id": "m311",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "执行 import math; print(math.ceil(2.1), math.floor(2.9)) 的输出是？",
+    "options": [
+      "2 3",
+      "3 3",
+      "3 2",
+      "2 2"
+    ],
+    "answer": 2,
+    "explain": "math.ceil 向上取整，ceil(2.1)=3；math.floor 向下取整，floor(2.9)=2，因此输出 3 2。",
+    "point": "math.ceil 与 math.floor",
+    "trap": "ceil 向上、floor 向下，不要记反；两者返回整数。"
+  },
+  {
+    "id": "m312",
+    "topic": "模块与库专项",
+    "diff": 2,
+    "q": "执行 import math; print(math.sqrt(16) + math.floor(2.8)) 的输出是？",
+    "options": [
+      "6",
+      "6.0",
+      "5.0",
+      "4.8"
+    ],
+    "answer": 1,
+    "explain": "math.sqrt(16) 返回浮点数 4.0，math.floor(2.8) 返回整数 2；4.0 + 2 的结果是浮点数 6.0，print 输出 6.0。",
+    "point": "math 函数组合计算",
+    "trap": "sqrt 返回 float，与整数相加结果仍是 float，所以是 6.0 而不是 6。"
+  },
+  {
+    "id": "m313",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "random.randint(1, 6) 可能取到的整数共有多少个？",
+    "options": [
+      "5 个（只取 1~5）",
+      "7 个（取 0~6）",
+      "无法确定，可能取到任意整数",
+      "6 个（1、2、3、4、5、6 都可能取到）"
+    ],
+    "answer": 3,
+    "explain": "random.randint(a, b) 返回 [a, b] 之间的随机整数，两个端点都包含，所以 randint(1, 6) 可能取到 1 到 6 共 6 个整数。",
+    "point": "random.randint 的范围",
+    "trap": "randint 两端都包含，这一点和 range(1, 6) 只到 5 不同。"
+  },
+  {
+    "id": "m314",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "执行 import random; x = random.choice(['红', '绿', '蓝']) 后，x 的值是？",
+    "options": [
+      "列表中的某一个元素（'红'、'绿' 或 '蓝' 之一）",
+      "列表的一个下标 0、1 或 2",
+      "始终是列表本身",
+      "列表的长度 3"
+    ],
+    "answer": 0,
+    "explain": "random.choice(seq) 从非空序列中随机选择一个元素返回，所以 x 是列表中的某个字符串元素，不是下标，也不是整个列表。",
+    "point": "random.choice",
+    "trap": "choice 返回的是元素本身；randrange 才返回下标/整数。"
+  },
+  {
+    "id": "m315",
+    "topic": "模块与库专项",
+    "diff": 2,
+    "q": "执行 from collections import Counter; c = Counter('banana'); print(len(c), c['a']) 的输出是？",
+    "options": [
+      "6 3",
+      "3 3",
+      "3 1",
+      "6 6"
+    ],
+    "answer": 1,
+    "explain": "Counter('banana') 统计每个字符出现次数：b:1、a:3、n:2，共 3 种不同字符，所以 len(c) 为 3；c['a'] 为 3，输出 3 3。",
+    "point": "Counter 的长度与取值",
+    "trap": "len(Counter) 是不同字符的种数，不是字符总数 6；c['a'] 是该字符出现次数。"
+  },
+  {
+    "id": "m316",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "使用 collections.Counter 统计词频后，要取得出现次数最多的前 3 个元素，应调用哪个方法？",
+    "options": [
+      "top(3)",
+      "count(3)",
+      "max(3)",
+      "most_common(3)"
+    ],
+    "answer": 3,
+    "explain": "Counter.most_common(n) 返回出现次数最多的前 n 个 (元素, 次数) 列表；因此取前 3 个应写 c.most_common(3)。",
+    "point": "Counter.most_common",
+    "trap": "Counter 没有 top() 方法；most_common 返回的是列表。"
+  },
+  {
+    "id": "m317",
+    "topic": "模块与库专项",
+    "diff": 2,
+    "q": "执行 import statistics; print(statistics.median([3, 1, 2, 4])) 的输出是？",
+    "options": [
+      "2.5",
+      "2",
+      "3",
+      "2.0"
+    ],
+    "answer": 0,
+    "explain": "statistics.median 求中位数：先把数据排序为 1、2、3、4，中间两个数是 2 和 3，中位数为 (2+3)/2 = 2.5。",
+    "point": "statistics.median 中位数",
+    "trap": "偶数个数据时中位数是中间两个数的平均值，不能直接取第 2 个数 2。"
+  },
+  {
+    "id": "m318",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "用命令控制“海龟”在窗口中前进、转向并绘制图形，最适合使用哪个库？",
+    "options": [
+      "tkinter",
+      "matplotlib",
+      "turtle",
+      "pygame"
+    ],
+    "answer": 2,
+    "explain": "turtle 是 Python 内置的海龟绘图库，通过 forward、right 等命令控制海龟移动绘图，常用于入门教学和小型图形绘制。",
+    "point": "turtle 应用场景",
+    "trap": "tkinter 做桌面窗口界面，matplotlib 画统计图，pygame 做游戏。"
+  },
+  {
+    "id": "m319",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "要用 Python 创建一个带按钮、输入框和窗口的桌面图形界面（GUI），应选择哪个库？",
+    "options": [
+      "turtle",
+      "tkinter",
+      "Flask",
+      "pygame"
+    ],
+    "answer": 1,
+    "explain": "tkinter 是 Python 标准库中的桌面 GUI 工具包，可创建窗口、按钮、输入框、菜单等控件；Flask 是 Web 框架，pygame 主要用于游戏。",
+    "point": "tkinter 应用场景",
+    "trap": "tkinter 是桌面界面库，不是网页前端框架；Web 后端常用 Flask/Django。"
+  },
+  {
+    "id": "m320",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "需要高效处理多维数组、矩阵运算和大量数值计算时，最常用的库是？",
+    "options": [
+      "Pandas",
+      "Matplotlib",
+      "NumPy",
+      "jieba"
+    ],
+    "answer": 2,
+    "explain": "NumPy 提供 ndarray 多维数组对象和向量化数值计算、线性代数、随机数等功能，是科学计算和数据分析的基础库。",
+    "point": "NumPy 应用场景",
+    "trap": "Pandas 侧重表格数据分析，Matplotlib 侧重绘图，jieba 做中文分词。"
+  },
+  {
+    "id": "m321",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "要读取 CSV/Excel 表格数据，并按行、列做清洗、筛选、分组和统计分析，最适合使用哪个库？",
+    "options": [
+      "Pandas",
+      "NumPy",
+      "pyecharts",
+      "pygame"
+    ],
+    "answer": 0,
+    "explain": "Pandas 提供 DataFrame/Series 等表格数据结构，擅长读取表格文件、清洗缺失值、筛选、分组聚合和统计分析。",
+    "point": "Pandas 应用场景",
+    "trap": "NumPy 更偏底层多维数组计算；表格数据清洗与分析通常用 Pandas。"
+  },
+  {
+    "id": "m322",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "要绘制折线图、柱状图、散点图等静态统计图表，最常用的库是？",
+    "options": [
+      "jieba",
+      "tkinter",
+      "pygame",
+      "Matplotlib"
+    ],
+    "answer": 3,
+    "explain": "Matplotlib 是 Python 最常用的绘图库，可通过 pyplot 绘制折线图、柱状图、散点图、饼图等，并控制坐标轴、图例和保存图片。",
+    "point": "Matplotlib 应用场景",
+    "trap": "Matplotlib 偏静态/科研绘图；pyecharts 偏交互式网页图表；jieba 是中文分词。"
+  },
+  {
+    "id": "m323",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "要把一段中文句子切分成一个个词语（中文分词），应使用哪个库？",
+    "options": [
+      "jieba",
+      "Pandas",
+      "turtle",
+      "scikit-learn"
+    ],
+    "answer": 0,
+    "explain": "jieba 是常用的中文分词库，支持精确模式、全模式、搜索引擎模式等，可把中文文本切分成词语列表。",
+    "point": "jieba 应用场景",
+    "trap": "jieba 专门用于中文分词；Pandas 处理表格，scikit-learn 做机器学习。"
+  },
+  {
+    "id": "m324",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "要生成可在浏览器中交互查看的柱状图、地图等网页图表，应选择哪个库？",
+    "options": [
+      "Matplotlib",
+      "pyecharts",
+      "Pandas",
+      "pygame"
+    ],
+    "answer": 1,
+    "explain": "pyecharts 基于 ECharts，能生成交互式网页图表（如柱状图、折线图、地图、关系图），通常输出 HTML 在浏览器中展示。",
+    "point": "pyecharts 应用场景",
+    "trap": "Matplotlib 生成静态图；pyecharts 生成可交互的网页图表。"
+  },
+  {
+    "id": "m325",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "要完成分类、回归、聚类等机器学习模型的训练与预测，应使用哪个库？",
+    "options": [
+      "NumPy",
+      "Flask",
+      "scikit-learn",
+      "tkinter"
+    ],
+    "answer": 2,
+    "explain": "scikit-learn 是常用的机器学习库，提供分类、回归、聚类、降维、模型评估等算法和工具；NumPy 是数值计算基础库，Flask 是 Web 框架。",
+    "point": "scikit-learn 应用场景",
+    "trap": "scikit-learn 不是绘图或界面库；它提供常见的机器学习算法。"
+  },
+  {
+    "id": "m326",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "要开发 2D 小游戏，处理游戏窗口、角色、精灵、碰撞和键盘事件，最适合使用哪个库？",
+    "options": [
+      "Matplotlib",
+      "Pandas",
+      "turtle",
+      "pygame"
+    ],
+    "answer": 3,
+    "explain": "pygame 是专门用于 2D 游戏开发的库，提供窗口、图像/精灵、声音、事件循环和碰撞检测等游戏常用功能。",
+    "point": "pygame 应用场景",
+    "trap": "pygame 做游戏；Matplotlib 做统计图，Pandas 做表格分析，turtle 做基础绘图。"
   }
 ];
 
@@ -7423,6 +7743,62 @@ window.BANK_SHORT = [
       }
     ],
     "explain": "zip 先负责“配对”，enumerate 再负责“编号”；两者都返回迭代器，可以嵌套使用。解包时注意外层是编号 i，内层是 zip 产生的 (name, score) 元组。"
+  },
+  {
+    "id": "s47",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "解释模块的 __name__ 属性：模块被直接运行时和被 import 导入时，它的值分别是什么？说明 if __name__ == \"__main__\": 的作用并举例。",
+    "ref": "__name__ 是 Python 自动设置在每个模块中的内置属性，用来表示当前模块的名字。\n当文件被直接运行时，Python 把它当作主程序执行，__name__ 的值是字符串 '__main__'；当模块被其他程序通过 import 导入时，__name__ 的值等于模块名（不含 .py 后缀），例如 import demo 后 demo.__name__ 为 'demo'。\nif __name__ == '__main__': 的作用是：让写在它下面的测试代码或主程序代码只在文件被直接运行时执行，被 import 导入时不执行。例如：\ndef hello():\n    print('hello')\nif __name__ == '__main__':\n    hello()\n直接运行该文件会调用 hello()；被其他文件 import 时不会自动调用 hello()，但可以手动调用。",
+    "rubric": [
+      {
+        "text": "说明 __name__ 是表示模块名字的内置属性",
+        "points": 1
+      },
+      {
+        "text": "直接运行时值为 '__main__'",
+        "points": 1
+      },
+      {
+        "text": "被 import 时值为模块名（不含 .py 后缀）",
+        "points": 1
+      },
+      {
+        "text": "说明 if __name__ == '__main__' 只在直接运行时执行、被导入时不执行",
+        "points": 1
+      },
+      {
+        "text": "给出正确简短示例或说明用途",
+        "points": 1
+      }
+    ],
+    "explain": "记住两个值：直接运行是 '__main__'；被导入是模块名。__main__ 保护块常用来放测试代码，避免 import 时自动执行。"
+  },
+  {
+    "id": "s48",
+    "topic": "模块与库专项",
+    "diff": 1,
+    "q": "写出 math、random、collections.Counter 各两个常用函数/方法及其用途，并至少列举 8 个实践案例库（如 turtle、tkinter、statistics、numpy、matplotlib、pandas、jieba、pyecharts、scikit-learn、pygame 等）的名称与应用场景。",
+    "ref": "math：sqrt(x) 求平方根；ceil(x)/floor(x) 向上/向下取整；也可用 pi、sin、cos、pow 等。\nrandom：random() 生成 [0,1) 随机小数；randint(a,b) 生成 [a,b] 内随机整数；choice(seq) 随机选元素；shuffle(lst) 原地打乱列表。\ncollections.Counter：Counter(iterable) 统计各元素出现次数；most_common(n) 返回出现次数最多的前 n 项；也可像字典一样用 c[x] 访问次数。\npractice 库：\nturtle：海龟绘图，教学绘图；\ntkinter：桌面 GUI 窗口、按钮、输入框；\nstatistics：统计计算（mean 平均数、median 中位数、mode 众数）；\nnumpy：多维数组与数值计算；\nmatplotlib：绘制折线图/柱状图等统计图；\npandas：表格数据（CSV/Excel）清洗与分析；\njieba：中文分词；\npyecharts：交互式网页图表；\nscikit-learn：机器学习分类/回归/聚类；\npygame：2D 游戏开发。",
+    "rubric": [
+      {
+        "text": "正确列举 math 两个常用函数及用途",
+        "points": 1
+      },
+      {
+        "text": "正确列举 random 两个常用函数及用途",
+        "points": 1
+      },
+      {
+        "text": "正确列举 Counter 两个方法/用途",
+        "points": 1
+      },
+      {
+        "text": "至少列举 8 个实践案例库名称，且与用途对应正确",
+        "points": 2
+      }
+    ],
+    "explain": "必须掌握 math、random、collections.Counter 的常用函数；扩展库只考名称+应用场景，记住每个库的关键词即可（如 jieba=中文分词、pandas=表格、matplotlib=静态图、pyecharts=交互网页图、pygame=游戏）。"
   }
 ];
 
@@ -11247,7 +11623,7 @@ self.onmessage = function (event) {
   const EXTRA_USER_CODE_IDS = new Set(NEW_CODE_IDS);
   const HOMEWORK_CODE_IDS = ["p34", "p35", "p36", "p37", "p38", "p39", "p48", "p49", "p50", "p51", "p52", "p42", "p41", "p40", "p53", "p54", "p55", "p21", "p56", "p57", "p58", "p59", "p60", "p61", "p62", "p63", "p64", "p65", "p66", "p67", "p68", "p69", "p70", "p71", "p72", "p73", "p74", "p75", "p76", "p77", "p78", "p79", "p80", "p81"];
   const HOMEWORK_CODE_ID_SET = new Set(HOMEWORK_CODE_IDS);
-  const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "内置函数", "函数与模块", "模块与标准库", "常用库与应用"];
+  const PRACTICE_TOPIC_ORDER = ["基础语法", "组合数据类型", "控制结构", "内置函数", "函数与模块", "模块与标准库", "模块与库专项", "常用库与应用"];
 
   const SECTIONS = [
     { key: "mcq", name: "单项选择题", short: "单选", roman: "一", points: 2, count: 15, total: 30, mode: "自动判分" },
