@@ -1290,9 +1290,58 @@ h1, h2, h3, h4, p { margin-top: 0; }
 #guideSummary .summary-compare-row > div { min-width: 0; }
 #guideSummary code { white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
 #guideSummary .summary-skeleton { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+
+/* ---------- 方法速记 ---------- */
+#guideMethods { min-width: 0; }
+#guideMethods code { font-family: var(--mono); font-size: 11.5px; background: #f4f6fa; border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 4px; color: #24324a; }
+.mut-badge { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 750; white-space: nowrap; }
+.mut-badge.yes { background: #fff1e8; color: #b45309; border: 1px solid #f1d2b7; }
+.mut-badge.no { background: #e8f7f1; color: #0f7b5f; border: 1px solid #b7e4d3; }
+.mut-badge.maybe { background: #fff7e8; color: #b45309; border: 1px solid #f3d9ae; }
+.methods-summary-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.method-summary-card { border: 1px solid var(--line-soft); border-radius: 11px; padding: 9px 10px; background: #fbfcfe; min-width: 0; }
+.method-summary-card b { display: flex; align-items: center; gap: 5px; font-size: 12.5px; margin-bottom: 2px; }
+.method-summary-card b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: var(--primary); }
+.method-summary-card.str b::before { background: #8b5cf6; }
+.method-summary-card.list b::before { background: #2563eb; }
+.method-summary-card.dict b::before { background: #0f8a65; }
+.method-summary-card.tuple b::before { background: #d97706; }
+.method-summary-card.set b::before { background: #db2777; }
+.method-summary-card span { display: block; font-size: 11px; color: var(--muted); line-height: 1.45; }
+.method-summary-card em { display: block; margin-top: 3px; font-style: normal; font-family: var(--mono); font-size: 10.5px; color: #6b7c93; line-height: 1.45; word-break: break-word; }
+.methods-pitfalls { border: 1px solid #f0d9b5; background: #fffaf1; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 12.5px; color: #5b4a35; }
+.methods-pitfalls b { color: #8a4b08; }
+.methods-pitfalls ul { margin: 5px 0 0; padding-left: 18px; display: grid; gap: 3px; }
+.methods-pitfalls li { line-height: 1.55; }
+.methods-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; position: sticky; top: 0; background: rgba(247, 249, 252, .94); backdrop-filter: blur(5px); padding: 7px 0; z-index: 3; }
+.methods-search { flex: 1 1 240px; min-width: 180px; border: 1px solid var(--line); border-radius: 9px; padding: 8px 11px; font: inherit; font-size: 13px; color: var(--ink); background: #fff; outline: none; }
+.methods-search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31,94,255,0.1); }
+.method-filter { display: flex; gap: 5px; flex-wrap: wrap; }
+.method-filter .filter-btn { padding: 5px 9px; font-size: 11.5px; }
+.method-section { margin-top: 14px; min-width: 0; }
+.method-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 2px 6px; }
+.method-section-head h3 { margin: 0; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.method-type-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.method-section-head span { font-size: 11.5px; color: var(--muted); }
+.method-table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 11px; background: #fff; max-width: 100%; }
+.method-table { width: 100%; border-collapse: collapse; min-width: 700px; font-size: 12.5px; }
+.method-table th { text-align: left; padding: 8px 10px; background: #f4f7fb; color: #516176; font-size: 11px; font-weight: 750; white-space: nowrap; border-bottom: 1px solid var(--line-soft); }
+.method-table td { padding: 8px 10px; border-top: 1px solid #edf2f8; vertical-align: top; line-height: 1.55; color: #334155; }
+.method-table tr:first-child td { border-top: 0; }
+.method-table td:first-child { white-space: nowrap; }
+.method-table td:nth-child(3) { white-space: nowrap; }
+.method-table code { font-family: var(--mono); font-size: 11.5px; background: #f4f6fa; border: 1px solid #e6edf7; border-radius: 4px; padding: 1px 4px; color: #1d3557; word-break: break-word; }
+.method-table .method-ex { color: #516176; font-family: var(--mono); font-size: 11.5px; }
+.method-empty { padding: 24px 12px; text-align: center; color: var(--muted); font-size: 13px; }
 @media (max-width: 860px) {
   .summary-compare-row { grid-template-columns: 1fr; }
   .summary-grid { grid-template-columns: 1fr; }
+  .methods-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .methods-summary-grid { grid-template-columns: 1fr; }
+  .methods-toolbar { position: static; }
+  .methods-search { flex-basis: 100%; }
 }
 
 </style>
@@ -1525,6 +1574,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
             <button type="button" class="guide-tab active" data-tab="review" role="tab">做题指导</button>
             <button type="button" class="guide-tab" data-tab="practice" role="tab">思路练习 <b class="badge" id="thoughtBadge">0</b></button>
             <button type="button" class="guide-tab" data-tab="summary" role="tab">方法总结</button>
+            <button type="button" class="guide-tab" data-tab="methods" role="tab">方法速记</button>
           </div>
         </div>
 
@@ -1810,6 +1860,43 @@ h1, h2, h3, h4, p { margin-top: 0; }
           <div class="summary-tips">
             <b>答题卡书写提醒：</b>步骤短 ≠ 漏关键点；函数名、参数名、循环/分支条件、输出格式这四类词不能省；不确定时补一句“边界检查”。
           </div>
+        </div>
+
+        <!-- 方法速记 -->
+        <div class="guide-pane hidden" id="guideMethods">
+          <div class="summary-intro">
+            <b>先记总原则：</b>字符串 <code>str</code> 和元组 <code>tuple</code> 不可变——所有方法都不修改原对象，而是返回新值；列表 <code>list</code>、字典 <code>dict</code>、集合 <code>set</code> 可变——修改类方法通常<span class="mut-badge yes">原地修改</span>并返回 <code>None</code>，但 <code>pop()</code> 会返回被删掉的元素。
+          </div>
+          <div class="methods-summary-grid">
+            <div class="method-summary-card str"><b>str 字符串</b><span>不可变 · 方法都不改原串</span><em>upper / lower / strip / split / join / replace / find</em></div>
+            <div class="method-summary-card list"><b>list 列表</b><span>可变 · 增删改排序多数原地</span><em>append / extend / insert / pop / remove / sort / reverse</em></div>
+            <div class="method-summary-card dict"><b>dict 字典</b><span>可变 · 键值对映射</span><em>get / keys / values / items / update / pop / setdefault</em></div>
+            <div class="method-summary-card tuple"><b>tuple 元组</b><span>不可变 · 只有 2 个方法</span><em>count / index（要修改先转 list）</em></div>
+            <div class="method-summary-card set"><b>set 集合</b><span>可变 · 去重 + 集合运算</span><em>add / remove / discard / union / intersection / difference</em></div>
+          </div>
+          <div class="methods-pitfalls">
+            <b>最容易考的 5 个坑</b>
+            <ul>
+              <li><code>a.sort()</code> 原地排序并返回 <code>None</code>；要新列表用 <code>sorted(a)</code>。</li>
+              <li><code>append(x)</code> 加一个整体，<code>extend(iterable)</code> 把元素逐个展开加入。</li>
+              <li>字符串方法全部返回新串，例如 <code>s.strip()</code> 不会改变 <code>s</code>，必须写 <code>s = s.strip()</code>。</li>
+              <li><code>d[k]</code> 键不存在会报 <code>KeyError</code>；<code>d.get(k, 默认值)</code> 不会报错。</li>
+              <li>空字典是 <code>{}</code>，空集合必须写 <code>set()</code>；集合不能下标访问。</li>
+            </ul>
+          </div>
+          <div class="methods-toolbar">
+            <input id="methodSearch" class="methods-search" type="search" placeholder="搜索方法名或作用，如 split、sort、原地……" autocomplete="off">
+            <div class="method-filter" id="methodFilter">
+              <button type="button" class="filter-btn active" data-mtype="all">全部</button>
+              <button type="button" class="filter-btn" data-mtype="str">字符串 str</button>
+              <button type="button" class="filter-btn" data-mtype="list">列表 list</button>
+              <button type="button" class="filter-btn" data-mtype="dict">字典 dict</button>
+              <button type="button" class="filter-btn" data-mtype="tuple">元组 tuple</button>
+              <button type="button" class="filter-btn" data-mtype="set">集合 set</button>
+            </div>
+            <span class="tiny muted" id="methodCount"></span>
+          </div>
+          <div id="methodsContent"></div>
         </div>
       </section>
     </main>
@@ -11822,6 +11909,190 @@ self.onmessage = function (event) {
     }
   }
 
+  /* ---------- 方法速记数据 ---------- */
+  const METHOD_TYPES = {
+    str: { name: "字符串 str", note: "不可变：所有方法都不修改原字符串，而是返回新字符串或新值", color: "#8b5cf6" },
+    list: { name: "列表 list", note: "可变：增删改/排序方法通常原地修改并返回 None，pop 返回被删元素", color: "#2563eb" },
+    dict: { name: "字典 dict", note: "可变：键值映射，键必须可哈希且唯一；views 是动态视图", color: "#0f8a65" },
+    tuple: { name: "元组 tuple", note: "不可变：只有 count / index 两个方法；要修改先转 list", color: "#d97706" },
+    set: { name: "集合 set", note: "可变、元素唯一且无序；支持 | & - ^ 运算；空集合必须 set()", color: "#db2777" }
+  };
+
+  const METHOD_REF = [
+    /* 字符串 */
+    { type: "str", name: "s.upper()", desc: "全部转成大写", mut: "不修改", ret: "新字符串", ex: `'abc'.upper() → 'ABC'` },
+    { type: "str", name: "s.lower()", desc: "全部转成小写", mut: "不修改", ret: "新字符串", ex: `'ABC'.lower() → 'abc'` },
+    { type: "str", name: "s.capitalize()", desc: "首字母大写，其余字母小写", mut: "不修改", ret: "新字符串", ex: `'hELLO'.capitalize() → 'Hello'` },
+    { type: "str", name: "s.title()", desc: "每个单词首字母大写", mut: "不修改", ret: "新字符串", ex: `'hello world'.title() → 'Hello World'` },
+    { type: "str", name: "s.swapcase()", desc: "大写变小写、小写变大写", mut: "不修改", ret: "新字符串", ex: `'AbC'.swapcase() → 'aBc'` },
+    { type: "str", name: "s.casefold()", desc: "更彻底地转小写（常用于忽略大小写比较）", mut: "不修改", ret: "新字符串", ex: `'HeLLo'.casefold() → 'hello'` },
+    { type: "str", name: "s.strip([chars])", desc: "去掉首尾空白或指定字符集合中的字符", mut: "不修改", ret: "新字符串", ex: `'  hi  '.strip() → 'hi'` },
+    { type: "str", name: "s.lstrip([chars])", desc: "只去掉左边首部空白/指定字符", mut: "不修改", ret: "新字符串", ex: `'  hi  '.lstrip() → 'hi  '` },
+    { type: "str", name: "s.rstrip([chars])", desc: "只去掉右边尾部空白/指定字符", mut: "不修改", ret: "新字符串", ex: `'  hi  '.rstrip() → '  hi'` },
+    { type: "str", name: "s.split(sep=None, maxsplit=-1)", desc: "按分隔符拆成列表；sep 省略时按任意空白拆", mut: "不修改", ret: "新列表", ex: `'a,b,c'.split(',') → ['a','b','c']` },
+    { type: "str", name: "s.rsplit(sep=None, maxsplit=-1)", desc: "从右侧开始拆分，最多拆 maxsplit 次", mut: "不修改", ret: "新列表", ex: `'a,b,c'.rsplit(',', 1) → ['a,b','c']` },
+    { type: "str", name: "s.splitlines()", desc: "按行拆分成列表（识别换行符）", mut: "不修改", ret: "新列表", ex: `'a\\nb'.splitlines() → ['a','b']` },
+    { type: "str", name: "s.join(iterable)", desc: "用字符串 s 连接可迭代对象中的每个字符串", mut: "不修改", ret: "新字符串", ex: `'-'.join(['a','b']) → 'a-b'` },
+    { type: "str", name: "s.replace(old, new, count=-1)", desc: "把子串 old 替换成 new，count 可限制次数", mut: "不修改", ret: "新字符串", ex: `'aba'.replace('a','x') → 'xbx'` },
+    { type: "str", name: "s.find(sub[, start[, end]])", desc: "找子串第一次出现的下标；找不到返回 -1", mut: "不修改", ret: "整数", ex: `'abc'.find('b') → 1` },
+    { type: "str", name: "s.rfind(sub[, start[, end]])", desc: "从右侧找子串下标；找不到返回 -1", mut: "不修改", ret: "整数", ex: `'abca'.rfind('a') → 3` },
+    { type: "str", name: "s.index(sub[, start[, end]])", desc: "同 find，但找不到会报 ValueError", mut: "不修改", ret: "整数", ex: `'abc'.index('b') → 1` },
+    { type: "str", name: "s.rindex(sub[, start[, end]])", desc: "从右侧找；找不到会报 ValueError", mut: "不修改", ret: "整数", ex: `'abca'.rindex('a') → 3` },
+    { type: "str", name: "s.count(sub[, start[, end]])", desc: "统计子串 sub 出现次数（可重叠性按不重叠计）", mut: "不修改", ret: "整数", ex: `'banana'.count('an') → 2` },
+    { type: "str", name: "s.startswith(prefix[, start[, end]])", desc: "判断是否以指定前缀开头", mut: "不修改", ret: "bool", ex: `'abc'.startswith('a') → True` },
+    { type: "str", name: "s.endswith(suffix[, start[, end]])", desc: "判断是否以指定后缀结尾", mut: "不修改", ret: "bool", ex: `'abc'.endswith('c') → True` },
+    { type: "str", name: "s.isalpha() / isalnum() / isspace()", desc: "判断是否全为字母 / 字母或数字 / 空白字符", mut: "不修改", ret: "bool", ex: `'abc'.isalpha() → True` },
+    { type: "str", name: "s.isdigit() / isnumeric() / isdecimal()", desc: "判断是否全为数字字符（isdigit 最常用）", mut: "不修改", ret: "bool", ex: `'123'.isdigit() → True` },
+    { type: "str", name: "s.islower() / s.isupper()", desc: "判断有字母的字符串是否全小写 / 全大写", mut: "不修改", ret: "bool", ex: `'abc'.islower() → True` },
+    { type: "str", name: "s.format(*args, **kwargs)", desc: "按 {} 占位符格式化字符串", mut: "不修改", ret: "新字符串", ex: `'{:.2f}'.format(3.14159) → '3.14'` },
+    { type: "str", name: "s.center(width[, fill]) / ljust / rjust", desc: "居中 / 左对齐 / 右对齐，并用 fill 补足宽度", mut: "不修改", ret: "新字符串", ex: `'ab'.center(6, '-') → '--ab--'` },
+    { type: "str", name: "s.zfill(width)", desc: "在左侧补 0 到指定宽度（适合编号/日期）", mut: "不修改", ret: "新字符串", ex: `'12'.zfill(4) → '0012'` },
+    { type: "str", name: "s.partition(sep) / rpartition(sep)", desc: "按分隔符拆成三段元组（分隔符, 左, 右）", mut: "不修改", ret: "元组", ex: `'a=b=c'.partition('=') → ('a','=','b=c')` },
+    { type: "str", name: "s.removeprefix(prefix) / removesuffix(suffix)", desc: "去掉开头前缀 / 结尾后缀（Python 3.9+）", mut: "不修改", ret: "新字符串", ex: `'abc'.removeprefix('a') → 'bc'` },
+    { type: "str", name: "s.encode(encoding='utf-8')", desc: "把字符串编码为 bytes 字节串", mut: "不修改", ret: "bytes", ex: `'hi'.encode() → b'hi'` },
+    { type: "str", name: "s.translate(table)", desc: "按映射表逐字符替换；映射表可用 str.maketrans 创建", mut: "不修改", ret: "新字符串", ex: `'abc'.translate(str.maketrans('ab','xy')) → 'xyc'` },
+    { type: "str", name: "s.expandtabs(tabsize=8)", desc: "把字符串中的制表符 \\t 展开为空格", mut: "不修改", ret: "新字符串", ex: `'a\\tb'.expandtabs(4) → 'a   b'` },
+
+    /* 列表 */
+    { type: "list", name: "a.append(x)", desc: "在末尾追加一个元素（整体加入）", mut: "原地修改", ret: "None", ex: `a=[1,2]; a.append(3) → a=[1,2,3]` },
+    { type: "list", name: "a.extend(iterable)", desc: "把可迭代对象的元素逐个展开加入末尾", mut: "原地修改", ret: "None", ex: `a=[1]; a.extend([2,3]) → a=[1,2,3]` },
+    { type: "list", name: "a.insert(i, x)", desc: "在下标 i 处插入元素 x，原元素后移", mut: "原地修改", ret: "None", ex: `a=[1,3]; a.insert(1,2) → a=[1,2,3]` },
+    { type: "list", name: "a.pop([i])", desc: "删除并返回下标 i 的元素；i 省略删最后一个", mut: "原地修改", ret: "被删元素", ex: `[1,2,3].pop() → 3，原列表变 [1,2]` },
+    { type: "list", name: "a.remove(x)", desc: "删除第一个值为 x 的元素；不存在报 ValueError", mut: "原地修改", ret: "None", ex: `a=[1,2,1]; a.remove(1) → a=[2,1]` },
+    { type: "list", name: "a.clear()", desc: "删除列表中的全部元素", mut: "原地修改", ret: "None", ex: `a=[1,2]; a.clear() → a=[]` },
+    { type: "list", name: "a.index(x[, start[, end]])", desc: "查找第一个值为 x 的下标；不存在报 ValueError", mut: "不修改", ret: "整数", ex: `[10,20,30].index(20) → 1` },
+    { type: "list", name: "a.count(x)", desc: "统计值 x 在列表中出现的次数", mut: "不修改", ret: "整数", ex: `[1,2,1].count(1) → 2` },
+    { type: "list", name: "a.sort(key=None, reverse=False)", desc: "原地排序；可指定 key 和 reverse", mut: "原地修改", ret: "None", ex: `a=[3,1,2]; a.sort() → a=[1,2,3]` },
+    { type: "list", name: "a.reverse()", desc: "原地把列表元素倒序排列", mut: "原地修改", ret: "None", ex: `a=[1,2,3]; a.reverse() → a=[3,2,1]` },
+    { type: "list", name: "a.copy()", desc: "返回列表的浅拷贝（新列表，元素引用相同）", mut: "不修改", ret: "新列表", ex: `b=a.copy(); b.append(9) 不影响 a` },
+    { type: "list", name: "a[i:j] = 新列表 / del a[i]", desc: "切片赋值、del 删除元素都是原地修改原列表", mut: "原地修改", ret: "None（语句）", ex: `a=[1,2,3]; del a[1] → a=[1,3]` },
+    { type: "list", name: "a + b / a * n", desc: "列表拼接 / 重复，返回新列表，不修改参与运算的列表", mut: "不修改", ret: "新列表", ex: `[1]+[2] → [1,2]；[0]*3 → [0,0,0]` },
+    { type: "list", name: "a += b / a *= n", desc: "列表就地拼接/重复（相当于 extend/重复追加）", mut: "原地修改", ret: "None（原地改 a）", ex: `a=[1]; a += [2,3] → a=[1,2,3]` },
+
+    /* 字典 */
+    { type: "dict", name: "d.get(k, default=None)", desc: "取值；键 k 不存在时返回 default，不报错", mut: "不修改", ret: "值或默认值", ex: `{'a':1}.get('b',0) → 0` },
+    { type: "dict", name: "d.keys()", desc: "返回所有键的动态视图（可用 list() 转列表）", mut: "不修改", ret: "dict_keys 视图", ex: `list({'a':1,'b':2}.keys()) → ['a','b']` },
+    { type: "dict", name: "d.values()", desc: "返回所有值的动态视图", mut: "不修改", ret: "dict_values 视图", ex: `list({'a':1,'b':2}.values()) → [1,2]` },
+    { type: "dict", name: "d.items()", desc: "返回所有 (键, 值) 对的动态视图", mut: "不修改", ret: "dict_items 视图", ex: `list({'a':1}.items()) → [('a',1)]` },
+    { type: "dict", name: "d.update(other / **kwargs)", desc: "用另一字典/键值对更新当前字典；已有键覆盖，新键新增", mut: "原地修改", ret: "None", ex: `d={'a':1}; d.update({'b':2}) → {'a':1,'b':2}` },
+    { type: "dict", name: "d.setdefault(k, default=None)", desc: "键存在返回值；不存在则插入 k:default 并返回 default", mut: "缺键时原地修改", ret: "值或默认值", ex: `d={}; d.setdefault('a',0) → 0，d 变 {'a':0}` },
+    { type: "dict", name: "d.pop(k[, default])", desc: "删除并返回键 k 的值；不存在且无 default 报 KeyError", mut: "原地修改", ret: "被删的值/默认值", ex: `d={'a':1}; d.pop('a') → 1` },
+    { type: "dict", name: "d.popitem()", desc: "删除并返回最后一个 (键, 值) 对；空字典报 KeyError", mut: "原地修改", ret: "元组 (k,v)", ex: `{'a':1,'b':2}.popitem() → ('b',2)` },
+    { type: "dict", name: "d.clear()", desc: "清空字典中的所有键值对", mut: "原地修改", ret: "None", ex: `d={'a':1}; d.clear() → d={}` },
+    { type: "dict", name: "d.copy()", desc: "返回字典的浅拷贝", mut: "不修改", ret: "新字典", ex: `d2=d.copy(); d2['a']=9 不影响 d` },
+    { type: "dict", name: "dict.fromkeys(iterable, value=None)", desc: "类方法：用可迭代对象的元素作键，统一赋初值，返回新字典", mut: "不修改", ret: "新字典", ex: `dict.fromkeys(['a','b'],0) → {'a':0,'b':0}` },
+    { type: "dict", name: "d[k] = v / del d[k]", desc: "按键赋值/删除；取值时键不存在或删除不存在键会 KeyError", mut: "原地修改", ret: "语句（无返回值）", ex: `d={'a':1}; d['b']=2; del d['a'] → {'b':2}` },
+    { type: "dict", name: "k in d / len(d)", desc: "in 判断的是键是否存在；len 返回键值对个数", mut: "不修改", ret: "bool / 整数", ex: `'a' in {'a':1} → True` },
+    { type: "dict", name: "d | other / d |= other", desc: "字典合并（Python 3.9+）：| 返回新字典，|= 原地合并", mut: "| 不修改；|= 原地修改", ret: "新字典 / None", ex: `{'a':1} | {'b':2} → {'a':1,'b':2}` },
+
+    /* 元组 */
+    { type: "tuple", name: "t.count(x)", desc: "统计值 x 在元组中出现的次数", mut: "不修改", ret: "整数", ex: `(1,2,1).count(1) → 2` },
+    { type: "tuple", name: "t.index(x[, start[, end]])", desc: "查找第一个值为 x 的下标；不存在报 ValueError", mut: "不修改", ret: "整数", ex: `('a','b','c').index('b') → 1` },
+    { type: "tuple", name: "没有 append/remove/sort 等方法", desc: "元组不可变，不能增删改元素；单元素元组要写 (x,)；要修改可先 list(t) 转列表", mut: "不可变", ret: "—", ex: `t=(1,2,3)  # t[0]=9 会报 TypeError` },
+
+    /* 集合 */
+    { type: "set", name: "s.add(x)", desc: "向集合添加一个元素（已存在则不变）", mut: "原地修改", ret: "None", ex: `s={1,2}; s.add(3) → s={1,2,3}` },
+    { type: "set", name: "s.remove(x)", desc: "删除元素 x；不存在报 KeyError", mut: "原地修改", ret: "None", ex: `s={1,2}; s.remove(2) → s={1}` },
+    { type: "set", name: "s.discard(x)", desc: "删除元素 x；不存在也不报错", mut: "原地修改", ret: "None", ex: `{1,2}.discard(9) → 仍为 {1,2}` },
+    { type: "set", name: "s.pop()", desc: "删除并返回一个任意元素；空集合报 KeyError", mut: "原地修改", ret: "被删元素", ex: `s={1,2,3}; s.pop()` },
+    { type: "set", name: "s.clear()", desc: "清空集合", mut: "原地修改", ret: "None", ex: `s={1,2}; s.clear() → s=set()` },
+    { type: "set", name: "s.copy()", desc: "返回集合的浅拷贝", mut: "不修改", ret: "新集合", ex: `s2=s.copy(); s2.add(9) 不影响 s` },
+    { type: "set", name: "s.update(*others)", desc: "把其他集合/可迭代对象的元素加入当前集合（并集更新）", mut: "原地修改", ret: "None", ex: `s={1}; s.update([2,3]) → s={1,2,3}` },
+    { type: "set", name: "s.intersection_update(*others)", desc: "原地保留与其它集合共有的元素（交集更新）", mut: "原地修改", ret: "None", ex: `s={1,2,3}; s.intersection_update({2,3,4}) → s={2,3}` },
+    { type: "set", name: "s.difference_update(*others)", desc: "原地删除与其它集合重合的元素（差集更新）", mut: "原地修改", ret: "None", ex: `s={1,2,3}; s.difference_update({2}) → s={1,3}` },
+    { type: "set", name: "s.symmetric_difference_update(other)", desc: "原地更新为对称差集（只属于其中一个集合的元素）", mut: "原地修改", ret: "None", ex: `s={1,2}; s.symmetric_difference_update({2,3}) → s={1,3}` },
+    { type: "set", name: "s.union(*others)", desc: "返回并集（新集合），不修改 s；等价于 s | other", mut: "不修改", ret: "新集合", ex: `{1,2}.union({2,3}) → {1,2,3}` },
+    { type: "set", name: "s.intersection(*others)", desc: "返回交集（共有元素），不修改 s；等价于 s & other", mut: "不修改", ret: "新集合", ex: `{1,2,3}.intersection({2,3,4}) → {2,3}` },
+    { type: "set", name: "s.difference(*others)", desc: "返回差集（属于 s 不属于 others），不修改 s；等价于 s - other", mut: "不修改", ret: "新集合", ex: `{1,2,3}.difference({2}) → {1,3}` },
+    { type: "set", name: "s.symmetric_difference(other)", desc: "返回对称差集（只属于其中一个集合），不修改 s；等价于 s ^ other", mut: "不修改", ret: "新集合", ex: `{1,2}.symmetric_difference({2,3}) → {1,3}` },
+    { type: "set", name: "s.issubset(other)", desc: "判断 s 是否为 other 的子集（s 的元素都在 other 中）", mut: "不修改", ret: "bool", ex: `{1,2}.issubset({1,2,3}) → True` },
+    { type: "set", name: "s.issuperset(other)", desc: "判断 s 是否包含 other 的所有元素（超集）", mut: "不修改", ret: "bool", ex: `{1,2,3}.issuperset({1,2}) → True` },
+    { type: "set", name: "s.isdisjoint(other)", desc: "判断 s 与 other 是否没有公共元素", mut: "不修改", ret: "bool", ex: `{1,2}.isdisjoint({3,4}) → True` },
+    { type: "set", name: "s | t / s & t / s - t / s ^ t", desc: "集合运算符：并集 / 交集 / 差集 / 对称差集，返回新集合", mut: "不修改", ret: "新集合", ex: `{1,2} | {2,3} → {1,2,3}` },
+    { type: "set", name: "s |= t / s &= t / s -= t / s ^= t", desc: "集合运算符的原地版本，直接修改 s", mut: "原地修改", ret: "None（原地改 s）", ex: `s={1}; s |= {2} → s={1,2}` }
+  ];
+
+  const methodUi = { mtype: "all", q: "" };
+
+  function methodMutClass(mut) {
+    if (mut.indexOf("缺键") >= 0) return "maybe";
+    if (mut.indexOf("不修改") >= 0 && mut.indexOf("原地") >= 0) return "maybe";
+    if (mut.indexOf("原地") >= 0) return "yes";
+    if (mut.indexOf("不修改") >= 0 || mut.indexOf("不可变") >= 0) return "no";
+    return "yes";
+  }
+
+  function methodMatches(row) {
+    if (methodUi.mtype !== "all" && row.type !== methodUi.mtype) return false;
+    const kw = (methodUi.q || "").trim().toLowerCase();
+    if (!kw) return true;
+    return [row.type, row.name, row.desc, row.mut, row.ret, row.ex]
+      .some(text => String(text).toLowerCase().includes(kw));
+  }
+
+  function renderMethodsReference() {
+    const content = $("#methodsContent");
+    const countEl = $("#methodCount");
+    if (!content) return;
+
+    $$("#methodFilter .filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mtype === methodUi.mtype);
+    });
+
+    const types = ["str", "list", "dict", "tuple", "set"];
+    const html = [];
+    let shown = 0;
+    types.forEach(type => {
+      const meta = METHOD_TYPES[type];
+      const rows = METHOD_REF.filter(row => row.type === type && methodMatches(row));
+      if (!rows.length) return;
+      shown += rows.length;
+      html.push(`<section class="method-section" data-mtype="${type}">
+        <div class="method-section-head">
+          <h3><i class="method-type-dot" style="background:${meta.color}"></i>${escapeHtml(meta.name)}</h3>
+          <span>${escapeHtml(meta.note)}</span>
+        </div>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead><tr><th>方法 / 写法</th><th>作用</th><th>是否原地修改</th><th>返回 / 示例</th></tr></thead>
+            <tbody>
+              ${rows.map(row => `<tr>
+                <td><code>${escapeHtml(row.name)}</code></td>
+                <td>${escapeHtml(row.desc)}</td>
+                <td><span class="mut-badge ${methodMutClass(row.mut)}">${escapeHtml(row.mut)}</span></td>
+                <td><span class="method-ex">${escapeHtml(row.ret)}</span><br><code>${escapeHtml(row.ex)}</code></td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>`);
+    });
+
+    content.innerHTML = shown
+      ? html.join("")
+      : '<div class="method-empty">没有匹配的方法。换个关键词或点“全部”试试。</div>';
+    if (countEl) countEl.textContent = `显示 ${shown} / ${METHOD_REF.length} 条`;
+  }
+
+  function bindMethodReferenceEvents() {
+    const search = $("#methodSearch");
+    if (search) {
+      search.addEventListener("input", () => {
+        methodUi.q = search.value || "";
+        renderMethodsReference();
+      });
+    }
+    const filter = $("#methodFilter");
+    if (filter) {
+      filter.addEventListener("click", event => {
+        const btn = event.target.closest("[data-mtype]");
+        if (!btn) return;
+        methodUi.mtype = btn.dataset.mtype || "all";
+        renderMethodsReference();
+      });
+    }
+  }
+
   function getThoughtStore() {
     let data = null;
     try {
@@ -12090,16 +12361,20 @@ self.onmessage = function (event) {
     const review = $("#guideReview");
     const practice = $("#guidePractice");
     const summary = $("#guideSummary");
+    const methods = $("#guideMethods");
     if (review) review.classList.toggle("hidden", name !== "review");
     if (practice) practice.classList.toggle("hidden", name !== "practice");
     if (summary) summary.classList.toggle("hidden", name !== "summary");
+    if (methods) methods.classList.toggle("hidden", name !== "methods");
     $$("#guideTabs .guide-tab").forEach(button => {
       button.classList.toggle("active", button.dataset.tab === name);
     });
     if (name === "practice") renderThoughtPanel();
+    if (name === "methods") renderMethodsReference();
   }
 
   function bindGuideEvents() {
+    bindMethodReferenceEvents();
     const tabs = $("#guideTabs");
     if (tabs) {
       tabs.addEventListener("click", event => {
